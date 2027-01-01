@@ -225,7 +225,7 @@ export default function PanchangPage() {
       icon: '📅', 
       badge: lang === 'bn' ? 'মাসিক' : 'Monthly',
       color: 'text-orange-500', 
-      bg: 'bg-orange-50 border-orange-200', 
+      bg: 'bg-amber-500/12 border border-amber-400/25', 
       action: () => setIsCalendarOpen(true) 
     },
     { 
@@ -235,7 +235,7 @@ export default function PanchangPage() {
       icon: '🌌', 
       badge: lang === 'bn' ? 'বিশদ' : 'Detailed',
       color: 'text-indigo-500', 
-      bg: 'bg-indigo-50 border-indigo-200', 
+      bg: 'bg-indigo-500/15 border border-indigo-400/25', 
       action: scrollToPanchang 
     },
     { 
@@ -246,7 +246,7 @@ export default function PanchangPage() {
       badge: lang === 'bn' ? 'লাইভ' : 'Live',
       badgePulse: true,
       color: 'text-purple-500', 
-      bg: 'bg-purple-50 border-purple-200', 
+      bg: 'bg-purple-500/15 border border-purple-400/25', 
       action: () => { setSelectedRashiCode('aries'); setIsRashipholOpen(true); } 
     },
     { 
@@ -257,7 +257,7 @@ export default function PanchangPage() {
       badge: lang === 'bn' ? 'আজ উৎসব' : 'Today',
       badgePulse: true,
       color: 'text-amber-500', 
-      bg: 'bg-amber-50 border-amber-200', 
+      bg: 'bg-amber-500/15 border border-amber-400/25', 
       action: () => setIsPujaDaysOpen(true) 
     },
     { 
@@ -267,7 +267,7 @@ export default function PanchangPage() {
       icon: '🎁', 
       badge: lang === 'bn' ? 'লগ্ন' : 'Muhurat',
       color: 'text-rose-500', 
-      bg: 'bg-rose-50 border-rose-200', 
+      bg: 'bg-rose-500/15 border border-rose-400/25', 
       action: () => setIsMarriageOpen(true) 
     },
     { 
@@ -277,7 +277,7 @@ export default function PanchangPage() {
       icon: '📖', 
       badge: lang === 'bn' ? 'ব্রত' : 'Vrata',
       color: 'text-emerald-500', 
-      bg: 'bg-emerald-50 border-emerald-200', 
+      bg: 'bg-emerald-500/15 border border-emerald-400/25', 
       action: () => setIsEkadashiOpen(true) 
     },
     { 
@@ -286,8 +286,8 @@ export default function PanchangPage() {
       label: t.grid[6], 
       icon: '🌑', 
       badge: lang === 'bn' ? 'সূতক' : 'Sutak',
-      color: 'text-slate-600', 
-      bg: 'bg-slate-100 border-slate-200', 
+      color: 'text-slate-300', 
+      bg: 'bg-slate-500/15 border border-slate-400/25', 
       action: () => setIsEclipseOpen(true) 
     },
     { 
@@ -296,8 +296,8 @@ export default function PanchangPage() {
       label: t.grid[7], 
       icon: '田', 
       badge: lang === 'bn' ? 'শুভ কাল' : 'Shubh',
-      color: 'text-teal-600', 
-      bg: 'bg-teal-50 border-teal-200', 
+      color: 'text-teal-300', 
+      bg: 'bg-teal-500/15 border border-teal-400/25', 
       action: () => setIsMuhuratOpen(true) 
     },
     { 
@@ -308,7 +308,7 @@ export default function PanchangPage() {
       badge: lang === 'bn' ? 'আজ' : 'Today',
       badgePulse: true,
       color: 'text-purple-600', 
-      bg: 'bg-purple-50 border-purple-200', 
+      bg: 'bg-purple-500/15 border border-purple-400/25', 
       action: () => { setMoonPhaseTab('amavasya'); setIsMoonPhaseOpen(true); } 
     },
     { 
@@ -318,7 +318,7 @@ export default function PanchangPage() {
       icon: '🌕', 
       badge: lang === 'bn' ? 'পূর্ণিমা' : 'Purnima',
       color: 'text-amber-500', 
-      bg: 'bg-amber-50 border-amber-200', 
+      bg: 'bg-amber-500/15 border border-amber-400/25', 
       action: () => { setMoonPhaseTab('purnima'); setIsMoonPhaseOpen(true); } 
     },
     { 
@@ -328,7 +328,7 @@ export default function PanchangPage() {
       icon: '☸️', 
       badge: lang === 'bn' ? 'গণনা' : 'Find',
       color: 'text-blue-500', 
-      bg: 'bg-blue-50 border-blue-200', 
+      bg: 'bg-sky-500/15 border border-sky-400/25', 
       action: () => setIsRashiNirnayOpen(true) 
     },
     { 
@@ -338,7 +338,7 @@ export default function PanchangPage() {
       icon: '🗓️', 
       badge: lang === 'bn' ? 'উপবাস' : 'Fasts',
       color: 'text-rose-600', 
-      bg: 'bg-rose-50 border-rose-200', 
+      bg: 'bg-rose-500/15 border border-rose-400/25', 
       action: () => setIsVrataOpen(true) 
     }
   ];
@@ -351,7 +351,7 @@ export default function PanchangPage() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-orange-50/20 to-stone-100 pt-24 pb-16 font-sans">
+    <div className="min-h-screen pt-20 pb-16 font-sans">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
 
         {/* 1. Festival & Sacred Occasion Notification Banner */}
@@ -363,16 +363,16 @@ export default function PanchangPage() {
         />
 
         {/* 2. Top Header Bar */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-white/90 backdrop-blur-md rounded-2xl shadow-sm border border-orange-500/15">
+        <div className="flex items-center justify-between px-5 py-4 sacred-card rounded-2xl">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white text-xl shadow-sm">
               🪔
             </div>
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">
+              <h1 className="font-display text-2xl sm:text-3xl font-semibold gold-text tracking-tight">
                 {t.title}
               </h1>
-              <p className="text-xs text-stone-500 hidden sm:block">
+              <p className="text-xs text-amber-200/55 hidden sm:block">
                 {lang === 'bn' ? 'বেদান্ত ও বিশুদ্ধ সিদ্ধান্ত ভিত্তিক পঞ্জিকা গণনা' : 'Vedic & Drik Siddhanta Panchang'}
               </p>
             </div>
@@ -383,7 +383,7 @@ export default function PanchangPage() {
             <button
               onClick={handleShareWhatsApp}
               title={lang === 'bn' ? 'হোয়াটসঅ্যাপে শেয়ার করুন' : 'Share on WhatsApp'}
-              className="p-2 rounded-xl text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition-colors flex items-center gap-1.5 text-xs font-semibold"
+              className="px-3 py-2 rounded-xl text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/25 transition-colors flex items-center gap-1.5 text-xs font-semibold"
             >
               <Share2 size={16} />
               <span className="hidden md:inline">{lang === 'bn' ? 'শেয়ার' : 'Share'}</span>
@@ -392,9 +392,9 @@ export default function PanchangPage() {
             <button
               onClick={handleCopyPanchang}
               title={lang === 'bn' ? 'পঞ্জিকা বিবরণ কপি করুন' : 'Copy Panchang info'}
-              className="p-2 rounded-xl text-stone-700 bg-stone-100 hover:bg-stone-200 transition-colors flex items-center gap-1.5 text-xs font-semibold"
+              className="px-3 py-2 rounded-xl text-amber-100/80 bg-white/[0.04] hover:bg-white/[0.08] border border-amber-400/15 transition-colors flex items-center gap-1.5 text-xs font-semibold"
             >
-              {copied ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
+              {copied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
               <span className="hidden md:inline">{copied ? (lang === 'bn' ? 'কপি হয়েছে' : 'Copied') : (lang === 'bn' ? 'কপি' : 'Copy')}</span>
             </button>
 
@@ -402,17 +402,17 @@ export default function PanchangPage() {
             <div className="relative">
               <button
                 onClick={() => setShowLangMenu(!showLangMenu)}
-                className="flex items-center gap-1 text-stone-700 hover:text-stone-900 transition-colors bg-stone-100 hover:bg-stone-200 px-3 py-2 rounded-xl text-xs font-bold uppercase"
+                className="flex items-center gap-1.5 text-amber-200 hover:text-amber-100 transition-colors bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/25 px-3 py-2 rounded-xl text-xs font-bold uppercase"
               >
                 <Globe size={15} />
                 <span>{lang}</span>
               </button>
 
               {showLangMenu && (
-                <div className="absolute right-0 mt-2 w-36 bg-white rounded-2xl shadow-xl border border-stone-200 py-2 z-50 animate-in fade-in slide-in-from-top-1">
-                  <button onClick={() => { setLang('bn'); setShowLangMenu(false); }} className={`w-full text-left px-4 py-2 text-xs font-medium hover:bg-orange-50 ${lang === 'bn' ? 'font-bold text-orange-600 bg-orange-50/50' : 'text-stone-700'}`}>বাংলা (BN)</button>
-                  <button onClick={() => { setLang('hi'); setShowLangMenu(false); }} className={`w-full text-left px-4 py-2 text-xs font-medium hover:bg-orange-50 ${lang === 'hi' ? 'font-bold text-orange-600 bg-orange-50/50' : 'text-stone-700'}`}>हिन्दी (HI)</button>
-                  <button onClick={() => { setLang('en'); setShowLangMenu(false); }} className={`w-full text-left px-4 py-2 text-xs font-medium hover:bg-orange-50 ${lang === 'en' ? 'font-bold text-orange-600 bg-orange-50/50' : 'text-stone-700'}`}>English (EN)</button>
+                <div className="absolute right-0 mt-2 w-36 sacred-card rounded-2xl py-2 z-50 animate-fade-in">
+                  <button onClick={() => { setLang('bn'); setShowLangMenu(false); }} className={`w-full text-left px-4 py-2 text-xs font-medium hover:bg-amber-500/10 ${lang === 'bn' ? 'font-bold text-amber-300 bg-amber-500/15' : 'text-amber-100/75'}`}>বাংলা (BN)</button>
+                  <button onClick={() => { setLang('hi'); setShowLangMenu(false); }} className={`w-full text-left px-4 py-2 text-xs font-medium hover:bg-amber-500/10 ${lang === 'hi' ? 'font-bold text-amber-300 bg-amber-500/15' : 'text-amber-100/75'}`}>हिन्दी (HI)</button>
+                  <button onClick={() => { setLang('en'); setShowLangMenu(false); }} className={`w-full text-left px-4 py-2 text-xs font-medium hover:bg-amber-500/10 ${lang === 'en' ? 'font-bold text-amber-300 bg-amber-500/15' : 'text-amber-100/75'}`}>English (EN)</button>
                 </div>
               )}
             </div>
@@ -426,10 +426,10 @@ export default function PanchangPage() {
           <div className="lg:col-span-5 space-y-5">
             
             {/* Interactive Blue Celestial Card */}
-            <div className="bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#1D4ED8] rounded-3xl overflow-hidden shadow-xl border border-blue-400/30 text-white relative">
+            <div className="bg-gradient-to-br from-[#1f1420] via-[#171224] to-[#231208] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.55)] border border-amber-400/25 text-white relative">
               {/* Background celestial shimmer */}
-              <div className="absolute -top-12 -right-12 w-44 h-44 bg-blue-300/10 rounded-full blur-2xl pointer-events-none" />
-              <div className="absolute -bottom-12 -left-12 w-44 h-44 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -top-12 -right-12 w-44 h-44 bg-amber-400/12 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-12 -left-12 w-44 h-44 bg-orange-500/12 rounded-full blur-2xl pointer-events-none" />
 
               {/* Card Header with Interactive Date Stepper */}
               <div className="p-5 lg:p-6 relative z-10">
@@ -484,14 +484,14 @@ export default function PanchangPage() {
                     <h2 className="text-3xl lg:text-4xl font-extrabold tracking-tight">
                       {getDayName(viewDate)}
                     </h2>
-                    <p className="text-blue-100 text-sm sm:text-base font-medium mt-0.5">
+                    <p className="text-amber-200/75 text-sm sm:text-base font-medium mt-0.5">
                       {formatDate(viewDate)}
                     </p>
                   </div>
 
                   {panchangData?.tithi && (
                     <div className="bg-white/20 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/25 text-right shadow-sm">
-                      <span className="text-[10px] text-blue-200 block font-semibold uppercase tracking-wider">
+                      <span className="text-[10px] text-amber-300/75 block font-semibold uppercase tracking-wider">
                         {lang === 'bn' ? 'তিথি' : 'Tithi'}
                       </span>
                       <span className="text-white font-bold text-sm sm:text-base">
@@ -518,7 +518,7 @@ export default function PanchangPage() {
                     onClick={handleSetToday}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors ${
                       isToday(viewDate) 
-                        ? 'bg-white text-blue-900 font-bold shadow-sm' 
+                        ? 'bg-amber-400 text-stone-950 font-bold shadow-sm' 
                         : 'bg-white/10 hover:bg-white/20'
                     }`}
                   >
@@ -539,7 +539,7 @@ export default function PanchangPage() {
               </div>
 
               {/* Bottom half: Sunrise / Sunset with Celestial Visual Line */}
-              <div className="bg-[#173A75] px-5 py-4 border-t border-white/10 relative">
+              <div className="bg-black/35 px-5 py-4 border-t border-white/10 relative">
                 <div className="grid grid-cols-2 gap-4 relative z-10">
                   
                   {/* Sunrise */}
@@ -548,7 +548,7 @@ export default function PanchangPage() {
                       <Sun size={20} className="animate-spin-slow" />
                     </div>
                     <div>
-                      <span className="text-[11px] text-blue-200 block font-medium uppercase tracking-wider">
+                      <span className="text-[11px] text-amber-300/75 block font-medium uppercase tracking-wider">
                         {t.sunrise}
                       </span>
                       <p className="text-white font-bold text-xs sm:text-sm">
@@ -560,7 +560,7 @@ export default function PanchangPage() {
                   {/* Sunset */}
                   <div className="flex items-center gap-3 justify-end text-right">
                     <div>
-                      <span className="text-[11px] text-blue-200 block font-medium uppercase tracking-wider">
+                      <span className="text-[11px] text-amber-300/75 block font-medium uppercase tracking-wider">
                         {t.sunset}
                       </span>
                       <p className="text-white font-bold text-xs sm:text-sm">
@@ -577,24 +577,24 @@ export default function PanchangPage() {
             </div>
 
             {/* Notice card */}
-            <div className="px-5 py-3.5 flex gap-3 bg-white/80 rounded-2xl shadow-sm border border-stone-200 text-stone-600 text-xs">
+            <div className="px-5 py-3.5 flex gap-3 sacred-card rounded-2xl text-amber-100/70 text-xs">
               <div className="mt-1 w-2.5 h-2.5 rounded-full bg-orange-500 flex-shrink-0 animate-ping" />
               <p className="leading-relaxed">
-                {t.notice1} <span className="text-stone-500 block mt-1">{t.notice2}</span>
+                {t.notice1} <span className="text-amber-300/55 block mt-1">{t.notice2}</span>
               </p>
             </div>
 
             {/* 4. Detailed Panchang Data */}
             {panchangData && (
-              <div id="panchang-details" className="bg-white rounded-3xl shadow-sm border border-orange-500/15 p-5 sm:p-6 transition-all duration-300">
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+              <div id="panchang-details" className="sacred-card rounded-3xl p-5 sm:p-6 transition-all duration-300">
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-amber-400/12">
                   <div className="flex items-center gap-2">
-                    <Compass size={18} className="text-orange-600" />
-                    <h3 className="text-base sm:text-lg font-bold text-stone-900">
+                    <Compass size={18} className="text-amber-400" />
+                    <h3 className="text-base sm:text-lg font-bold text-amber-50">
                       {lang === 'bn' ? 'আজকের পঞ্চাঙ্গ বিবরণ' : "Today's Panchang Details"}
                     </h3>
                   </div>
-                  <span className="text-[11px] text-orange-700 bg-orange-50 font-semibold px-2.5 py-1 rounded-full border border-orange-200">
+                  <span className="text-[11px] text-amber-300 bg-amber-500/12 font-semibold px-2.5 py-1 rounded-full border border-amber-400/25">
                     {lang === 'bn' ? 'বিশুদ্ধ সিদ্ধান্ত' : 'Drik'}
                   </span>
                 </div>
@@ -604,17 +604,17 @@ export default function PanchangPage() {
                   {/* Tithi */}
                   <div 
                     onClick={() => setSelectedInfoCard(selectedInfoCard === 'tithi' ? null : 'tithi')}
-                    className="p-3.5 bg-gradient-to-br from-amber-50 to-orange-50/40 rounded-2xl border border-orange-200/60 hover:border-orange-300 transition-all cursor-pointer group shadow-sm hover:shadow"
+                    className="p-3.5 bg-gradient-to-br from-amber-500/10 to-orange-500/5 rounded-2xl border border-amber-400/20 hover:border-amber-400/40 transition-all cursor-pointer group"
                   >
-                    <div className="flex items-center justify-between text-xs text-orange-700 font-semibold uppercase mb-1">
+                    <div className="flex items-center justify-between text-xs text-amber-300/80 font-semibold uppercase mb-1">
                       <span>{lang === 'bn' ? 'তিথি' : 'Tithi'}</span>
-                      <Info size={13} className="text-orange-400 group-hover:text-orange-600 transition-colors" />
+                      <Info size={13} className="text-orange-400 group-hover:text-amber-400 transition-colors" />
                     </div>
-                    <p className="text-stone-900 font-bold text-sm sm:text-base">
+                    <p className="text-amber-50 font-bold text-sm sm:text-base">
                       {panchangData.tithi || '-'}
                     </p>
                     {selectedInfoCard === 'tithi' && (
-                      <p className="text-[11px] text-orange-800 mt-2 pt-2 border-t border-orange-200/50 leading-relaxed animate-in fade-in">
+                      <p className="text-[11px] text-amber-200/75 mt-2 pt-2 border-t border-amber-400/15 leading-relaxed animate-in fade-in">
                         {lang === 'bn' ? 'চন্দ্র ও সূর্যের পারস্পরিক কোণ দূরত্ব অনুসারে তিথি নির্ধারিত হয়।' : 'Lunar day calculated based on angular distance between Sun and Moon.'}
                       </p>
                     )}
@@ -623,17 +623,17 @@ export default function PanchangPage() {
                   {/* Nakshatra */}
                   <div 
                     onClick={() => setSelectedInfoCard(selectedInfoCard === 'nakshatra' ? null : 'nakshatra')}
-                    className="p-3.5 bg-gradient-to-br from-indigo-50 to-blue-50/40 rounded-2xl border border-indigo-200/60 hover:border-indigo-300 transition-all cursor-pointer group shadow-sm hover:shadow"
+                    className="p-3.5 bg-gradient-to-br from-indigo-500/12 to-violet-500/5 rounded-2xl border border-indigo-400/20 hover:border-indigo-400/40 transition-all cursor-pointer group"
                   >
-                    <div className="flex items-center justify-between text-xs text-indigo-700 font-semibold uppercase mb-1">
+                    <div className="flex items-center justify-between text-xs text-indigo-300 font-semibold uppercase mb-1">
                       <span>{lang === 'bn' ? 'নক্ষত্র' : 'Nakshatra'}</span>
                       <Info size={13} className="text-indigo-400 group-hover:text-indigo-600 transition-colors" />
                     </div>
-                    <p className="text-stone-900 font-bold text-sm sm:text-base">
+                    <p className="text-amber-50 font-bold text-sm sm:text-base">
                       {panchangData.nakshatra || '-'}
                     </p>
                     {selectedInfoCard === 'nakshatra' && (
-                      <p className="text-[11px] text-indigo-800 mt-2 pt-2 border-t border-indigo-200/50 leading-relaxed animate-in fade-in">
+                      <p className="text-[11px] text-indigo-200/75 mt-2 pt-2 border-t border-indigo-400/15 leading-relaxed animate-in fade-in">
                         {lang === 'bn' ? 'চন্দ্রের গতিপথের ২৭টি তারামণ্ডলের মধ্যে বর্তমান অবস্থান।' : 'Current lunar mansion among the 27 stellar constellations.'}
                       </p>
                     )}
@@ -642,17 +642,17 @@ export default function PanchangPage() {
                   {/* Yoga */}
                   <div 
                     onClick={() => setSelectedInfoCard(selectedInfoCard === 'yoga' ? null : 'yoga')}
-                    className="p-3.5 bg-gradient-to-br from-purple-50 to-pink-50/40 rounded-2xl border border-purple-200/60 hover:border-purple-300 transition-all cursor-pointer group shadow-sm hover:shadow"
+                    className="p-3.5 bg-gradient-to-br from-purple-500/12 to-fuchsia-500/5 rounded-2xl border border-purple-400/20 hover:border-purple-400/40 transition-all cursor-pointer group"
                   >
-                    <div className="flex items-center justify-between text-xs text-purple-700 font-semibold uppercase mb-1">
+                    <div className="flex items-center justify-between text-xs text-purple-300 font-semibold uppercase mb-1">
                       <span>{lang === 'bn' ? 'যোগ' : 'Yoga'}</span>
                       <Info size={13} className="text-purple-400 group-hover:text-purple-600 transition-colors" />
                     </div>
-                    <p className="text-stone-900 font-bold text-sm sm:text-base">
+                    <p className="text-amber-50 font-bold text-sm sm:text-base">
                       {panchangData.yoga || '-'}
                     </p>
                     {selectedInfoCard === 'yoga' && (
-                      <p className="text-[11px] text-purple-800 mt-2 pt-2 border-t border-purple-200/50 leading-relaxed animate-in fade-in">
+                      <p className="text-[11px] text-purple-200/75 mt-2 pt-2 border-t border-purple-400/15 leading-relaxed animate-in fade-in">
                         {lang === 'bn' ? 'সূর্য ও চন্দ্রের দ্রাঘিমাংশের যোগফল দ্বারা নির্ধারিত ২৭টি যোগের একটি।' : 'Auspicious celestial period based on combined solar and lunar longitude.'}
                       </p>
                     )}
@@ -661,17 +661,17 @@ export default function PanchangPage() {
                   {/* Karana */}
                   <div 
                     onClick={() => setSelectedInfoCard(selectedInfoCard === 'karana' ? null : 'karana')}
-                    className="p-3.5 bg-gradient-to-br from-teal-50 to-emerald-50/40 rounded-2xl border border-teal-200/60 hover:border-teal-300 transition-all cursor-pointer group shadow-sm hover:shadow"
+                    className="p-3.5 bg-gradient-to-br from-teal-500/12 to-emerald-500/5 rounded-2xl border border-teal-400/20 hover:border-teal-400/40 transition-all cursor-pointer group"
                   >
-                    <div className="flex items-center justify-between text-xs text-teal-700 font-semibold uppercase mb-1">
+                    <div className="flex items-center justify-between text-xs text-teal-300 font-semibold uppercase mb-1">
                       <span>{lang === 'bn' ? 'করণ' : 'Karana'}</span>
                       <Info size={13} className="text-teal-400 group-hover:text-teal-600 transition-colors" />
                     </div>
-                    <p className="text-stone-900 font-bold text-sm sm:text-base">
+                    <p className="text-amber-50 font-bold text-sm sm:text-base">
                       {panchangData.karana || '-'}
                     </p>
                     {selectedInfoCard === 'karana' && (
-                      <p className="text-[11px] text-teal-800 mt-2 pt-2 border-t border-teal-200/50 leading-relaxed animate-in fade-in">
+                      <p className="text-[11px] text-teal-200/75 mt-2 pt-2 border-t border-teal-400/15 leading-relaxed animate-in fade-in">
                         {lang === 'bn' ? 'একটি পূর্ণ তিথির প্রথমার্ধ বা দ্বিতীয়ার্ধকে করণ বলা হয়।' : 'Half of a lunar day (Tithi) determining immediate actions.'}
                       </p>
                     )}
@@ -680,18 +680,18 @@ export default function PanchangPage() {
 
                 {/* Auspicious Muhurats (Brahma Muhurta) */}
                 {panchangData.brahmaMuhurtaStart && panchangData.brahmaMuhurtaEnd && (
-                  <div className="mt-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-200/80 flex items-center justify-between gap-3 shadow-sm">
+                  <div className="mt-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/12 via-teal-500/8 to-emerald-500/12 border border-emerald-400/25 flex items-center justify-between gap-3 shadow-sm">
                     <div>
                       <div className="flex items-center gap-1.5 mb-0.5">
-                        <Sparkles size={14} className="text-emerald-600" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+                        <Sparkles size={14} className="text-emerald-400" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
                           {lang === 'bn' ? 'ব্রহ্ম মুহূর্ত (পরম শুভ কাল)' : 'Brahma Muhurta (Most Auspicious)'}
                         </span>
                       </div>
-                      <p className="text-emerald-950 font-extrabold text-sm sm:text-base">
+                      <p className="text-emerald-100 font-extrabold text-sm sm:text-base">
                         {formatTimeStr(panchangData.brahmaMuhurtaStart)} — {formatTimeStr(panchangData.brahmaMuhurtaEnd)}
                       </p>
-                      <p className="text-[11px] text-emerald-700/80 mt-0.5">
+                      <p className="text-[11px] text-emerald-200/70 mt-0.5">
                         {lang === 'bn' ? 'ধ্যান, জপ ও পূজা আরম্ভের সর্বোত্তম পুণ্যলগ্ন।' : 'Ideal for spiritual study, meditation, and ritual prayers.'}
                       </p>
                     </div>
@@ -703,18 +703,18 @@ export default function PanchangPage() {
 
                 {/* Inauspicious Timings (Rahu Kaal) */}
                 {panchangData.rahuStart && panchangData.rahuEnd && (
-                  <div className="mt-3 p-4 rounded-2xl bg-gradient-to-r from-rose-50 via-red-50 to-rose-50 border border-rose-200/80 flex items-center justify-between gap-3 shadow-sm">
+                  <div className="mt-3 p-4 rounded-2xl bg-gradient-to-r from-rose-500/12 via-red-500/8 to-rose-500/12 border border-rose-400/25 flex items-center justify-between gap-3 shadow-sm">
                     <div>
                       <div className="flex items-center gap-1.5 mb-0.5">
                         <ShieldAlert size={14} className="text-rose-600" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-rose-800">
+                        <span className="text-xs font-bold uppercase tracking-wider text-rose-300">
                           {lang === 'bn' ? 'রাহুকাল (বর্জনীয় সময়)' : 'Rahu Kaal (Inauspicious Period)'}
                         </span>
                       </div>
-                      <p className="text-rose-950 font-extrabold text-sm sm:text-base">
+                      <p className="text-rose-100 font-extrabold text-sm sm:text-base">
                         {formatTimeStr(panchangData.rahuStart)} — {formatTimeStr(panchangData.rahuEnd)}
                       </p>
-                      <p className="text-[11px] text-rose-700/80 mt-0.5">
+                      <p className="text-[11px] text-rose-200/70 mt-0.5">
                         {lang === 'bn' ? 'এই সময়ে শুভ কাজ বা নতুন যাত্রা আরম্ভ পরিহার্য।' : 'Avoid starting new endeavors, travel, or agreements during this time.'}
                       </p>
                     </div>
@@ -730,29 +730,29 @@ export default function PanchangPage() {
           </div>
 
           {/* Right Column: Interactive Quick Navigation Control Center */}
-          <div className="lg:col-span-7 bg-white rounded-3xl shadow-sm border border-orange-500/15 p-5 sm:p-7">
+          <div className="lg:col-span-7 sacred-card rounded-3xl p-5 sm:p-7">
             
             {/* Header with Title and Search */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-stone-100">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-amber-400/12">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-stone-900 flex items-center gap-2">
+                <h3 className="text-lg sm:text-xl font-bold text-amber-50 flex items-center gap-2">
                   <Award size={20} className="text-orange-500" />
                   {t.quickNav}
                 </h3>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-amber-200/50 mt-0.5">
                   {lang === 'bn' ? 'সনাতন ধর্মাচার ও নির্ঘণ্টের ১২টি প্রধান সেবা' : '12 Core Vedic calendar & ritual utilities'}
                 </p>
               </div>
 
               {/* Instant Search Bar */}
               <div className="relative w-full sm:w-56">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-amber-200/45" />
                 <input
                   type="text"
                   value={searchNav}
                   onChange={(e) => setSearchNav(e.target.value)}
                   placeholder={lang === 'bn' ? 'অনুসন্ধান করুন...' : 'Filter features...'}
-                  className="w-full pl-8 pr-3 py-1.5 bg-stone-50 hover:bg-stone-100 focus:bg-white border border-stone-200 rounded-xl text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-400/50 transition-all"
+                  className="w-full pl-8 pr-3 py-2 bg-white/[0.04] hover:bg-white/[0.07] focus:bg-white/[0.08] border border-amber-400/15 rounded-xl text-xs text-amber-50 placeholder-amber-200/35 focus:outline-none focus:border-amber-400/50 transition-all"
                 />
               </div>
             </div>
@@ -771,7 +771,7 @@ export default function PanchangPage() {
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     activeCategory === cat.id
                       ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-sm scale-105'
-                      : 'bg-stone-100 hover:bg-stone-200/80 text-stone-700'
+                      : 'bg-white/[0.04] hover:bg-white/[0.08] text-amber-200/70 border border-amber-400/12'
                   }`}
                 >
                   {cat.label}
@@ -785,14 +785,14 @@ export default function PanchangPage() {
                 <button
                   key={item.id}
                   onClick={item.action}
-                  className="group relative p-3 sm:p-4 rounded-2xl bg-white hover:bg-gradient-to-b hover:from-orange-50/60 hover:to-amber-50/40 border border-stone-100 hover:border-orange-300 transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 active:scale-95 flex flex-col items-center justify-between text-center cursor-pointer min-h-[110px] sm:min-h-[125px]"
+                  className="group relative p-3 sm:p-4 rounded-2xl bg-white/[0.025] hover:bg-amber-500/[0.08] border border-amber-400/12 hover:border-amber-400/40 transition-all duration-300 hover:-translate-y-1 active:scale-95 flex flex-col items-center justify-between text-center cursor-pointer min-h-[112px] sm:min-h-[128px] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
                   {/* Badge tag */}
                   {item.badge && (
                     <span className={`absolute top-2 right-2 text-[9px] font-bold px-1.5 py-0.5 rounded-md ${
                       item.badgePulse
                         ? 'bg-amber-400 text-stone-950 shadow-sm animate-pulse'
-                        : 'bg-stone-100 text-stone-600 group-hover:bg-orange-100 group-hover:text-orange-800'
+                        : 'bg-white/[0.06] text-amber-200/70 group-hover:bg-amber-500/20 group-hover:text-amber-200'
                     } transition-colors`}>
                       {item.badge}
                     </span>
@@ -804,7 +804,7 @@ export default function PanchangPage() {
                   </div>
 
                   {/* Label */}
-                  <span className="text-xs sm:text-sm font-bold text-stone-800 group-hover:text-orange-600 transition-colors mt-2 leading-tight">
+                  <span className="text-xs sm:text-sm font-bold text-amber-50 group-hover:text-amber-200 transition-colors mt-2 leading-tight">
                     {item.label}
                   </span>
                 </button>
@@ -812,11 +812,11 @@ export default function PanchangPage() {
             </div>
 
             {filteredGridItems.length === 0 && (
-              <div className="text-center py-12 text-stone-400">
+              <div className="text-center py-12 text-amber-200/45">
                 <p className="text-sm">{lang === 'bn' ? 'কোনো ফিচার পাওয়া যায়নি' : 'No features matched your search'}</p>
                 <button 
                   onClick={() => { setSearchNav(''); setActiveCategory('all'); }}
-                  className="mt-2 text-xs text-orange-600 font-semibold underline"
+                  className="mt-2 text-xs text-amber-400 font-semibold underline"
                 >
                   {lang === 'bn' ? 'সকল ফিচার প্রদর্শন করুন' : 'Show all features'}
                 </button>
@@ -824,9 +824,9 @@ export default function PanchangPage() {
             )}
 
             {/* Quick Helper Banner */}
-            <div className="mt-8 p-4 rounded-2xl bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 border border-orange-200/60 flex items-center justify-between text-xs text-stone-700">
+            <div className="mt-8 p-4 rounded-2xl bg-amber-500/[0.07] border border-amber-400/20 flex items-center justify-between text-xs text-amber-100/80">
               <div className="flex items-center gap-2">
-                <Sparkles size={16} className="text-orange-600 flex-shrink-0" />
+                <Sparkles size={16} className="text-amber-400 flex-shrink-0" />
                 <span>
                   {lang === 'bn' 
                     ? 'যেকোনো আইকনে ক্লিক করে সরাসরি পূর্ণাঙ্গ নির্ঘণ্ট ও তিথি জানুন।' 
@@ -835,7 +835,7 @@ export default function PanchangPage() {
               </div>
               <button 
                 onClick={() => setIsPujaDaysOpen(true)}
-                className="text-orange-700 font-bold hover:underline flex items-center gap-1 flex-shrink-0 ml-2"
+                className="text-amber-300 font-semibold hover:text-amber-200 hover:underline flex items-center gap-1 flex-shrink-0 ml-2"
               >
                 {lang === 'bn' ? 'পূজা তালিকা' : 'View All'} <ExternalLink size={12} />
               </button>
