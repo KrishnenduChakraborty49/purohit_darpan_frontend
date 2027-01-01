@@ -310,17 +310,25 @@ export default function Dashboard() {
                     className="group relative w-full h-52 sm:h-56 rounded-2xl overflow-hidden border border-amber-400/20 hover:border-amber-400/45 text-left transition-all duration-300 shadow-[0_12px_32px_rgba(0,0,0,0.45)] cursor-pointer"
                   >
                     {(featuredPuja.thumbnailUrl || getPujaFallbackImage(featuredPuja.name)) ? (
-                      <img
-                        src={featuredPuja.thumbnailUrl || getPujaFallbackImage(featuredPuja.name)}
-                        alt={featuredPuja.name}
-                        className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                        onError={(e) => {
-                          const fb = getPujaFallbackImage(featuredPuja.name);
-                          if (fb && e.currentTarget.src !== window.location.origin + fb) {
-                            e.currentTarget.src = fb;
-                          }
-                        }}
-                      />
+                      <>
+                        <img
+                          src={featuredPuja.thumbnailUrl || getPujaFallbackImage(featuredPuja.name)}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover blur-2xl scale-125 opacity-45 pointer-events-none"
+                        />
+                        <img
+                          src={featuredPuja.thumbnailUrl || getPujaFallbackImage(featuredPuja.name)}
+                          alt={featuredPuja.name}
+                          className="absolute right-4 sm:right-8 top-0 h-full w-auto max-w-[48%] object-contain object-center drop-shadow-[0_10px_28px_rgba(0,0,0,0.75)] group-hover:scale-105 transition-transform duration-700"
+                          onError={(e) => {
+                            const fb = getPujaFallbackImage(featuredPuja.name);
+                            if (fb && e.currentTarget.src !== window.location.origin + fb) {
+                              e.currentTarget.src = fb;
+                            }
+                          }}
+                        />
+                      </>
                     ) : (
                       <div className="absolute inset-0 bg-gradient-to-br from-amber-900/80 to-stone-950" />
                     )}
@@ -369,19 +377,27 @@ export default function Dashboard() {
                         onClick={() => navigate(`/puja/${puja.id}`)}
                         className="group w-full flex items-center gap-4 p-3 rounded-2xl bg-white/[0.025] hover:bg-amber-500/[0.07] border border-amber-400/10 hover:border-amber-400/30 transition-all duration-200 text-left cursor-pointer"
                       >
-                        <div className="w-16 h-16 rounded-xl bg-amber-950/60 border border-amber-400/15 flex-shrink-0 overflow-hidden">
+                        <div className="relative w-16 h-20 rounded-xl bg-amber-950/60 border border-amber-400/15 flex-shrink-0 overflow-hidden flex items-center justify-center">
                           {imgSrc ? (
-                            <img
-                              src={imgSrc}
-                              alt={puja.name}
-                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                              onError={(e) => {
-                                const fb = getPujaFallbackImage(puja.name);
-                                if (fb && e.currentTarget.src !== window.location.origin + fb) {
-                                  e.currentTarget.src = fb;
-                                }
-                              }}
-                            />
+                            <>
+                              <img
+                                src={imgSrc}
+                                alt=""
+                                aria-hidden="true"
+                                className="absolute inset-0 w-full h-full object-cover blur-md scale-125 opacity-45 pointer-events-none"
+                              />
+                              <img
+                                src={imgSrc}
+                                alt={puja.name}
+                                className="relative z-10 w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500"
+                                onError={(e) => {
+                                  const fb = getPujaFallbackImage(puja.name);
+                                  if (fb && e.currentTarget.src !== window.location.origin + fb) {
+                                    e.currentTarget.src = fb;
+                                  }
+                                }}
+                              />
+                            </>
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-amber-300/60">
                               <BookOpen size={20} />

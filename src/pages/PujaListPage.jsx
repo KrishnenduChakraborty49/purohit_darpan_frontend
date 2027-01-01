@@ -146,20 +146,30 @@ export default function PujaListPage() {
                   className="group text-left sacred-card-interactive rounded-3xl overflow-hidden flex flex-col justify-between animate-fade-in cursor-pointer"
                 >
                   <div>
-                    {/* Portrait Cover */}
-                    <div className="h-48 bg-gradient-to-br from-amber-950 to-stone-950 relative overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#140c07] via-transparent to-black/20 z-10" />
+                    {/* Full-Portrait Cover (Ambient blurred fill + uncropped deity image) */}
+                    <div className="h-64 bg-gradient-to-br from-amber-950/80 to-stone-950 relative overflow-hidden flex items-center justify-center">
                       {imgSrc ? (
-                        <img
-                          src={imgSrc}
-                          alt={puja.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            const fb = getFallbackImage(puja.name);
-                            if (fb) e.currentTarget.src = fb;
-                          }}
-                        />
+                        <>
+                          {/* Ambient color-matched blurred backdrop */}
+                          <img
+                            src={imgSrc}
+                            alt=""
+                            aria-hidden="true"
+                            className="absolute inset-0 w-full h-full object-cover blur-2xl scale-125 opacity-45 pointer-events-none"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#140c07] via-black/15 to-black/30 z-10 pointer-events-none" />
+                          {/* Complete uncropped deity portrait */}
+                          <img
+                            src={imgSrc}
+                            alt={puja.name}
+                            className="relative z-10 h-full w-full object-contain object-center p-1.5 drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)] group-hover:scale-105 transition-transform duration-500"
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              const fb = getFallbackImage(puja.name);
+                              if (fb) e.currentTarget.src = fb;
+                            }}
+                          />
+                        </>
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-amber-400/40">
                           <BookOpen size={40} />
