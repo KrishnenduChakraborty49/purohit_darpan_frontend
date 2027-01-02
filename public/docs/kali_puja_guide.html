@@ -46,7 +46,6 @@ body{font-family:'Noto Serif Bengali','Tiro Bangla',Georgia,serif;background:var
 .progress-fill{height:100%;background:linear-gradient(90deg,#8B0000,#D4AF37);border-radius:3px;transition:width .5s ease}
 .reset-btn{margin-left:.45rem;background:none;border:none;color:rgba(212,175,55,.5);font-size:.66rem;text-decoration:underline;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;padding:0}
 .reset-btn:hover{color:#D4AF37}
-.prog-sub{font-size:.66rem;color:rgba(212,175,55,.52);margin-top:.35rem;text-align:right;font-family:'Noto Sans Bengali',sans-serif;display:none}
 
 /* TABS */
 .tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.3)}
@@ -144,7 +143,7 @@ body{font-family:'Noto Serif Bengali','Tiro Bangla',Georgia,serif;background:var
   <div class="progress-wrap">
     <div class="progress-top"><span>পূজার অগ্রগতি <button class="reset-btn" onclick="resetProgress()">রিসেট</button></span><span id="prog-label">0 / 32 ধাপ সম্পন্ন (0%)</span></div>
     <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div>
-    <div class="prog-sub" id="prog-sub"></div>
+    
   </div>
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('intro',this)">ভূমিকা</button>
@@ -724,22 +723,16 @@ function switchTab(id, btn) {
 }
 
 function updateProgress() {
-  const subEl = document.getElementById('prog-sub');
   if (parentProgress && parentProgress.totalModules > 0) {
     const done = Math.max(0, Math.min(parentProgress.completedModules, parentProgress.totalModules));
     const total = parentProgress.totalModules;
     const pct = Math.round((done / total) * 100);
     document.getElementById('pbar').style.width = pct + '%';
     document.getElementById('prog-label').textContent = done + ' / ' + total + ' মডিউল সম্পন্ন (' + pct + '%)';
-    if (subEl) {
-      subEl.style.display = 'block';
-      subEl.textContent = 'পদ্ধতি ধাপ সম্পন্ন: ' + completed.size + ' / ' + STEPS.length;
-    }
   } else {
     const pct = Math.round((completed.size / STEPS.length) * 100);
     document.getElementById('pbar').style.width = pct + '%';
     document.getElementById('prog-label').textContent = completed.size + ' / ' + STEPS.length + ' ধাপ সম্পন্ন (' + pct + '%)';
-    if (subEl) subEl.style.display = 'none';
   }
 }
 

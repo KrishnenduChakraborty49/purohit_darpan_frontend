@@ -70,7 +70,6 @@ body{
 .hero-author{font-size:.73rem;color:rgba(247,236,225,.52);margin-bottom:1.25rem;position:relative;z-index:1;font-family:'Noto Sans Bengali',sans-serif}
 
 /* PROGRESS */
-.prog-sub{font-size:.66rem;color:rgba(250,224,140,.55);margin-top:.35rem;text-align:right;font-family:'Noto Sans Bengali',sans-serif;display:none}
 .progress-wrap{
   max-width:390px;
   margin:0 auto 1.35rem;
@@ -299,7 +298,7 @@ body{
       <span>পূজার অগ্রগতি <button class="reset-btn" onclick="resetProgress()">রিসেট</button></span>
       <span id="prog-label">0 / 24 ধাপ সম্পন্ন</span>
     </div>
-    <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div><div class="prog-sub" id="prog-sub"></div>
+    <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div>
   </div>
 
   <div class="tabs">
@@ -827,22 +826,16 @@ function filterDay(day, btn){
 let parentProgress = null;
 
 function updateProgress(){
-  const subEl = document.getElementById('prog-sub');
   if (parentProgress && parentProgress.totalModules > 0) {
     const done = Math.max(0, Math.min(parentProgress.completedModules, parentProgress.totalModules));
     const total = parentProgress.totalModules;
     const pct = Math.round((done / total) * 100);
     document.getElementById('pbar').style.width = pct + '%';
     document.getElementById('prog-label').textContent = done + ' / ' + total + ' মডিউল সম্পন্ন (' + pct + '%)';
-    if (subEl) {
-      subEl.style.display = 'block';
-      subEl.textContent = 'পদ্ধতি ধাপ সম্পন্ন: ' + completed.size + ' / ' + STEPS.length;
-    }
   } else {
     const pct = Math.round((completed.size / STEPS.length) * 100);
     document.getElementById('pbar').style.width = pct + '%';
     document.getElementById('prog-label').textContent = completed.size + ' / ' + STEPS.length + ' ধাপ সম্পন্ন (' + pct + '%)';
-    if (subEl) subEl.style.display = 'none';
   }
 }
 
