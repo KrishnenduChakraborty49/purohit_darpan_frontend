@@ -119,7 +119,7 @@ export default function PDFViewer({ step, puja, onComplete }) {
     const isKaliGuide = !isDurgaGuide && (isKali || effectiveUrl.toLowerCase().includes('kali_puja_guide'));
 
     const guideTitle = isDurgaGuide
-      ? 'কালিকা-পুরাণীয় দুর্গাপূজাপদ্ধতি — সম্পূর্ণ গাইড'
+      ? 'শ্রীশ্রীদুর্গাপূজাপদ্ধতি — সম্পূর্ণ গাইড'
       : isKaliGuide
         ? (resource?.title || 'শ্রীশ্রীদক্ষিণকালী পূজা পদ্ধতি — সম্পূর্ণ গাইড')
         : (resource?.title || 'Interactive Study Guide');
