@@ -107,12 +107,32 @@ export const KALI_PUJA_STEPS = [
   }
 ];
 
+const getProgressStorageKey = (userId) => `pd_puja_progress_v1_${userId || 'guest'}`;
+
+const loadLocalProgressMap = (userId) => {
+  try {
+    const raw = localStorage.getItem(getProgressStorageKey(userId));
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+};
+
+const saveLocalProgressMap = (userId, map) => {
+  try {
+    localStorage.setItem(getProgressStorageKey(userId), JSON.stringify(map));
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+};
+
 export const usePujaStore = create((set, get) => ({
   pujas: FALLBACK_PUJAS,
   currentPuja: null,
   currentSteps: [],
   currentStep: null,
   activeFormat: 'DOC',
+  progressByPuja: {},
   loading: false,
   error: null,
 
@@ -141,8 +161,8 @@ export const usePujaStore = create((set, get) => ({
         axiosInstance.get(`/pujas/${pujaId}`),
         axiosInstance.get(`/pujas/${pujaId}/steps`),
       ]);
-      let steps = (stepsRes.data && stepsRes.data.length > 0) 
-        ? stepsRes.data 
+      let steps = (stepsRes.data && stepsRes.data.length > 0)
+        ? stepsRes.data
         : (isKali ? KALI_PUJA_STEPS : []);
 
       if (isKali) {
@@ -180,17 +200,141 @@ export const usePujaStore = create((set, get) => ({
     }
   },
 
+  fetchProgress: async (userId, pujaId) => {
+    const pKey = String(pujaId);
+    const localMap = loadLocalProgressMap(userId);
+    const mergedForPuja = { ...(localMap[pKey] || {}) };
+
+    // Hydrate immediately from localStorage so progress bar never flashes 0%
+    set((state) => ({
+      progressByPuja: {
+        ...state.progressByPuja,
+        [pKey]: mergedForPuja,
+      },
+    }));
+
+    if (!userId || !pujaId) return mergedForPuja;
+
+    try {
+      const { data } = await axiosInstance.get(`/progress/${userId}/${pujaId}`);
+      if (Array.isArray(data)) {
+        data.forEach((item) => {
+          const stepId = item?.step?.id ?? item?.stepId;
+          const fmt = item?.format;
+          if (!stepId || !fmt) return;
+          const sKey = String(stepId);
+          mergedForPuja[sKey] = {
+            ...(mergedForPuja[sKey] || {}),
+            [fmt]: Boolean(item.completed),
+          };
+        });
+
+        const nextAll = { ...loadLocalProgressMap(userId), [pKey]: mergedForPuja };
+        saveLocalProgressMap(userId, nextAll);
+        set((state) => ({
+          progressByPuja: {
+            ...state.progressByPuja,
+            [pKey]: mergedForPuja,
+          },
+        }));
+      }
+    } catch (err) {
+      console.warn('Could not sync progress from backend, using saved local progress:', err.message);
+    }
+
+    return mergedForPuja;
+  },
+
   setCurrentStep: (step) => set({ currentStep: step }),
 
   setActiveFormat: (format) => set({ activeFormat: format }),
 
   updateProgress: async (userId, pujaId, stepId, format, completed) => {
+    const pKey = String(pujaId);
+    const sKey = String(stepId);
+    const fmt = format || 'DOC';
+
+    // Optimistic update in store + localStorage so UI fills one by one immediately
+    const prevAll = loadLocalProgressMap(userId);
+    const currentPujaProgress = { ...(get().progressByPuja[pKey] || prevAll[pKey] || {}) };
+    const prevStep = { ...(currentPujaProgress[sKey] || {}) };
+
+    currentPujaProgress[sKey] = completed
+      ? { ...prevStep, [fmt]: true }
+      : { DOC: false, VIDEO: false, PDF: false };
+
+    const nextAll = { ...prevAll, [pKey]: currentPujaProgress };
+    saveLocalProgressMap(userId, nextAll);
+    set((state) => ({
+      progressByPuja: {
+        ...state.progressByPuja,
+        [pKey]: currentPujaProgress,
+      },
+    }));
+
+    if (!userId) return { synced: false, reason: 'guest' };
+
     try {
-      await axiosInstance.post('/progress/update', {
-        userId, pujaId, stepId, format, completed,
-      });
+      if (completed) {
+        await axiosInstance.post('/progress/update', {
+          userId, pujaId, stepId, format: fmt, completed: true,
+        });
+      } else {
+        // Clear any previously completed formats for this step on the backend
+        const formatsToClear = Object.entries(prevStep)
+          .filter(([, val]) => Boolean(val))
+          .map(([f]) => f);
+        if (formatsToClear.length === 0) formatsToClear.push(fmt);
+        await Promise.allSettled(
+          formatsToClear.map((f) =>
+            axiosInstance.post('/progress/update', {
+              userId, pujaId, stepId, format: f, completed: false,
+            })
+          )
+        );
+      }
+      return { synced: true };
     } catch (err) {
-      console.error('Progress update failed:', err);
+      console.warn('Progress backend sync failed (kept locally):', err.message);
+      return { synced: false, error: err.message };
+    }
+  },
+
+  resetPujaProgress: async (userId, pujaId) => {
+    const pKey = String(pujaId);
+    const prevAll = loadLocalProgressMap(userId);
+    const previous = { ...(get().progressByPuja[pKey] || prevAll[pKey] || {}) };
+
+    const nextAll = { ...prevAll, [pKey]: {} };
+    saveLocalProgressMap(userId, nextAll);
+    set((state) => ({
+      progressByPuja: {
+        ...state.progressByPuja,
+        [pKey]: {},
+      },
+    }));
+
+    if (!userId) return;
+
+    const tasks = [];
+    Object.entries(previous).forEach(([stepId, formats]) => {
+      Object.entries(formats || {}).forEach(([fmt, isDone]) => {
+        if (isDone) {
+          tasks.push(
+            axiosInstance.post('/progress/update', {
+              userId,
+              pujaId,
+              stepId: Number(stepId),
+              format: fmt,
+              completed: false,
+            })
+          );
+        }
+      });
+    });
+
+    if (tasks.length > 0) {
+      await Promise.allSettled(tasks);
     }
   },
 

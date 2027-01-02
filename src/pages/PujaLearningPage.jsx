@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { usePujaStore } from '../store/pujaStore';
 import { useAuthStore } from '../store/authStore';
 import { useAIStore } from '../store/aiStore';
-import { BookOpen, Play, FileText, ChevronLeft, ChevronRight, CheckCircle, Edit3, Plus, X, Save } from 'lucide-react';
+import { BookOpen, Play, FileText, ChevronLeft, ChevronRight, CheckCircle, Check, RotateCcw, Edit3, Plus, X, Save } from 'lucide-react';
 import DocumentationViewer from '../components/puja/DocumentationViewer';
 import VideoPlayer from '../components/puja/VideoPlayer';
 import PDFViewer from '../components/puja/PDFViewer';
@@ -26,7 +26,10 @@ export default function PujaLearningPage() {
     fetchPuja,
     setCurrentStep,
     setActiveFormat,
+    progressByPuja,
+    fetchProgress,
     updateProgress,
+    resetPujaProgress,
     updateStep,
     addStep,
     loading
@@ -46,8 +49,10 @@ export default function PujaLearningPage() {
     description: '',
   });
 
+  const userId = user?.userId ?? user?.id;
+
   useEffect(() => {
-    setIsFormatCompleted(activeFormat === 'DOC');
+    setIsFormatCompleted(activeFormat === 'DOC' || activeFormat === 'PDF');
   }, [currentStep, activeFormat]);
 
   const { setContext } = useAIStore();
@@ -55,6 +60,13 @@ export default function PujaLearningPage() {
   useEffect(() => {
     if (pujaId) fetchPuja(pujaId);
   }, [pujaId]);
+
+  // Load saved module progress from backend (with instant local fallback)
+  useEffect(() => {
+    if (currentPuja?.id) {
+      fetchProgress(userId, currentPuja.id);
+    }
+  }, [userId, currentPuja?.id, fetchProgress]);
 
   // Inject context into AI store whenever step/puja changes
   useEffect(() => {
@@ -68,22 +80,53 @@ export default function PujaLearningPage() {
   }, [currentPuja, currentStep]);
 
   const stepIndex = currentSteps.findIndex((s) => s.id === currentStep?.id);
+  const pujaProgress = currentPuja ? (progressByPuja[String(currentPuja.id)] || {}) : {};
+  const isStepCompleted = (stepId) => {
+    const entry = pujaProgress[String(stepId)];
+    return Boolean(entry && (entry.DOC || entry.VIDEO || entry.PDF));
+  };
+  const completedStepOrders = currentSteps
+    .map((s, idx) => (isStepCompleted(s.id) ? idx + 1 : null))
+    .filter(Boolean);
+  const completedCount = completedStepOrders.length;
+  const totalCount = currentSteps.length;
+  const progressPct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+  const isCurrentStepCompleted = currentStep ? isStepCompleted(currentStep.id) : false;
+
+  const markComplete = async (targetStep = currentStep) => {
+    if (!currentPuja || !targetStep) return;
+    if (!isStepCompleted(targetStep.id)) {
+      await updateProgress(userId, currentPuja.id, targetStep.id, activeFormat, true);
+    }
+  };
+
+  const toggleCurrentStepComplete = async () => {
+    if (!currentPuja || !currentStep) return;
+    const nextState = !isCurrentStepCompleted;
+    await updateProgress(userId, currentPuja.id, currentStep.id, activeFormat, nextState);
+    if (nextState) {
+      toast.success(`ধাপ ${stepIndex + 1} সম্পন্ন হয়েছে! ✓`);
+    } else {
+      toast('Step marked incomplete');
+    }
+  };
+
+  const handleResetProgress = async () => {
+    if (!currentPuja) return;
+    await resetPujaProgress(userId, currentPuja.id);
+    toast.success('পূজার অগ্রগতি রিসেট হয়েছে');
+  };
 
   const goNext = () => {
     if (stepIndex < currentSteps.length - 1) {
+      const doneStep = currentStep;
+      markComplete(doneStep);
       setCurrentStep(currentSteps[stepIndex + 1]);
-      markComplete();
     }
   };
 
   const goPrev = () => {
     if (stepIndex > 0) setCurrentStep(currentSteps[stepIndex - 1]);
-  };
-
-  const markComplete = () => {
-    if (user && currentPuja && currentStep) {
-      updateProgress(user.userId, currentPuja.id, currentStep.id, activeFormat, true);
-    }
   };
 
   const handleOpenEditModal = (step) => {
@@ -222,36 +265,76 @@ export default function PujaLearningPage() {
                 </button>
               </div>
 
-              <div className="divide-y divide-orange-500/10">
-                {currentSteps.map((step, idx) => (
-                  <button
-                    key={step.id || idx}
-                    onClick={() => setCurrentStep(step)}
-                    className={`w-full text-left px-4 py-3 flex items-start gap-3 transition-colors
-                      ${currentStep?.id === step.id
-                        ? 'bg-orange-500/15 border-l-2 border-orange-400'
-                        : 'hover:bg-orange-500/5 text-orange-200/60'
-                      }`}>
-                    <span className={`flex-shrink-0 w-5 h-5 rounded-full border flex items-center justify-center text-xs
-                      ${currentStep?.id === step.id ? 'border-orange-400 text-orange-400 font-bold' : 'border-orange-500/30 text-orange-500/50'}`}>
-                      {idx + 1}
+              {/* Live Puja Progress Bar (পূজার অগ্রগতি) */}
+              {totalCount > 0 && (
+                <div className="px-4 py-3 bg-[#120b06]/70 border-b border-amber-400/15">
+                  <div className="flex items-center justify-between text-[11px] mb-1.5">
+                    <span className="text-amber-200/80 font-medium flex items-center gap-1.5">
+                      পূজার অগ্রগতি
+                      {completedCount > 0 && (
+                        <button
+                          onClick={handleResetProgress}
+                          className="inline-flex items-center gap-0.5 text-[10px] text-amber-300/60 hover:text-amber-200 underline underline-offset-2 transition-colors"
+                          title="Reset progress"
+                        >
+                          <RotateCcw size={9} /> রিসেট
+                        </button>
+                      )}
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <p className={`text-sm truncate ${currentStep?.id === step.id ? 'text-orange-200 font-medium' : 'text-orange-200/60'}`}>
-                        {step.title}
-                      </p>
-                      {step.titleBengali ? (
-                        <p className="text-xs text-orange-400/70 truncate mt-0.5 font-medium">
-                          {step.titleBengali}
+                    <span className="text-amber-300 font-semibold tabular-nums">
+                      {completedCount} / {totalCount} ({progressPct}%)
+                    </span>
+                  </div>
+                  <div className="h-2 bg-stone-800/90 rounded-full overflow-hidden border border-amber-400/10">
+                    <div
+                      className="h-full bg-gradient-to-r from-orange-600 via-amber-500 to-emerald-400 rounded-full transition-all duration-500 ease-out"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="divide-y divide-orange-500/10">
+                {currentSteps.map((step, idx) => {
+                  const done = isStepCompleted(step.id);
+                  const active = currentStep?.id === step.id;
+                  return (
+                    <button
+                      key={step.id || idx}
+                      onClick={() => setCurrentStep(step)}
+                      className={`w-full text-left px-4 py-3 flex items-start gap-3 transition-colors
+                        ${active
+                          ? 'bg-orange-500/15 border-l-2 border-orange-400'
+                          : done
+                            ? 'bg-emerald-500/5 hover:bg-emerald-500/10'
+                            : 'hover:bg-orange-500/5 text-orange-200/60'
+                        }`}>
+                      <span className={`flex-shrink-0 w-5 h-5 rounded-full border flex items-center justify-center text-xs transition-all
+                        ${done
+                          ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold'
+                          : active
+                            ? 'border-orange-400 text-orange-400 font-bold'
+                            : 'border-orange-500/30 text-orange-500/50'
+                        }`}>
+                        {done ? <Check size={12} strokeWidth={3} /> : idx + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className={`text-sm truncate ${active ? 'text-orange-200 font-medium' : done ? 'text-emerald-200/90 font-medium' : 'text-orange-200/60'}`}>
+                          {step.title}
                         </p>
-                      ) : step.titleDevanagari ? (
-                        <p className="font-devanagari text-xs text-orange-400/50 truncate mt-0.5">
-                          {step.titleDevanagari}
-                        </p>
-                      ) : null}
-                    </div>
-                  </button>
-                ))}
+                        {step.titleBengali ? (
+                          <p className={`text-xs truncate mt-0.5 font-medium ${done ? 'text-emerald-300/70' : 'text-orange-400/70'}`}>
+                            {step.titleBengali}
+                          </p>
+                        ) : step.titleDevanagari ? (
+                          <p className="font-devanagari text-xs text-orange-400/50 truncate mt-0.5">
+                            {step.titleDevanagari}
+                          </p>
+                        ) : null}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -316,7 +399,24 @@ export default function PujaLearningPage() {
                 {activeFormat === 'DOC' && <DocumentationViewer step={currentStep} />}
                 
                 {activeFormat === 'VIDEO' && <VideoPlayer step={currentStep} onComplete={() => setIsFormatCompleted(true)} />}
-                {activeFormat === 'PDF' && <PDFViewer step={currentStep} puja={currentPuja} onComplete={() => setIsFormatCompleted(true)} />}
+                {activeFormat === 'PDF' && (
+                  <PDFViewer
+                    step={currentStep}
+                    puja={currentPuja}
+                    onComplete={() => setIsFormatCompleted(true)}
+                    progress={{
+                      completedModules: completedCount,
+                      totalModules: totalCount,
+                      completedStepOrders,
+                      currentStepOrder: stepIndex + 1,
+                      currentStepTitle: currentStep?.titleBengali || currentStep?.title || '',
+                      isCurrentStepCompleted,
+                      pujaName: currentPuja?.name || '',
+                    }}
+                    onMarkCurrentStep={() => markComplete(currentStep)}
+                    onResetProgress={handleResetProgress}
+                  />
+                )}
               </div>
             )}
 
@@ -333,13 +433,16 @@ export default function PujaLearningPage() {
               </button>
 
               <button
-                onClick={markComplete}
-                disabled={!isFormatCompleted}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl
-                           bg-green-600/20 border border-green-500/30 text-green-400
-                           disabled:opacity-40 disabled:cursor-not-allowed
-                           hover:bg-green-600/30 transition-all text-sm">
-                <CheckCircle size={16} /> Mark Complete
+                onClick={toggleCurrentStepComplete}
+                disabled={!isCurrentStepCompleted && !isFormatCompleted}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl border transition-all text-sm font-medium
+                  disabled:opacity-40 disabled:cursor-not-allowed
+                  ${isCurrentStepCompleted
+                    ? 'bg-emerald-500/25 border-emerald-400/60 text-emerald-200 hover:bg-emerald-500/35 shadow-sm shadow-emerald-500/10'
+                    : 'bg-green-600/20 border-green-500/35 text-green-300 hover:bg-green-600/30'
+                  }`}>
+                <CheckCircle size={16} />
+                {isCurrentStepCompleted ? 'সম্পন্ন হয়েছে ✓' : 'Mark Complete'}
               </button>
 
               <button

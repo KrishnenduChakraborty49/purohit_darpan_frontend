@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import { useAuthStore } from '../../store/authStore';
 import axiosInstance from '../../api/axiosInstance';
@@ -10,7 +10,7 @@ import 'react-pdf/dist/Page/TextLayer.css';
 // Use a CDN worker for PDF.js
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
-export default function PDFViewer({ step, puja, onComplete }) {
+export default function PDFViewer({ step, puja, onComplete, progress, onMarkCurrentStep, onResetProgress }) {
   const { user } = useAuthStore();
   const resource = step?.pdfResource;
   const [numPages, setNumPages] = useState(null);
@@ -19,6 +19,7 @@ export default function PDFViewer({ step, puja, onComplete }) {
   const [selectedAnnotation, setSelectedAnnotation] = useState('');
   const [showAnnotationInput, setShowAnnotationInput] = useState(false);
   const [clickPos, setClickPos] = useState({ x: 0.5, y: 0.5 });
+  const iframeRef = useRef(null);
 
   const fileUrl = resource?.fileUrl;
 
@@ -103,6 +104,47 @@ export default function PDFViewer({ step, puja, onComplete }) {
     ? ((fileUrl && fileUrl.toLowerCase().endsWith('.pdf')) ? fileUrl : '/pdfs/durga-puja-paddhati.pdf')
     : null;
 
+  const isHtmlGuide = Boolean(effectiveUrl && effectiveUrl.toLowerCase().includes('.html'));
+
+  const postProgressToIframe = useCallback(() => {
+    if (!isHtmlGuide || !iframeRef.current?.contentWindow || !progress) return;
+    iframeRef.current.contentWindow.postMessage(
+      { type: 'PUROHIT_PROGRESS_SYNC', payload: progress },
+      window.location.origin
+    );
+  }, [isHtmlGuide, progress]);
+
+  // Enable Mark Complete immediately when viewing an interactive HTML study guide
+  useEffect(() => {
+    if (isHtmlGuide) {
+      onComplete?.();
+    }
+  }, [isHtmlGuide, effectiveUrl, step?.id]);
+
+  // Push live module progress into the embedded guide whenever it changes
+  useEffect(() => {
+    postProgressToIframe();
+  }, [postProgressToIframe]);
+
+  // Listen for ready / reset / complete events coming from the embedded HTML guide
+  useEffect(() => {
+    if (!isHtmlGuide) return;
+    const handleMessage = (event) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.source !== iframeRef.current?.contentWindow) return;
+      const msg = event.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'PUROHIT_GUIDE_READY') {
+        postProgressToIframe();
+      } else if (msg.type === 'PUROHIT_PROGRESS_RESET') {
+        onResetProgress?.();
+      } else if (msg.type === 'PUROHIT_MARK_CURRENT_STEP') {
+        onMarkCurrentStep?.();
+      }
+    };
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [isHtmlGuide, postProgressToIframe, onResetProgress, onMarkCurrentStep]);
   if (!effectiveUrl) {
     return (
       <div className="sacred-card p-12 text-center">
@@ -170,8 +212,10 @@ export default function PDFViewer({ step, puja, onComplete }) {
         {/* Embedded HTML Frame */}
         <div className={`w-full h-[85vh] ${iframeBg}`}>
           <iframe
+            ref={iframeRef}
             src={effectiveUrl}
             title={guideTitle}
+            onLoad={postProgressToIframe}
             className="w-full h-full border-0"
           />
         </div>
