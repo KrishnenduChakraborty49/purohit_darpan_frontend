@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>শ্রীশ্রীসরস্বতী পূজাপদ্ধতি — সম্পূর্ণ গাইড</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090814;
+  --bg2: #121024;
+  --bg3: #1a1733;
+  --gold: #f0c24b;
+  --gold2: #fde68a;
+  --goldBg: rgba(240,194,75,0.09);
+  --goldBorder: rgba(240,194,75,0.24);
+  --accent: #6366f1;
+  --accentBg: rgba(99,102,241,0.12);
+  --accentBorder: rgba(129,140,248,0.34);
+  --emerald: #10b981;
+  --emeraldBg: rgba(16,185,129,0.1);
+  --text: #f7f0e6;
+  --text2: #cbbaa9;
+  --text3: #8c7a6a;
+  --mantra: #fde68a;
+  --border: rgba(230,184,76,0.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Serif Bengali','Tiro Bangla',Georgia,serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.8;
+  min-height:100vh;
+}
+.hero{
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(99,102,241,0.28), transparent 68%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(230,184,76,0.12), transparent 70%),
+    linear-gradient(180deg, #161136 0%, var(--bg) 100%);
+  padding:2.4rem 1.25rem 0;
+  text-align:center;
+  border-bottom:1px solid var(--goldBorder);
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(230,184,76,0.08) 1px, transparent 1px);
+  background-size:28px 28px;
+  opacity:.32;
+  pointer-events:none;
+}
+.hero-lamp{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.22),transparent 70%);margin-bottom:.65rem;filter:drop-shadow(0 0 18px rgba(245,158,11,.45));position:relative;z-index:1}
+.hero-tag{font-size:.72rem;letter-spacing:.2em;color:rgba(250,224,140,.78);margin-bottom:.4rem;font-family:'Noto Sans Bengali',sans-serif;position:relative;z-index:1}
+.hero-title{font-size:clamp(1.65rem,4.5vw,2.55rem);font-weight:700;background:linear-gradient(135deg,#fff8e7 0%,var(--gold2) 45%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.3;margin-bottom:.4rem;position:relative;z-index:1}
+.hero-sub{font-size:.9rem;color:rgba(247,240,230,.72);margin-bottom:.3rem;font-family:'Noto Sans Bengali',sans-serif;position:relative;z-index:1}
+.hero-author{font-size:.76rem;color:rgba(230,184,76,.62);margin-bottom:1.35rem;font-family:'Noto Sans Bengali',sans-serif;position:relative;z-index:1}
+
+.progress-wrap{max-width:390px;margin:0 auto 1.3rem;padding:.75rem 1.05rem;background:rgba(230,184,76,.07);border:1px solid var(--goldBorder);border-radius:14px;position:relative;z-index:1}
+.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:rgba(250,224,140,.85);margin-bottom:.45rem;font-family:'Noto Sans Bengali',sans-serif}
+.progress-bar{height:6px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .45s ease}
+.reset-btn{margin-left:.45rem;background:none;border:none;color:rgba(250,224,140,.55);font-size:.66rem;text-decoration:underline;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif}
+.reset-btn:hover{color:var(--gold2)}
+
+.tabs{display:flex;justify-content:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.35);position:relative;z-index:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{padding:.8rem 1.05rem;font-size:.78rem;font-family:'Noto Sans Bengali',sans-serif;background:none;border:none;border-bottom:2px solid transparent;color:rgba(247,240,230,.52);cursor:pointer;white-space:nowrap;transition:all .2s;font-weight:400}
+.tab-btn.active{color:var(--gold2);border-bottom-color:var(--gold);font-weight:600}
+.tab-btn:hover:not(.active){color:rgba(247,240,230,.85)}
+
+.content{padding:1.6rem 1.2rem 3rem;max-width:880px;margin:0 auto}
+.section{display:none;animation:fadeUp .28s ease}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.card,.mantra-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.35rem;margin-bottom:1.05rem}
+.card-gold{border-color:var(--goldBorder);background:linear-gradient(135deg,rgba(230,184,76,.08),var(--bg2))}
+.card-accent{border-color:var(--accentBorder);background:linear-gradient(135deg,var(--accentBg),var(--bg2))}
+.card-title,.ch-header{font-size:.98rem;font-weight:700;color:var(--gold2);margin-bottom:.5rem;font-family:'Noto Sans Bengali',sans-serif}
+.card-body{font-size:.88rem;color:var(--text2);line-height:1.85;font-family:'Noto Sans Bengali',sans-serif}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin:1rem 0 1.2rem}
+.info-card{display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;background:var(--bg2);border:1px solid var(--border);border-radius:14px}
+.info-icon{font-size:1.45rem;flex-shrink:0}
+.info-lbl{font-size:.66rem;color:var(--text3);font-family:'Noto Sans Bengali',sans-serif}
+.info-val{font-size:.82rem;color:var(--text);font-weight:600;font-family:'Noto Sans Bengali',sans-serif}
+
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.45rem .9rem;margin-top:.6rem}
+.toc-item{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:var(--text2);font-family:'Noto Sans Bengali',sans-serif}
+.toc-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+.supply-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.5rem}
+.supply-chip{display:flex;align-items:center;gap:.55rem;padding:.52rem .75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;font-size:.81rem;color:var(--text);font-family:'Noto Sans Bengali',sans-serif}
+.supply-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+.toolbar{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.15rem}
+.search-input{width:100%;padding:.65rem .95rem;background:var(--bg2);border:1px solid var(--goldBorder);border-radius:11px;color:var(--text);font-size:.84rem;font-family:'Noto Sans Bengali',sans-serif;outline:none}
+.search-input:focus{border-color:var(--gold)}
+.day-filters{display:flex;gap:.45rem;flex-wrap:wrap}
+.day-btn{padding:.34rem .82rem;border-radius:99px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);font-size:.74rem;font-family:'Noto Sans Bengali',sans-serif;cursor:pointer;transition:all .18s}
+.day-btn.active{background:var(--goldBg);border-color:var(--gold);color:var(--gold2);font-weight:600}
+
+.step-wrap{display:flex;gap:.95rem;margin-bottom:.2rem}
+.step-timeline{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:38px}
+.step-circle{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1.5px solid var(--goldBorder);font-size:1.05rem;cursor:pointer;transition:all .2s;flex-shrink:0}
+.step-circle.open{border-color:var(--gold);box-shadow:0 0 0 4px rgba(230,184,76,.12)}
+.step-circle.done{background:var(--emerald);border-color:var(--emerald);color:#04120c;font-weight:700;font-size:.95rem}
+.step-connector{width:2px;flex:1;min-height:14px;background:linear-gradient(180deg,var(--goldBorder),rgba(230,184,76,.05));margin:3px 0}
+.step-body{flex:1;min-width:0;padding-bottom:.85rem}
+.step-header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.72rem .95rem;background:var(--bg2);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .18s}
+.step-header:hover{border-color:var(--goldBorder)}
+.step-name{font-size:.88rem;font-weight:600;color:var(--text);font-family:'Noto Sans Bengali',sans-serif}
+.step-name.done{color:var(--text3);text-decoration:line-through}
+.step-badge{font-size:.66rem;padding:.18rem .58rem;border-radius:99px;font-family:'Noto Sans Bengali',sans-serif;white-space:nowrap;flex-shrink:0}
+.step-detail{display:none;margin-top:.45rem;padding:.95rem 1.05rem;background:var(--bg2);border:1px solid var(--goldBorder);border-radius:12px}
+.step-detail.open{display:block;animation:fadeUp .2s ease}
+.step-desc{font-size:.85rem;color:var(--text2);line-height:1.8;margin-bottom:.65rem;font-family:'Noto Sans Bengali',sans-serif}
+
+.mantra-box{margin:.65rem 0;padding:.85rem 1rem;background:rgba(0,0,0,.38);border:1px dashed var(--goldBorder);border-radius:11px;position:relative}
+.mantra-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.mantra-label{font-size:.68rem;color:rgba(250,224,140,.72);font-family:'Noto Sans Bengali',sans-serif;letter-spacing:.05em}
+.copy-btn{padding:.18rem .58rem;border-radius:6px;background:rgba(230,184,76,.12);border:1px solid var(--goldBorder);color:var(--gold2);font-size:.66rem;font-family:'Noto Sans Bengali',sans-serif;cursor:pointer}
+.copy-btn:hover{background:rgba(230,184,76,.22)}
+.mantra-text{font-size:.9rem;color:var(--mantra);white-space:pre-line;line-height:1.95}
+.tip{margin-top:.55rem;padding:.58rem .82rem;background:var(--goldBg);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;font-size:.79rem;color:var(--text2);font-family:'Noto Sans Bengali',sans-serif}
+.done-btn{margin-top:.75rem;padding:.45rem 1rem;background:linear-gradient(135deg,var(--accent),#b45309);color:#fff;border:none;border-radius:9px;font-size:.76rem;font-weight:600;font-family:'Noto Sans Bengali',sans-serif;cursor:pointer;transition:all .18s}
+.done-btn:hover{filter:brightness(1.1)}
+.done-btn.undone{background:var(--emeraldBg);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
+
+.faq-item{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:.6rem;overflow:hidden}
+.faq-q{padding:.85rem 1rem;font-size:.86rem;font-weight:600;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:.6rem;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif}
+.faq-q.active{color:var(--gold2);border-bottom:1px solid var(--border)}
+.faq-a{display:none;padding:.85rem 1rem;font-size:.84rem;color:var(--text2);line-height:1.85;font-family:'Noto Sans Bengali',sans-serif}
+.faq-a.open{display:block}
+
+footer{text-align:center;padding:1.5rem 1rem 2rem;border-top:1px solid var(--border);color:var(--text3);font-size:.74rem;font-family:'Noto Sans Bengali',sans-serif}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-lamp">
+    <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 10C32 10 42 22 42 30C42 35.5 37.5 40 32 40C26.5 40 22 35.5 22 30C22 22 32 10 32 10Z" fill="url(#f1)"/>
+      <path d="M12 38H52C52 46 43 52 32 52C21 52 12 46 12 38Z" fill="url(#b1)"/>
+      <defs>
+        <linearGradient id="f1" x1="32" y1="10" x2="32" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fff7ed"/><stop offset="0.5" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea580c"/>
+        </linearGradient>
+        <linearGradient id="b1" x1="12" y1="38" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fcd34d"/><stop offset="0.55" stop-color="#d97706"/><stop offset="1" stop-color="#7c2d12"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="hero-tag">বসন্ত পঞ্চমী · বিদ্যা, কলা ও সংগীতের আরাধনা</div>
+  <h1 class="hero-title">শ্রীশ্রীসরস্বতী পূজাপদ্ধতি</h1>
+  <div class="hero-sub">শ্রীপঞ্চমী পূজাবিধি, ধ্যান, পুষ্পাঞ্জলি, অঞ্জলি, স্তোত্র, হাতেখড়ি ও ফর্দমালা সহ</div>
+  <div class="hero-author">পুরোহিত দর্পণ প্রামাণিক সংকলন · মাঘ শুক্লা পঞ্চমী</div>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>পূজার অগ্রগতি <button class="reset-btn" onclick="resetProgress()">রিসেট</button></span>
+      <span id="prog-label">0 / 14 ধাপ সম্পন্ন (0%)</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('intro',this)">ভূমিকা</button>
+    <button class="tab-btn" onclick="switchTab('supplies',this)">সামগ্রী</button>
+    <button class="tab-btn" onclick="switchTab('steps',this)">পূজাপদ্ধতি</button>
+    <button class="tab-btn" onclick="switchTab('dhyana',this)">ধ্যান ও মন্ত্র</button>
+    <button class="tab-btn" onclick="switchTab('stotra',this)">পুষ্পাঞ্জলি ও স্তোত্র</button>
+    <button class="tab-btn" onclick="switchTab('faq',this)">জিজ্ঞাসা</button>
+  </div>
+</div>
+
+<div class="content">
+  <!-- INTRO -->
+  <div id="tab-intro" class="section active">
+    <div class="card card-gold">
+      <div class="card-title">মা সরস্বতীর আরাধনার তাৎপর্য</div>
+      <div class="card-body">মাঘ মাসের শুক্লা পঞ্চমী তিথিতে বাগদেবী শ্রীশ্রীসরস্বতীর আরাধনা করা হয়। তিনি বিদ্যা, জ্ঞান, সংগীত, শিল্পকলা ও প্রজ্ঞার অধিষ্ঠাত্রী দেবী। শ্বেতবস্ত্র, বীণা, পুস্তক ও অক্ষমালা তাঁর পবিত্র জ্ঞান ও শুদ্ধতার প্রতীক। বসন্ত পঞ্চমীর এই পুণ্য তিথিতে শিশুদের হাতেখড়ি ও বিদ্যারম্ভ অনুষ্ঠিত হয়।</div>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">শুভ সময় ও বিধি-সংকেত</div>
+      <div class="card-body">সরস্বতী পূজা সাধারণত সকাল বেলায় পঞ্চমী তিথি থাকা অবস্থায় সম্পন্ন করা হয়। পূজার দিন পলাশ ও হলুদ গাঁদা ফুল, আমের মুকুল, যবের শিষ, বই-খাতা-কলম ও বাদ্যযন্ত্র দেবীর চরণে নিবেদন করা হয়। পুষ্পাঞ্জলি শেষ না হওয়া পর্যন্ত কুল (বদরী ফল) নিবেদন বা ভক্ষণ করা হয় না।</div>
+    </div>
+    <div class="info-grid">
+    <div class="info-card"><div class="info-icon">📅</div><div><div class="info-lbl">পবিত্র তিথি</div><div class="info-val">মাঘ শুক্লা পঞ্চমী (বসন্ত পঞ্চমী)</div></div></div>
+    <div class="info-card"><div class="info-icon">🕉️</div><div><div class="info-lbl">মূল বীজমন্ত্র</div><div class="info-val">ওঁ ঐং সরস্বত্যৈ নমঃ</div></div></div>
+    <div class="info-card"><div class="info-icon">🌸</div><div><div class="info-lbl">প্রিয় পুষ্প</div><div class="info-val">পলাশ, শ্বেতপদ্ম, হলুদ গাঁদা</div></div></div>
+    <div class="info-card"><div class="info-icon">🦢</div><div><div class="info-lbl">বাহন ও প্রতীক</div><div class="info-val">শ্বেতহংস, বীণা, পুস্তক</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">সূচিপত্র</div>
+      <div class="toc-grid">
+      <div class="toc-item"><span class="toc-dot"></span><span>আচমন ও বিষ্ণুস্মরণ</span></div>
+      <div class="toc-item"><span class="toc-dot"></span><span>সঙ্কল্প ও ঘটস্থাপন</span></div>
+      <div class="toc-item"><span class="toc-dot"></span><span>গণেশাদি ও পঞ্চদেবতা পূজা</span></div>
+      <div class="toc-item"><span class="toc-dot"></span><span>শ্রীসরস্বতীর ধ্যান ও আবাহন</span></div>
+      <div class="toc-item"><span class="toc-dot"></span><span>ষোড়শোপচার / দশোপচার পূজা</span></div>
+      <div class="toc-item"><span class="toc-dot"></span><span>পুস্তক, লেখনী ও দোয়াত পূজা</span></div>
+      <div class="toc-item"><span class="toc-dot"></span><span>হাতেখড়ি (বিদ্যারম্ভ) বিধি</span></div>
+      <div class="toc-item"><span class="toc-dot"></span><span>পুষ্পাঞ্জলি, স্তোত্র ও প্রণাম</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPLIES -->
+  <div id="tab-supplies" class="section">
+  <div class="card">
+    <div class="card-title">মূল পূজার সামগ্রী (ফর্দ)</div>
+    <div class="card-body" style="margin-bottom:.7rem">বসন্ত পঞ্চমীর পূজার জন্য প্রয়োজনীয় প্রধান দ্রব্যসমূহ:</div>
+    <div class="supply-grid">
+      <div class="supply-chip"><div class="supply-dot"></div>সরস্বতী প্রতিমা বা পট</div>
+      <div class="supply-chip"><div class="supply-dot"></div>ঘট, আম্রপল্লব, সশীষ ডাব</div>
+      <div class="supply-chip"><div class="supply-dot"></div>সিঁদুর, আলতা, চন্দন, কুমকুম</div>
+      <div class="supply-chip"><div class="supply-dot"></div>হলুদ ও সাদা কাপড় (বাসন্তী শাড়ি)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>আসনের জন্য লাল বা হলুদ কাপড়</div>
+      <div class="supply-chip"><div class="supply-dot"></div>ধূপ, দীপ, কর্পূর, পঞ্চপ্রদীপ</div>
+      <div class="supply-chip"><div class="supply-dot"></div>পলাশ ফুল, গাঁদা ফুল, শ্বেতপুষ্প</div>
+      <div class="supply-chip"><div class="supply-dot"></div>বেলপাতা, দূর্বা, তুলসীপাতা</div>
+      <div class="supply-chip"><div class="supply-dot"></div>পঞ্চগব্য, পঞ্চামৃত, মধুপর্ক</div>
+      <div class="supply-chip"><div class="supply-dot"></div>আমের মুকুল ও যবের শিষ</div>
+      <div class="supply-chip"><div class="supply-dot"></div>নূতন দোয়াত, খাগের কলম ও বই-খাতা</div>
+      <div class="supply-chip"><div class="supply-dot"></div>শাঁখ, ঘণ্টা, তাম্রকুণ্ড ও কোশাকুশি</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">নৈবেদ্য ও ফল-মূল</div>
+    <div class="card-body" style="margin-bottom:.7rem">দেবীকে নিবেদনের জন্য পবিত্র ভোগ ও ফলসমূহ:</div>
+    <div class="supply-grid">
+      <div class="supply-chip"><div class="supply-dot"></div>আতপ চাল, চিনি, সন্দেশ, মিষ্টি</div>
+      <div class="supply-chip"><div class="supply-dot"></div>কুল (বদরী ফল — অঞ্জলির পর নিবেদন)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>কলা, আপেল, কমলা, শাঁখালু, নাসপাতি</div>
+      <div class="supply-chip"><div class="supply-dot"></div>পঞ্চফল ও কাঁচা নারকেল</div>
+      <div class="supply-chip"><div class="supply-dot"></div>খিচুড়ি, লাবড়া, পায়েস (ভোগের জন্য)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>তিল, হরিতকী, গুড়, পান-সুপারি</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- STEPS -->
+  <div id="tab-steps" class="section">
+    <div class="toolbar">
+      <input class="search-input" id="step-search" type="text" placeholder="ধাপ বা মন্ত্র খুঁজুন..." oninput="buildSteps()">
+      <div class="day-filters">
+      <button class="day-btn active" onclick="filterPhase('all',this)">সকল ধাপ</button>
+      <button class="day-btn" onclick="filterPhase('prep',this)">প্রস্তুতি</button>
+      <button class="day-btn" onclick="filterPhase('main',this)">মূল পূজা</button>
+      <button class="day-btn" onclick="filterPhase('end',this)">অঞ্জলি ও সমাপ্তি</button>
+      </div>
+    </div>
+    <div id="steps-container"></div>
+  </div>
+
+  <!-- DHYANA & NYASA -->
+  <div id="tab-dhyana" class="section">
+  <div class="mantra-card">
+    <div class="ch-header">১. শ্রীশ্রীসরস্বতীর মূল ধ্যান</div>
+    <div class="card-body">কূর্মাসনে উপবেশন করিয়া হাতে সাদা ফুল লইয়া শ্বেতপদ্মাসনা বীণাপাণি মা সরস্বতীর ধ্যান করিবেন।</div>
+    <div class="mantra-box">
+      <div class="mantra-head"><span class="mantra-label">ধ্যান মন্ত্র</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+      <div class="mantra-text">ওঁ তরুণশকলমিন্দোর্বিভ্রতী শুভ্রকান্তিঃ
+কুচভরণমিতাঙ্গী সন্নিষণ্ণা সিতাব্জে।
+নিজকরকমলোদ্যল্লেখনীপুস্তকশ্রীঃ
+সকলবিভবসিদ্ধ্যৈ পাতু বাগ্দেবতা নঃ।।</div>
+    </div>
+    <div class="tip">💡 ধ্যান শেষে পুষ্পটি নিজের মস্তকে রাখিয়া মানস পূজা সম্পন্ন করিবেন।</div>
+  </div>
+  <div class="mantra-card">
+    <div class="ch-header">২. বীজমন্ত্র ও জপ</div>
+    <div class="card-body">বিদ্যা, স্মৃতিশক্তি ও বাগসিদ্ধির জন্য এই মন্ত্র ১০৮ বার বা অন্তত ১০ বার জপ করিবেন।</div>
+    <div class="mantra-box">
+      <div class="mantra-head"><span class="mantra-label">মূল মন্ত্র</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+      <div class="mantra-text">ওঁ ঐং সরস্বত্যৈ নমঃ।।
+অথবা:
+ওঁ ঐং হ্রীং ক্লীং মহা সরস্বত্যৈ নমঃ।।</div>
+    </div>
+    <div class="tip">💡 “ঐং” (আইং) হল বাগভব বীজ — এটি শুদ্ধ বুদ্ধি ও বাক্‌শক্তি জাগ্রত করে।</div>
+  </div>
+  <div class="mantra-card">
+    <div class="ch-header">৩. পুস্তক, লেখনী ও মসীপাত্র (দোয়াত) পূজা</div>
+    <div class="card-body">দেবীর সামনে বই-খাতা, খাগের কলম ও দোয়াত রাখিয়া পুষ্প-চন্দনে পূজা করিবেন।</div>
+    <div class="mantra-box">
+      <div class="mantra-head"><span class="mantra-label">মসী-লেখনী মন্ত্র</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+      <div class="mantra-text">ওঁ লেখনী-নিরতং দেবি মসীপাত্র-সমন্বিতম্।
+ময়া দত্তমিদং পুষ্পং গৃহীত্বা বিদ্যাং দেহি মে।।
+এষ গন্ধপুষ্পং শ্রীসরস্বত্যৈ লেখনী-পুস্তকেভ্যো নমঃ।।</div>
+    </div>
+    <div class="tip">💡 হাতেখড়ির দিন শিশুর হাতে শ্বেতচন্দন বা খড়ি দিয়া অ-আ-ক-খ লিখানো হয়।</div>
+  </div>
+  </div>
+
+  <!-- STOTRA & PUSHPANJALI -->
+  <div id="tab-stotra" class="section">
+  <div class="mantra-card">
+    <div class="ch-header">১. সরস্বতী পুষ্পাঞ্জলি মন্ত্র (৩ বার)</div>
+    <div class="card-body">স্নানান্তে হাতে পলাশ বা শ্বেতপুষ্প ও বিল্বপত্র লইয়া ভক্তিভরে তিনবার পাঠ করিবেন।</div>
+    <div class="mantra-box">
+      <div class="mantra-head"><span class="mantra-label">পুষ্পাঞ্জলি</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+      <div class="mantra-text">ওঁ জয় জয় দেবি চরাচরসারে,
+কুচযুগশোভিত মুক্তাহারে।
+বীণারঞ্জিত পুস্তকহস্তে,
+ভগবতি ভারতী দেবি নমোহস্তুতে।।
+
+ওঁ ভদ্রকাল্যৈ নমো নিত্যং সরস্বত্যৈ নমো নমঃ।
+বেদ-বেদাঙ্গ-বেদান্ত-বিদ্যাস্থানেভ্য এব চ।
+এষ সচন্দন পুষ্পবিল্বপত্রাঞ্জলিঃ ঐং সরস্বত্যৈ নমঃ।।</div>
+    </div>
+    <div class="tip">💡 তিনবার অঞ্জলি অর্পণের পর প্রণাম করিবেন এবং এরপরই কুল গ্রহণ করা যাবে।</div>
+  </div>
+  <div class="mantra-card">
+    <div class="ch-header">২. সরস্বতী প্রণাম মন্ত্র</div>
+    <div class="card-body">পূজা ও অঞ্জলির শেষে করজোড়ে পাঠ করিবেন।</div>
+    <div class="mantra-box">
+      <div class="mantra-head"><span class="mantra-label">প্রণাম মন্ত্র</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+      <div class="mantra-text">ওঁ সরস্বতি মহাভাগে বিদ্যে কমললোচনে।
+বিশ্বরূপে বিশালাক্ষি বিদ্যাং দেহি নমোহস্তুতে।।</div>
+    </div>
+    <div class="tip">💡 প্রতিদিন পড়াশোনা শুরুর আগেও এই প্রণাম মন্ত্র পাঠ করা অত্যন্ত শুভ।</div>
+  </div>
+  <div class="mantra-card">
+    <div class="ch-header">৩. বাগ্দেবতা বন্দনা ও ক্ষমা প্রার্থনা</div>
+    <div class="card-body">পূজার সমাপ্তিতে অনিচ্ছাকৃত ভুলত্রুটির জন্য ক্ষমা প্রার্থনা করিবেন।</div>
+    <div class="mantra-box">
+      <div class="mantra-head"><span class="mantra-label">ক্ষমা প্রার্থনা</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+      <div class="mantra-text">যা কুন্দেন্দু-তুষার-হার-ধবলা যা শুভ্র-বস্ত্রাবৃতা
+যা বীণাবর-দণ্ড-মণ্ডিত-করা যা শ্বেতপদ্মাসনা।
+যা ব্রহ্মাচ্যুত-শঙ্কর-প্রভৃতিভির্দেবৈঃ সদা বন্দিতা
+সা মাং পাতু সরস্বতী ভগবতী নিঃশেষ-জাড্যাপহা।।
+
+ওঁ যদক্ষরং পদভ্রষ্টং মাত্রাহীনং চ যদ্ভবেৎ।
+তৎ সর্বং ক্ষম্যতাং দেবি প্রসীদ পরমেশ্বরি।।</div>
+    </div>
+    
+  </div>
+  </div>
+
+  <!-- FAQ -->
+  <div id="tab-faq" class="section">
+    <div class="toolbar">
+      <input class="search-input" id="faq-search" type="text" placeholder="প্রশ্ন খুঁজুন..." oninput="filterFAQ(this.value)">
+    </div>
+    <div id="faq-list"></div>
+  </div>
+</div>
+
+<footer>শ্রীশ্রীসরস্বতী পূজাপদ্ধতি · পুরোহিত দর্পণ · বসন্ত পঞ্চমী বিশেষ গাইড</footer>
+
+<script>
+const STORAGE_KEY = "saraswati_puja_paddhati_done_v1";
+const STEPS = [
+  {
+    "id": 1,
+    "phase": "prep",
+    "title": "শুদ্ধি, আচমন ও বিষ্ণুস্মরণ",
+    "badge": "প্রস্তুতি",
+    "bc": "#818cf8",
+    "icon": "💧",
+    "desc": "প্রাতঃকালে স্নানান্তে শুদ্ধ বস্ত্র পরিধান করিয়া পূজাস্থলে বসিয়া তিনবার আচমন ও বিষ্ণুস্মরণ করিবেন।",
+    "mantra": "ওঁ বিষ্ণুঃ (৩ বার পান)।\nওঁ তদ্বিষ্ণোঃ পরমং পদং সদা পশ্যন্তি সূরয়ঃ। দিবীব চক্ষুরাততম্।।",
+    "tip": "পূজার সময় পূর্ব বা উত্তরমুখী হইয়া বসা প্রশস্ত।"
+  },
+  {
+    "id": 2,
+    "phase": "prep",
+    "title": "স্বস্তিবাচন ও সূর্য-গুরু-গণেশ স্মরণ",
+    "badge": "প্রস্তুতি",
+    "bc": "#818cf8",
+    "icon": "🙏",
+    "desc": "সর্ববিঘ্ন বিনাশ ও মঙ্গল কামনায় স্বস্তিবাচন করিয়া গুরু ও শ্রীগণেশকে প্রণাম করিবেন।",
+    "mantra": "ওঁ স্বস্তি ন ইন্দ্রো বৃদ্ধশ্রবাঃ স্বস্তি নঃ পূষা বিশ্ববেদাঃ।\nওঁ গং গণপতয়ে নমঃ। ওঁ শ্রীগুরবে নমঃ।"
+  },
+  {
+    "id": 3,
+    "phase": "prep",
+    "title": "সঙ্কল্প (পঞ্চমী তিথি)",
+    "badge": "প্রস্তুতি",
+    "bc": "#818cf8",
+    "icon": "📜",
+    "desc": "তাম্রকুণ্ডে জল, তিল, কুশ ও হরিতকী লইয়া মাঘ শুক্লা পঞ্চমীতে সরস্বতী পূজার সঙ্কল্প করিবেন।",
+    "mantra": "বিষ্ণুরোম্ তৎসৎ অদ্য মাঘে মাসি শুক্লে পক্ষে পঞ্চম্যাং তিথৌ অমুকগোত্রঃ শ্রীঅমুকদেবশর্মা শ্রীসরস্বতী প্রীতিকামঃ গণেশাদি-নানা-দেবতা-পূজাপূর্বকং শ্রীশ্রীসরস্বতীপূজনমহং করিষ্যে।।"
+  },
+  {
+    "id": 4,
+    "phase": "prep",
+    "title": "ঘটস্থাপন ও জলশুদ্ধি",
+    "badge": "প্রস্তুতি",
+    "bc": "#818cf8",
+    "icon": "🏺",
+    "desc": "পঞ্চগব্য ও গঙ্গাজলে ঘট পূর্ণ করিয়া আম্রপল্লব, সশীষ ডাব ও সিঁদুরের স্বস্তিক চিহ্ন দিয়া স্থাপন করিবেন।",
+    "mantra": "ওঁ গঙ্গে চ যমুনে চৈব গোদাবরি সরস্বতি।\nনর্মদে সিন্ধু কাবেরি জলেহস্মিন্ সন্নিধিং কুরু।।",
+    "tip": "ঘটে হলুদ ও সাদা ফুলের মালা পরাইবেন।"
+  },
+  {
+    "id": 5,
+    "phase": "prep",
+    "title": "আসনশুদ্ধি ও সামান্য অর্ঘ্যস্থাপন",
+    "badge": "প্রস্তুতি",
+    "bc": "#818cf8",
+    "icon": "🪷",
+    "desc": "আসনে জল ছিটাইয়া শুদ্ধ করিবেন এবং কোশায় জল-চন্দন-দূর্বা দিয়া সামান্য অর্ঘ্য স্থাপন করিবেন।",
+    "mantra": "ওঁ অসুরান্ ভীমান্ হত্বা… এষ আসনশুদ্ধিঃ।\nওঁ ফট্ (অস্ত্রায় ফট্) বলিয়া দশদিকে জল প্রোক্ষণ করিবেন।"
+  },
+  {
+    "id": 6,
+    "phase": "main",
+    "title": "গণেশাদি পঞ্চদেবতা পূজা",
+    "badge": "মূল পূজা",
+    "bc": "#f0c24b",
+    "icon": "🐘",
+    "desc": "মূল পূজার পূর্বে গণেশ, সূর্য, বিষ্ণু, শিব ও দুর্গার পূজা সম্পন্ন করিবেন।",
+    "mantra": "এতস্মৈ গন্ধপুষ্পং ওঁ গণেশায় নমঃ।\nএতস্মৈ গন্ধপুষ্পং ওঁ সূর্যায় নমঃ।\nএতস্মৈ গন্ধপুষ্পং ওঁ নারায়ণায় নমঃ।\nএতস্মৈ গন্ধপুষ্পং ওঁ শিবায় নমঃ।\nএতস্মৈ গন্ধপুষ্পং ওঁ দুর্গায়ৈ নমঃ।।"
+  },
+  {
+    "id": 7,
+    "phase": "main",
+    "title": "ধ্যান ও প্রাণপ্রতিষ্ঠা",
+    "badge": "মূল পূজা",
+    "bc": "#f0c24b",
+    "icon": "✨",
+    "desc": "হাতে শ্বেতপুষ্প লইয়া মা সরস্বতীর ধ্যান করিয়া প্রতিমায় বা পটে প্রাণপ্রতিষ্ঠা করিবেন।",
+    "mantra": "ওঁ তরুণশকলমিন্দোর্বিভ্রতী শুভ্রকান্তিঃ…\nওঁ আং হ্রীং ক্রোং যং রং লং বং শং ষং সং হং হংসঃ শ্রীসরস্বতী দেব্যাঃ প্রাণা ইহ প্রাণাঃ।।"
+  },
+  {
+    "id": 8,
+    "phase": "main",
+    "title": "আবাহন ও আসন প্রদান",
+    "badge": "মূল পূজা",
+    "bc": "#f0c24b",
+    "icon": "🌺",
+    "desc": "ভক্তিভরে দেবীকে আবাহন করিয়া আসন, পাদ্য, অর্ঘ্য ও আচমনীয় নিবেদন করিবেন।",
+    "mantra": "ওঁ ঐং সরস্বত্যৈ ইহাগচ্ছ ইহাগচ্ছ ইহ তিষ্ঠ ইহ তিষ্ঠ।\nইদম্ আসনং ঐং সরস্বত্যৈ নমঃ। এতৎ পাদ্যং, এষ অর্ঘ্যঃ ঐং সরস্বত্যৈ নমঃ।।"
+  },
+  {
+    "id": 9,
+    "phase": "main",
+    "title": "স্নানীয়, বস্ত্র ও অলংকার নিবেদন",
+    "badge": "মূল পূজা",
+    "bc": "#f0c24b",
+    "icon": "👗",
+    "desc": "পঞ্চামৃত ও সুগন্ধি জলে স্নান (কল্পনায় দর্পণে) করাইয়া বাসন্তী বস্ত্র ও অলংকার অর্পণ করিবেন।",
+    "mantra": "ইদং স্নানীয়ং ঐং সরস্বত্যৈ নমঃ।\nইদং বস্ত্রযুগ্মং ঐং সরস্বত্যৈ নমঃ।\nএতানি আভরণানি ঐং সরস্বত্যৈ নমঃ।।"
+  },
+  {
+    "id": 10,
+    "phase": "main",
+    "title": "গন্ধ, পুষ্প, ধূপ ও দীপ অর্পণ",
+    "badge": "মূল পূজা",
+    "bc": "#f0c24b",
+    "icon": "🪔",
+    "desc": "শ্বেতচন্দন, পলাশ ও হলুদ গাঁদা ফুল, আমের মুকুল, ধূপ ও প্রদীপ নিবেদন করিবেন।",
+    "mantra": "এষ গন্ধঃ ঐং সরস্বত্যৈ নমঃ।\nএতানি পুষ্পাণি (স-পলাশ) ঐং সরস্বত্যৈ নমঃ।\nএষ ধূপঃ, এষ দীপঃ ঐং সরস্বত্যৈ নমঃ।।"
+  },
+  {
+    "id": 11,
+    "phase": "main",
+    "title": "নৈবেদ্য, ভোগ ও পানীয় নিবেদন",
+    "badge": "মূল পূজা",
+    "bc": "#f0c24b",
+    "icon": "🍯",
+    "desc": "ফলমূল, মিষ্টান্ন, খিচুড়ি-পায়েস ভোগ ও পানীয় জল দেবীকে উৎসর্গ করিবেন।",
+    "mantra": "এতৎ নৈবেদ্যং ঐং সরস্বত্যৈ নিবেদনয়ামি।\nইদং পানীয়ং ওঁ ঐং সরস্বত্যৈ নমঃ।।",
+    "tip": "পুষ্পাঞ্জলি শেষ হওয়ার পর কুল নিবেদন করিবেন।"
+  },
+  {
+    "id": 12,
+    "phase": "main",
+    "title": "পুস্তক, লেখনী ও দোয়াত পূজা",
+    "badge": "মূল পূজা",
+    "bc": "#f0c24b",
+    "icon": "📚",
+    "desc": "ছাত্রছাত্রীদের বই, খাতা, কলম ও বাদ্যযন্ত্র চন্দন-পুষ্প দিয়া দেবীর চরণে অর্পণ করিবেন।",
+    "mantra": "এষ গন্ধপুষ্পং শ্রীসরস্বত্যৈ লেখনী-মসীপাত্র-পুস্তকেভ্যো নমঃ।।"
+  },
+  {
+    "id": 13,
+    "phase": "end",
+    "title": "পুষ্পাঞ্জলি ও হাতেখড়ি (বিদ্যারম্ভ)",
+    "badge": "সমাপ্তি",
+    "bc": "#10b981",
+    "icon": "🌼",
+    "desc": "সকলে মিলিয়া তিনবার পুষ্পাঞ্জলি নিবেদন করিবেন এবং শিশুদের হাতেখড়ি সম্পন্ন করিবেন।",
+    "mantra": "ওঁ জয় জয় দেবি চরাচরসারে…\nএষ সচন্দন পুষ্পবিল্বপত্রাঞ্জলিঃ ঐং সরস্বত্যৈ নমঃ।।"
+  },
+  {
+    "id": 14,
+    "phase": "end",
+    "title": "আরতি, প্রণাম ও শান্তিজল",
+    "badge": "সমাপ্তি",
+    "bc": "#10b981",
+    "icon": "🔔",
+    "desc": "পঞ্চপ্রদীপ ও ধূপে আরতি, প্রণাম মন্ত্র, ক্ষমা প্রার্থনা এবং শেষে ভক্তদের মস্তকে শান্তিজল প্রদান করিবেন।",
+    "mantra": "ওঁ সরস্বতি মহাভাগে বিদ্যে কমললোচনে।\nবিশ্বরূপে বিশালাক্ষি বিদ্যাং দেহি নমোহস্তুতে।।"
+  }
+];
+const FAQS = [
+  {
+    "q": "সরস্বতী পূজার আগে কুল খাওয়া নিষেধ কেন?",
+    "a": "বাঙালি প্রথা অনুযায়ী বসন্ত পঞ্চমীর দিন মা সরস্বতীকে অঞ্জলি ও কুল নিবেদন না করে কুল (বদরী ফল) খাওয়া হয় না; এতে দেবীর প্রতি ভক্তি ও সংযম প্রকাশ পায়।"
+  },
+  {
+    "q": "সরস্বতী পূজায় শ্বেতহংসকে বাহন কেন বলা হয়?",
+    "a": "হংস বিবেক ও প্রজ্ঞার প্রতীক। প্রবাদ আছে হংস জল ও দুধ পৃথক করতে পারে — তেমনি সাধকও সত্য ও অসত্য পৃথক করার জ্ঞান লাভ করেন।"
+  },
+  {
+    "q": "হাতেখড়ি (বিদ্যারম্ভ) কীভাবে করা হয়?",
+    "a": "পূজার পর পুরোহিত বা গুরুজন শিশুর হাতে শ্বেতচন্দন বা খড়ি ধরিয়ে নতুন স্লেট বা কলাপাতায় “অ-আ-ক-খ” বা “ওঁ শ্রীসরস্বত্যৈ নমঃ” লিখিয়ে দেন।"
+  },
+  {
+    "q": "পুষ্পাঞ্জলি দেওয়ার সময় কোন ফুল ব্যবহার করা শুভ?",
+    "a": "পলাশ ফুল, হলুদ গাঁদা, শ্বেতপদ্ম বা যেকোনো সাদা/হলুদ সুগন্ধি ফুল ও বেলপাতা পুষ্পাঞ্জলিতে ব্যবহৃত হয়।"
+  },
+  {
+    "q": "পূজার পরের দিন বই-খাতা কখন নেওয়া যাবে?",
+    "a": "দ্বিতীয়া তিথিতে দধিকর্মা ও বিসর্জন/ঘট বিসর্জনের পর দেবীর আশীর্বাদ স্মরণ করে বই-খাতা ও কলম পুনরায় ব্যবহার করা হয়।"
+  }
+];
+
+let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+let parentProgress = null;
+let openStep = 1;
+let openFaq = null;
+let activePhase = 'all';
+
+function saveProgress(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); } catch(e){}
+}
+
+function switchTab(id, btn){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function filterPhase(phase, btn){
+  activePhase = phase;
+  document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildSteps();
+}
+
+function updateProgress(){
+  if (parentProgress && parentProgress.totalModules > 0) {
+    const done = Math.max(0, Math.min(parentProgress.completedModules, parentProgress.totalModules));
+    const total = parentProgress.totalModules;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('pbar').style.width = pct + '%';
+    document.getElementById('prog-label').textContent = done + ' / ' + total + ' মডিউল সম্পন্ন (' + pct + '%)';
+  } else {
+    const pct = Math.round((completed.size / STEPS.length) * 100);
+    document.getElementById('pbar').style.width = pct + '%';
+    document.getElementById('prog-label').textContent = completed.size + ' / ' + STEPS.length + ' ধাপ সম্পন্ন (' + pct + '%)';
+  }
+}
+
+function resetProgress(){
+  if(confirm('সব ধাপের অগ্রগতি রিসেট করতে চান?')){
+    completed.clear();
+    saveProgress();
+    buildSteps();
+    if (parentProgress) parentProgress = { ...parentProgress, completedModules: 0 };
+    updateProgress();
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'PUROHIT_PROGRESS_RESET' }, window.location.origin);
+    }
+  }
+}
+
+window.addEventListener('message', function(event) {
+  if (event.origin !== window.location.origin) return;
+  const data = event.data;
+  if (!data || data.type !== 'PUROHIT_PROGRESS_SYNC') return;
+  parentProgress = data.payload || null;
+  updateProgress();
+});
+
+if (window.parent && window.parent !== window) {
+  window.parent.postMessage({ type: 'PUROHIT_GUIDE_READY' }, window.location.origin);
+}
+
+function copyMantra(btn){
+  const text = btn.closest('.mantra-box').querySelector('.mantra-text').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const old = btn.textContent;
+    btn.textContent = '✓ কপি হয়েছে';
+    setTimeout(() => btn.textContent = old, 1600);
+  });
+}
+
+function buildSteps(){
+  const container = document.getElementById('steps-container');
+  const q = (document.getElementById('step-search')?.value || '').trim().toLowerCase();
+  container.innerHTML = '';
+  const filtered = STEPS.filter(s => {
+    const pOk = activePhase === 'all' || s.phase === activePhase;
+    const tOk = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || (s.mantra && s.mantra.toLowerCase().includes(q));
+    return pOk && tOk;
+  });
+  if(!filtered.length){
+    container.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text3);font-size:.86rem">কোনো ধাপ পাওয়া যায়নি।</div>';
+    return;
+  }
+  filtered.forEach((s, idx) => {
+    const isDone = completed.has(s.id);
+    const isOpen = openStep === s.id;
+    const wrap = document.createElement('div');
+    wrap.className = 'step-wrap';
+    wrap.innerHTML = `
+      <div class="step-timeline">
+        <div class="step-circle ${isDone?'done':isOpen?'open':''}" onclick="toggleStep(${s.id})">${isDone?'✓':s.icon}</div>
+        ${idx < filtered.length-1 ? '<div class="step-connector"></div>' : ''}
+      </div>
+      <div class="step-body">
+        <div class="step-header" onclick="toggleStep(${s.id})">
+          <div class="step-name${isDone?' done':''}">${s.id}. ${s.title}</div>
+          <span class="step-badge" style="background:${s.bc}22;color:${s.bc};border:1px solid ${s.bc}44">${s.badge}</span>
+        </div>
+        <div class="step-detail${isOpen?' open':''}">
+          <div class="step-desc">${s.desc}</div>
+          ${s.mantra ? `<div class="mantra-box"><div class="mantra-head"><span class="mantra-label">মন্ত্র</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div><div class="mantra-text">${s.mantra}</div></div>` : ''}
+          ${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ''}
+          <button class="done-btn${isDone?' undone':''}" onclick="toggleDone(event,${s.id})">${isDone?'✓ সম্পন্ন হয়েছে — পূর্বাবস্থায় ফেরান':'সম্পন্ন করুন ✓'}</button>
+        </div>
+      </div>`;
+    container.appendChild(wrap);
+  });
+}
+
+function toggleStep(id){ openStep = openStep === id ? null : id; buildSteps(); }
+function toggleDone(e, id){
+  e.stopPropagation();
+  if(completed.has(id)) completed.delete(id);
+  else { completed.add(id); openStep = id < STEPS.length ? id + 1 : null; }
+  saveProgress();
+  buildSteps();
+  updateProgress();
+}
+
+function buildFAQ(filter){
+  const list = document.getElementById('faq-list');
+  list.innerHTML = '';
+  const data = filter ? FAQS.filter(f => f.q.includes(filter) || f.a.includes(filter)) : FAQS;
+  if(!data.length){ list.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text3);font-size:.86rem">কোনো প্রশ্ন পাওয়া যায়নি।</div>'; return; }
+  data.forEach((f, i) => {
+    const div = document.createElement('div');
+    div.className = 'faq-item';
+    div.innerHTML = `<div class="faq-q${openFaq===i?' active':''}" onclick="toggleFaq(${i})">${f.q}<span>${openFaq===i?'▲':'▼'}</span></div>
+    <div class="faq-a${openFaq===i?' open':''}">${f.a}</div>`;
+    list.appendChild(div);
+  });
+}
+function toggleFaq(i){ openFaq = openFaq === i ? null : i; buildFAQ(document.getElementById('faq-search')?.value || ''); }
+function filterFAQ(v){ openFaq = null; buildFAQ(v); }
+
+buildSteps();
+buildFAQ('');
+updateProgress();
+</script>
+</body>
+</html>

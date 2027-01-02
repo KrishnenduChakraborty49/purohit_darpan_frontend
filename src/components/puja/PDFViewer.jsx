@@ -64,45 +64,87 @@ export default function PDFViewer({ step, puja, onComplete, progress, onMarkCurr
     }
   };
 
-  // Detect Puja type carefully so "কালিকা-পুরাণীয় দুর্গাপূজাপদ্ধতি" matches Durga, never Kali.
+  // Detect Puja guide metadata cleanly for all 6 major pujas
+  // Check Durga before Kali so "কালিকা-পুরাণীয় দুর্গাপূজাপদ্ধতি" matches Durga, never Kali.
   const pujaText = [puja?.name, puja?.nameDevanagari].filter(Boolean).join(' ').toLowerCase();
   const stepText = [step?.title, step?.titleBengali, step?.description, resource?.title, fileUrl]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
 
-  const isDurgaPuja = pujaText
-    ? (pujaText.includes('durga') || pujaText.includes('দুর্গা') || pujaText.includes('दुर्गा'))
-    : false;
-  const isKaliPuja = pujaText
-    ? (!isDurgaPuja && (pujaText.includes('kali') || pujaText.includes('কালী') || pujaText.includes('শ্যামা') || pujaText.includes('काली')))
-    : false;
-  const isOtherKnownPuja = Boolean(pujaText) && !isDurgaPuja && !isKaliPuja;
+  const GUIDE_CATALOG = {
+    durga: {
+      url: '/docs/durga_puja_guide.html',
+      title: 'শ্রীশ্রীদুর্গাপূজাপদ্ধতি — সম্পূর্ণ গাইড',
+      subtitle: 'শ্রীগণপতি বিদ্যারত্ন ও শ্রীআশুতোষ তর্কতীর্থ সম্পাদিত (১৩৩০ বঙ্গাব্দ) · ২৪ ধাপ, নবপত্রিকা, ন্যাস, হোম, বলি ও পুষ্পাঞ্জলি',
+      bg: 'bg-[#0c0605]',
+      originalPdf: '/pdfs/durga-puja-paddhati.pdf',
+      keywords: ['durga', 'দুর্গা', 'दुर्गा', 'নবপত্রিকা', 'সন্ধিপূজা'],
+    },
+    kali: {
+      url: '/docs/kali_puja_guide.html',
+      title: 'শ্রীশ্রীদক্ষিণকালী পূজা পদ্ধতি — সম্পূর্ণ গাইড',
+      subtitle: 'পণ্ডিত শ্যামাচরণ সাংখ্যতীর্থ সংকলিত · সম্পূর্ণ ৩২ ধাপ, ন্যাস, ষোড়শোপচার ও ফর্দমালা',
+      bg: 'bg-[#0B0615]',
+      originalPdf: null,
+      keywords: ['kali', 'কালী', 'দক্ষিণকালী', 'শ্যামা', 'काली', 'কালিকা'],
+    },
+    saraswati: {
+      url: '/docs/saraswati_puja_guide.html',
+      title: 'শ্রীশ্রীসরস্বতী পূজাপদ্ধতি — সম্পূর্ণ গাইড',
+      subtitle: 'বসন্ত পঞ্চমী বিধি · ১৪ ধাপ, ধ্যান, পুস্তক-লেখনী পূজা, হাতেখড়ি, পুষ্পাঞ্জলি ও ফর্দমালা',
+      bg: 'bg-[#090814]',
+      originalPdf: null,
+      keywords: ['saraswati', 'সরস্বতী', 'सरस्वती', 'বাগদেবী', 'পঞ্চমী'],
+    },
+    lakshmi: {
+      url: '/docs/lakshmi_puja_guide.html',
+      title: 'শ্রীশ্রীলক্ষ্মী পূজাপদ্ধতি — সম্পূর্ণ গাইড',
+      subtitle: 'কোজাগরী পূর্ণিমা ও গুরুবার বিধি · ১৪ ধাপ, ধ্যান, ধান-কড়ি পূজা, পুষ্পাঞ্জলি ও লক্ষ্মী পাঁচালী',
+      bg: 'bg-[#060d0a]',
+      originalPdf: null,
+      keywords: ['lakshmi', 'laxmi', 'লক্ষ্মী', 'लक्ष्मी', 'কোজাগরী'],
+    },
+    shiv: {
+      url: '/docs/shiv_puja_guide.html',
+      title: 'শ্রীশ্রীশিব পূজাপদ্ধতি — সম্পূর্ণ গাইড',
+      subtitle: 'মহাশিবরাত্রি ও নিত্য বিধি · ১২ ধাপ, পঞ্চামৃত অভিষেক, বিল্বপত্র, পঞ্চাক্ষর ও মহামৃত্যুঞ্জয় মন্ত্র',
+      bg: 'bg-[#070a0f]',
+      originalPdf: null,
+      keywords: ['shiv', 'shiva', 'শিব', 'शिव', 'মহাদেব', 'শিবলিঙ্গ'],
+    },
+    ganesh: {
+      url: '/docs/ganesh_puja_guide.html',
+      title: 'শ্রীশ্রীগণেশ পূজাপদ্ধতি — সম্পূর্ণ গাইড',
+      subtitle: 'বিঘ্নহর্তা গণপতি বিধি · ১০ ধাপ, ধ্যান, সিঁদুর-দূর্বা অর্পণ, মোদক ভোগ ও পুষ্পাঞ্জলি',
+      bg: 'bg-[#0e0704]',
+      originalPdf: null,
+      keywords: ['ganesh', 'ganesha', 'ganapati', 'গণেশ', 'গণপতি', 'गणेश'],
+    },
+  };
 
-  const isDurga = isDurgaPuja || (!isOtherKnownPuja && (
-    stepText.includes('durga') ||
-    stepText.includes('দুর্গা') ||
-    stepText.includes('दुर्गा') ||
-    stepText.includes('নবপত্রিকা') ||
-    stepText.includes('সন্ধিপূজা')
-  ));
+  const GUIDE_ORDER = ['durga', 'kali', 'saraswati', 'lakshmi', 'shiv', 'ganesh'];
+  const matchGuide = (text) => {
+    if (!text) return null;
+    for (const key of GUIDE_ORDER) {
+      if (GUIDE_CATALOG[key].keywords.some((kw) => text.includes(kw))) {
+        return key;
+      }
+    }
+    return null;
+  };
 
-  const isKali = !isDurga && (isKaliPuja || (!isOtherKnownPuja && (
-    stepText.includes('kali') ||
-    stepText.includes('কালী') ||
-    stepText.includes('দক্ষিণকালী') ||
-    stepText.includes('শ্যামা') ||
-    stepText.includes('কালিকা')
-  )));
+  const matchedKey = matchGuide(pujaText) || matchGuide(stepText);
+  const matchedGuide = matchedKey ? GUIDE_CATALOG[matchedKey] : null;
 
   const hasCustomHtml = Boolean(fileUrl && fileUrl.toLowerCase().includes('.html'));
-  const effectiveUrl = isDurga
-    ? (hasCustomHtml ? fileUrl : '/docs/durga_puja_guide.html')
-    : (fileUrl || (isKali ? '/docs/kali_puja_guide.html' : null));
+  const effectiveUrl = hasCustomHtml
+    ? fileUrl
+    : (matchedGuide ? matchedGuide.url : (fileUrl || null));
 
-  const originalPdfUrl = isDurga
-    ? ((fileUrl && fileUrl.toLowerCase().endsWith('.pdf')) ? fileUrl : '/pdfs/durga-puja-paddhati.pdf')
-    : null;
+  const originalPdfUrl = (fileUrl && fileUrl.toLowerCase().endsWith('.pdf'))
+    ? fileUrl
+    : (matchedGuide?.originalPdf || null);
 
   const isHtmlGuide = Boolean(effectiveUrl && effectiveUrl.toLowerCase().includes('.html'));
 
@@ -157,22 +199,19 @@ export default function PDFViewer({ step, puja, onComplete, progress, onMarkCurr
   // 1. Handle HTML Guide Document (.html)
   const isHtml = effectiveUrl.toLowerCase().includes('.html');
   if (isHtml) {
-    const isDurgaGuide = isDurga || effectiveUrl.toLowerCase().includes('durga_puja_guide');
-    const isKaliGuide = !isDurgaGuide && (isKali || effectiveUrl.toLowerCase().includes('kali_puja_guide'));
+    const urlLower = effectiveUrl.toLowerCase();
+    const urlGuideKey = GUIDE_ORDER.find((k) => urlLower.includes(`${k}_puja_guide`));
+    const activeGuide = matchedGuide || (urlGuideKey ? GUIDE_CATALOG[urlGuideKey] : null);
 
-    const guideTitle = isDurgaGuide
-      ? 'শ্রীশ্রীদুর্গাপূজাপদ্ধতি — সম্পূর্ণ গাইড'
-      : isKaliGuide
-        ? (resource?.title || 'শ্রীশ্রীদক্ষিণকালী পূজা পদ্ধতি — সম্পূর্ণ গাইড')
-        : (resource?.title || 'Interactive Study Guide');
+    const guideTitle = activeGuide
+      ? (urlGuideKey === 'kali' && resource?.title ? resource.title : activeGuide.title)
+      : (resource?.title || 'Interactive Study Guide');
 
-    const guideSubtitle = isDurgaGuide
-      ? 'শ্রীগণপতি বিদ্যারত্ন ও শ্রীআশুতোষ তর্কতীর্থ সম্পাদিত (১৩৩০ বঙ্গাব্দ) · ২৪ ধাপ, নবপত্রিকা, ন্যাস, হোম, বলি ও পুষ্পাঞ্জলি'
-      : isKaliGuide
-        ? 'পণ্ডিত শ্যামাচরণ সাংখ্যতীর্থ সংকলিত · সম্পূর্ণ ৩২ ধাপ, ন্যাস, ষোড়শোপচার ও ফর্দমালা'
-        : 'Interactive Study Material';
+    const guideSubtitle = activeGuide
+      ? activeGuide.subtitle
+      : 'Interactive Study Material';
 
-    const iframeBg = isDurgaGuide ? 'bg-[#0c0605]' : isKaliGuide ? 'bg-[#0B0615]' : 'bg-stone-950';
+    const iframeBg = activeGuide ? activeGuide.bg : 'bg-stone-950';
 
     return (
       <div className="sacred-card border border-amber-400/20 rounded-2xl overflow-hidden shadow-2xl animate-fade-in">
