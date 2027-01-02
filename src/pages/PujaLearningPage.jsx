@@ -3,10 +3,11 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { usePujaStore } from '../store/pujaStore';
 import { useAuthStore } from '../store/authStore';
 import { useAIStore } from '../store/aiStore';
-import { BookOpen, Play, FileText, ChevronLeft, ChevronRight, CheckCircle, Check, RotateCcw, Edit3, Plus, X, Save } from 'lucide-react';
+import { BookOpen, Play, FileText, ChevronLeft, ChevronRight, CheckCircle, Check, RotateCcw, Lock, Sparkles, Trophy, Edit3, Plus, X, Save } from 'lucide-react';
 import DocumentationViewer from '../components/puja/DocumentationViewer';
 import VideoPlayer from '../components/puja/VideoPlayer';
 import PDFViewer from '../components/puja/PDFViewer';
+import PujaInterviewModal from '../components/puja/PujaInterviewModal';
 import toast from 'react-hot-toast';
 
 const FORMATS = [
@@ -36,6 +37,8 @@ export default function PujaLearningPage() {
   } = usePujaStore();
   const { user } = useAuthStore();
   const [isFormatCompleted, setIsFormatCompleted] = useState(false);
+  const [isInterviewOpen, setIsInterviewOpen] = useState(false);
+  const [vivaBestScore, setVivaBestScore] = useState(null);
 
   // Edit / Add Step Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -92,6 +95,46 @@ export default function PujaLearningPage() {
   const totalCount = currentSteps.length;
   const progressPct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
   const isCurrentStepCompleted = currentStep ? isStepCompleted(currentStep.id) : false;
+  const isVivaUnlocked = totalCount > 0 && completedCount >= totalCount;
+  const remainingSteps = Math.max(0, totalCount - completedCount);
+
+  const vivaStorageKey = `pd_puja_viva_v1_${userId || 'guest'}`;
+
+  useEffect(() => {
+    if (!currentPuja?.id) {
+      setVivaBestScore(null);
+      return;
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(vivaStorageKey) || '{}');
+      setVivaBestScore(saved[String(currentPuja.id)] || null);
+    } catch {
+      setVivaBestScore(null);
+    }
+  }, [currentPuja?.id, vivaStorageKey]);
+
+  const handleVivaCompleteScore = (scoreObj) => {
+    if (!currentPuja?.id) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(vivaStorageKey) || '{}');
+      const prev = saved[String(currentPuja.id)];
+      const best = !prev || scoreObj.pct >= prev.pct ? scoreObj : prev;
+      saved[String(currentPuja.id)] = best;
+      localStorage.setItem(vivaStorageKey, JSON.stringify(saved));
+      setVivaBestScore(best);
+      toast.success(`Viva completed! Score: ${scoreObj.scored}/${scoreObj.total} (${scoreObj.pct}%)`);
+    } catch {
+      setVivaBestScore(scoreObj);
+    }
+  };
+
+  const handleOpenViva = () => {
+    if (!isVivaUnlocked) {
+      toast(`Complete ${remainingSteps} more module${remainingSteps === 1 ? '' : 's'} to unlock the AI Puja Viva!`, { icon: '🔒' });
+      return;
+    }
+    setIsInterviewOpen(true);
+  };
 
   const markComplete = async (targetStep = currentStep) => {
     if (!currentPuja || !targetStep) return;
@@ -337,10 +380,91 @@ export default function PujaLearningPage() {
                 })}
               </div>
             </div>
+
+            {/* Locked / Unlocked Final Module: AI Puja Viva Interview */}
+            {totalCount > 0 && (
+              <button
+                onClick={handleOpenViva}
+                className={`mt-4 w-full text-left rounded-2xl p-4 border transition-all duration-300 relative overflow-hidden
+                  ${isVivaUnlocked
+                    ? 'bg-gradient-to-br from-[#2a170a] via-[#1c1108] to-[#101c16] border-amber-400/50 hover:border-amber-300 shadow-lg shadow-amber-500/10 cursor-pointer'
+                    : 'bg-stone-900/50 border-stone-700/60 hover:border-amber-400/30 opacity-85 cursor-pointer'
+                  }`}
+              >
+                <div className="flex items-start gap-3">
+                  <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5
+                    ${isVivaUnlocked
+                      ? 'bg-amber-500/20 border-amber-400/50 text-amber-300'
+                      : 'bg-stone-800 border-stone-700 text-stone-400'
+                    }`}>
+                    {isVivaUnlocked ? <Sparkles size={17} /> : <Lock size={16} />}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className={`text-sm font-semibold truncate ${isVivaUnlocked ? 'text-amber-100' : 'text-stone-300'}`}>
+                        AI Puja Viva
+                      </p>
+                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0
+                        ${isVivaUnlocked
+                          ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300'
+                          : 'bg-stone-800 border-stone-700 text-stone-400'
+                        }`}>
+                        {isVivaUnlocked ? 'UNLOCKED' : 'LOCKED'}
+                      </span>
+                    </div>
+                    <p className={`text-xs mt-0.5 ${isVivaUnlocked ? 'text-amber-300/80' : 'text-stone-400'}`}>
+                      মৌখিক পরীক্ষা ও মূল্যায়ন
+                    </p>
+                    {isVivaUnlocked ? (
+                      <div className="mt-2.5 flex items-center justify-between gap-2 flex-wrap">
+                        <span className="text-xs font-semibold text-amber-300">
+                          Start AI Interview →
+                        </span>
+                        {vivaBestScore && (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-md tabular-nums">
+                            <Trophy size={10} /> Best: {vivaBestScore.pct}% ({vivaBestScore.grade})
+                          </span>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-stone-400/90 mt-2">
+                        Complete {remainingSteps} more step{remainingSteps === 1 ? '' : 's'} ({progressPct}%) to unlock
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </button>
+            )}
           </div>
 
           {/* Right: Format content */}
           <div className="lg:col-span-3 space-y-4">
+
+            {/* Unlocked AI Viva Celebration Banner */}
+            {isVivaUnlocked && (
+              <div className="rounded-2xl p-4 bg-gradient-to-r from-[#2c190a] via-[#1f1309] to-[#112018] border border-amber-400/40 flex items-center justify-between flex-wrap gap-3 shadow-lg shadow-amber-500/10 animate-fade-in">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0">
+                    <Trophy size={20} className="text-amber-300" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-amber-100 font-semibold text-sm">
+                      🎉 100% Complete — AI Puja Viva Unlocked!
+                    </p>
+                    <p className="text-amber-200/70 text-xs">
+                      Test your mantra &amp; ritual knowledge in a live interview and receive instant marks.
+                      {vivaBestScore ? ` (Best: ${vivaBestScore.scored}/${vivaBestScore.total} · ${vivaBestScore.pct}%)` : ''}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setIsInterviewOpen(true)}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 text-stone-950 text-xs font-bold hover:brightness-110 transition-all shadow-md shrink-0"
+                >
+                  <Sparkles size={14} /> Start AI Interview
+                </button>
+              </div>
+            )}
 
             {/* Format tabs */}
             <div className="flex gap-2 bg-stone-900/60 border border-orange-500/15 rounded-2xl p-1.5">
@@ -458,6 +582,15 @@ export default function PujaLearningPage() {
           </div>
         </div>
       </div>
+
+      {/* AI Puja Viva / Interview Modal */}
+      <PujaInterviewModal
+        isOpen={isInterviewOpen}
+        onClose={() => setIsInterviewOpen(false)}
+        puja={currentPuja}
+        userId={userId}
+        onCompleteScore={handleVivaCompleteScore}
+      />
 
       {/* Edit / Add Step Modal */}
       {isModalOpen && (
