@@ -71,9 +71,9 @@ export default function Dashboard() {
 
   const greetingMeta = useMemo(() => {
     const h = new Date().getHours();
-    if (h < 12) return { text: 'Suprabhat', sub: 'Auspicious Morning', Icon: Sunrise };
-    if (h < 17) return { text: 'Namaste', sub: 'Blessed Afternoon', Icon: Sun };
-    return { text: 'Shubh Sandhya', sub: 'Sacred Evening', Icon: Sunset };
+    if (h < 12) return { text: 'Shuprobhat', sub: 'Auspicious Morning', Icon: Sunrise };
+    if (h < 17) return { text: 'Shubho Dupur', sub: 'Blessed Afternoon', Icon: Sun };
+    return { text: 'Shubho Shondha', sub: 'Sacred Evening', Icon: Sunset };
   }, []);
 
   const solarProgress = useMemo(() => {
@@ -175,7 +175,7 @@ export default function Dashboard() {
                 <span className="text-amber-200/75">{format(new Date(), 'EEEE, MMMM d, yyyy')}</span>
               </div>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-tight leading-[1.05] text-amber-50">
-                <span className="gold-text">{firstName} ji</span>
+                <span className="gold-text">Nomoshkar, {firstName}</span>
               </h1>
               <p className="text-amber-100/65 text-sm sm:text-[15px] mt-3 leading-relaxed max-w-lg">
                 Your digital Vedic sanctuary for mastering authentic Puja Paddhati, consulting today&apos;s astronomical Panchang, and receiving instant AI guidance.
