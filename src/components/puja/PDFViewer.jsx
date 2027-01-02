@@ -1,8 +1,8 @@
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import { useAuthStore } from '../../store/authStore';
 import axiosInstance from '../../api/axiosInstance';
-import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Bookmark, Download, ExternalLink, FileText } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Download, ExternalLink, FileText } from 'lucide-react';
 import toast from 'react-hot-toast';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
@@ -10,17 +10,15 @@ import 'react-pdf/dist/Page/TextLayer.css';
 // Use a CDN worker for PDF.js
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
-export default function PDFViewer({ step, onComplete }) {
+export default function PDFViewer({ step, puja, onComplete }) {
   const { user } = useAuthStore();
   const resource = step?.pdfResource;
   const [numPages, setNumPages] = useState(null);
   const [pageNumber, setPageNumber] = useState(1);
   const [scale, setScale] = useState(1.1);
-  const [annotations, setAnnotations] = useState([]);
   const [selectedAnnotation, setSelectedAnnotation] = useState('');
   const [showAnnotationInput, setShowAnnotationInput] = useState(false);
   const [clickPos, setClickPos] = useState({ x: 0.5, y: 0.5 });
-  const [loading, setLoading] = useState(false);
 
   const fileUrl = resource?.fileUrl;
 
@@ -30,10 +28,10 @@ export default function PDFViewer({ step, onComplete }) {
   };
 
   const prevPage = () => setPageNumber(Math.max(1, pageNumber - 1));
-  const nextPage = () => { 
-    const next = Math.min(numPages || 1, pageNumber + 1); 
-    setPageNumber(next); 
-    if (next >= (numPages || 1)) onComplete?.(); 
+  const nextPage = () => {
+    const next = Math.min(numPages || 1, pageNumber + 1);
+    setPageNumber(next);
+    if (next >= (numPages || 1)) onComplete?.();
   };
   const zoomIn = () => setScale(Math.min(2.5, scale + 0.2));
   const zoomOut = () => setScale(Math.max(0.5, scale - 0.2));
@@ -65,50 +63,115 @@ export default function PDFViewer({ step, onComplete }) {
     }
   };
 
-  // If no resource is directly attached to the step, but this is a Kali Puja step:
-  const effectiveUrl = fileUrl || (step?.title?.toLowerCase().includes('kali') || step?.titleBengali?.includes('কালী') || step?.description?.includes('কালী') || step?.description?.includes('কালিকা') ? '/docs/kali_puja_guide.html' : null);
+  // Detect Puja type carefully so "কালিকা-পুরাণীয় দুর্গাপূজাপদ্ধতি" matches Durga, never Kali.
+  const pujaText = [puja?.name, puja?.nameDevanagari].filter(Boolean).join(' ').toLowerCase();
+  const stepText = [step?.title, step?.titleBengali, step?.description, resource?.title, fileUrl]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  const isDurgaPuja = pujaText
+    ? (pujaText.includes('durga') || pujaText.includes('দুর্গা') || pujaText.includes('दुर्गा'))
+    : false;
+  const isKaliPuja = pujaText
+    ? (!isDurgaPuja && (pujaText.includes('kali') || pujaText.includes('কালী') || pujaText.includes('শ্যামা') || pujaText.includes('काली')))
+    : false;
+  const isOtherKnownPuja = Boolean(pujaText) && !isDurgaPuja && !isKaliPuja;
+
+  const isDurga = isDurgaPuja || (!isOtherKnownPuja && (
+    stepText.includes('durga') ||
+    stepText.includes('দুর্গা') ||
+    stepText.includes('दुर्गा') ||
+    stepText.includes('নবপত্রিকা') ||
+    stepText.includes('সন্ধিপূজা')
+  ));
+
+  const isKali = !isDurga && (isKaliPuja || (!isOtherKnownPuja && (
+    stepText.includes('kali') ||
+    stepText.includes('কালী') ||
+    stepText.includes('দক্ষিণকালী') ||
+    stepText.includes('শ্যামা') ||
+    stepText.includes('কালিকা')
+  )));
+
+  const hasCustomHtml = Boolean(fileUrl && fileUrl.toLowerCase().includes('.html'));
+  const effectiveUrl = isDurga
+    ? (hasCustomHtml ? fileUrl : '/docs/durga_puja_guide.html')
+    : (fileUrl || (isKali ? '/docs/kali_puja_guide.html' : null));
+
+  const originalPdfUrl = isDurga
+    ? ((fileUrl && fileUrl.toLowerCase().endsWith('.pdf')) ? fileUrl : '/pdfs/durga-puja-paddhati.pdf')
+    : null;
 
   if (!effectiveUrl) {
     return (
-      <div className="bg-stone-900/60 border border-orange-500/15 rounded-2xl p-12 text-center">
-        <p className="text-orange-200/50 text-4xl mb-3">📄</p>
-        <p className="text-orange-200/50">No study material available for this step.</p>
+      <div className="sacred-card p-12 text-center">
+        <p className="text-amber-200/50 text-4xl mb-3">📄</p>
+        <p className="text-amber-200/50">No study material available for this step.</p>
       </div>
     );
   }
 
   // 1. Handle HTML Guide Document (.html)
-  const isHtml = effectiveUrl.toLowerCase().endsWith('.html') || effectiveUrl.toLowerCase().includes('.html');
+  const isHtml = effectiveUrl.toLowerCase().includes('.html');
   if (isHtml) {
+    const isDurgaGuide = isDurga || effectiveUrl.toLowerCase().includes('durga_puja_guide');
+    const isKaliGuide = !isDurgaGuide && (isKali || effectiveUrl.toLowerCase().includes('kali_puja_guide'));
+
+    const guideTitle = isDurgaGuide
+      ? 'কালিকা-পুরাণীয় দুর্গাপূজাপদ্ধতি — সম্পূর্ণ গাইড'
+      : isKaliGuide
+        ? (resource?.title || 'শ্রীশ্রীদক্ষিণকালী পূজা পদ্ধতি — সম্পূর্ণ গাইড')
+        : (resource?.title || 'Interactive Study Guide');
+
+    const guideSubtitle = isDurgaGuide
+      ? 'শ্রীগণপতি বিদ্যারত্ন ও শ্রীআশুতোষ তর্কতীর্থ সম্পাদিত (১৩৩০ বঙ্গাব্দ) · ২৪ ধাপ, নবপত্রিকা, ন্যাস, হোম, বলি ও পুষ্পাঞ্জলি'
+      : isKaliGuide
+        ? 'পণ্ডিত শ্যামাচরণ সাংখ্যতীর্থ সংকলিত · সম্পূর্ণ ৩২ ধাপ, ন্যাস, ষোড়শোপচার ও ফর্দমালা'
+        : 'Interactive Study Material';
+
+    const iframeBg = isDurgaGuide ? 'bg-[#0c0605]' : isKaliGuide ? 'bg-[#0B0615]' : 'bg-stone-950';
+
     return (
-      <div className="bg-stone-900/60 border border-orange-500/20 rounded-2xl overflow-hidden shadow-2xl animate-fade-in">
+      <div className="sacred-card border border-amber-400/20 rounded-2xl overflow-hidden shadow-2xl animate-fade-in">
         {/* Header Bar */}
-        <div className="p-3.5 bg-stone-950/80 border-b border-orange-500/15 flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center gap-2.5">
-            <span className="text-2xl">📜</span>
-            <div>
-              <p className="text-orange-100 font-semibold text-sm">
-                {resource?.title || 'শ্রীশ্রীদক্ষিণকালী পূজা পদ্ধতি — সম্পূর্ণ গাইড'}
+        <div className="p-3.5 bg-[#0f0906]/90 border-b border-amber-400/15 flex items-center justify-between flex-wrap gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="text-2xl shrink-0">📜</span>
+            <div className="min-w-0">
+              <p className="text-amber-100 font-semibold text-sm truncate">
+                {guideTitle}
               </p>
-              <p className="text-orange-400/50 text-xs">পণ্ডিত শ্যামাচরণ সাংখ্যতীর্থ সংকলিত · সম্পূর্ণ ৩২ ধাপ, ন্যাস, ষোড়শোপচার ও ফর্দমালা</p>
+              <p className="text-amber-300/60 text-xs">{guideSubtitle}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            {originalPdfUrl && (
+              <a
+                href={originalPdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-800/80 hover:bg-stone-700/80 border border-amber-400/25 text-amber-200 text-xs font-medium transition-all shadow-sm"
+              >
+                <FileText size={13} /> মূল PDF খুলুন
+              </a>
+            )}
             <a
               href={effectiveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/40 text-orange-200 text-xs font-semibold transition-all shadow-sm"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-semibold transition-all shadow-sm"
             >
-              <ExternalLink size={13} /> সম্পূর্ণ গাইড নতুন ট্যাবে খুলুন ↗</a>
+              <ExternalLink size={13} /> সম্পূর্ণ গাইড নতুন ট্যাবে খুলুন ↗
+            </a>
           </div>
         </div>
 
         {/* Embedded HTML Frame */}
-        <div className="w-full h-[85vh] bg-[#0B0615]">
+        <div className={`w-full h-[85vh] ${iframeBg}`}>
           <iframe
             src={effectiveUrl}
-            title={resource?.title || 'শ্রীশ্রীদক্ষিণকালী পূজা পদ্ধতি সম্পূর্ণ গাইড'}
+            title={guideTitle}
             className="w-full h-full border-0"
           />
         </div>
@@ -123,15 +186,15 @@ export default function PDFViewer({ step, onComplete }) {
 
   if (isDocx) {
     return (
-      <div className="bg-stone-900/60 border border-orange-500/15 rounded-2xl p-10 text-center flex flex-col items-center gap-4">
+      <div className="sacred-card border border-amber-400/15 rounded-2xl p-10 text-center flex flex-col items-center gap-4">
         <div className="w-16 h-16 bg-blue-500/15 rounded-2xl flex items-center justify-center border border-blue-400/20">
           <span className="text-3xl">📄</span>
         </div>
         <div>
-          <p className="text-orange-100 font-semibold text-lg">{resource?.title || 'শ্রীশ্রীদক্ষিণকালী পূজা পদ্ধতি — সম্পূর্ণ গাইড'}</p>
-          <p className="text-orange-200/50 text-sm mt-1">Word Document (.docx)</p>
+          <p className="text-amber-100 font-semibold text-lg">{resource?.title || 'Study Guide'}</p>
+          <p className="text-amber-200/50 text-sm mt-1">Word Document (.docx)</p>
         </div>
-        <p className="text-orange-200/60 text-sm max-w-sm">
+        <p className="text-amber-200/60 text-sm max-w-sm">
           This study guide is available as a Word document. Click below to download and open it.
         </p>
         <a
@@ -139,8 +202,8 @@ export default function PDFViewer({ step, onComplete }) {
           download
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-2 px-6 py-3 rounded-xl bg-orange-500 text-white font-semibold
-                     hover:bg-orange-400 transition-all shadow-lg shadow-orange-500/20"
+          className="flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 text-stone-950 font-semibold
+                     hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/20"
         >
           <Download size={16} />
           Download Study Guide

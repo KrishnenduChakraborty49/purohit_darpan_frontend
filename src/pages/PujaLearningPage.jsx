@@ -316,7 +316,7 @@ export default function PujaLearningPage() {
                 {activeFormat === 'DOC' && <DocumentationViewer step={currentStep} />}
                 
                 {activeFormat === 'VIDEO' && <VideoPlayer step={currentStep} onComplete={() => setIsFormatCompleted(true)} />}
-                {activeFormat === 'PDF' && <PDFViewer step={currentStep} onComplete={() => setIsFormatCompleted(true)} />}
+                {activeFormat === 'PDF' && <PDFViewer step={currentStep} puja={currentPuja} onComplete={() => setIsFormatCompleted(true)} />}
               </div>
             )}
 

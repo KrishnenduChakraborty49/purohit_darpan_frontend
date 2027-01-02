@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কালিকা-পুরাণীয় দুর্গাপূজাপদ্ধতি — সম্পূর্ণ গাইড</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0605;
+  --bg2: #160b09;
+  --bg3: #22100c;
+  --gold: #e6b84c;
+  --gold2: #fae08c;
+  --goldBg: rgba(230,184,76,0.08);
+  --goldBorder: rgba(230,184,76,0.24);
+  --crimson: #a8201a;
+  --crimsonBright: #d93829;
+  --crimsonBg: rgba(168,32,26,0.13);
+  --crimsonBorder: rgba(217,56,41,0.32);
+  --saffron: #ea580c;
+  --emerald: #10b981;
+  --emeraldBg: rgba(16,185,129,0.1);
+  --text: #f7ece1;
+  --text2: #cbb6a4;
+  --text3: #8c7361;
+  --mantra: #fde68a;
+  --border: rgba(230,184,76,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Serif Bengali','Tiro Bangla',Georgia,serif;
+  background:var(--bg);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(168,32,26,0.22), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 90% 15%, rgba(230,184,76,0.1), transparent 60%);
+  background-attachment:fixed;
+  color:var(--text);
+  min-height:100vh;
+  padding:0 0 4rem;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,48px);
+}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:rgba(20,8,6,.5)}
+::-webkit-scrollbar-thumb{background:rgba(230,184,76,.35);border-radius:99px}
+
+/* HERO */
+.hero{
+  background:linear-gradient(165deg,#1d0705 0%,#2d0d08 50%,#120604 100%);
+  padding:2.4rem 1.25rem 0;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--goldBorder);
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 50% -10%, rgba(230,184,76,0.2) 0%, transparent 58%);
+  pointer-events:none;
+}
+.hero-lamp{width:54px;height:54px;margin:0 auto .55rem;position:relative;z-index:1;filter:drop-shadow(0 0 18px rgba(245,158,11,.45))}
+.hero-tag{font-size:.72rem;letter-spacing:.22em;color:rgba(250,224,140,.75);margin-bottom:.4rem;font-family:'Noto Sans Bengali',sans-serif;position:relative;z-index:1}
+.hero-title{font-size:2.1rem;font-weight:700;color:#fff8ee;margin-bottom:.25rem;line-height:1.25;text-shadow:0 0 36px rgba(230,184,76,.32);position:relative;z-index:1}
+.hero-sub{font-size:.83rem;color:rgba(250,224,140,.78);margin-bottom:.2rem;position:relative;z-index:1}
+.hero-author{font-size:.73rem;color:rgba(247,236,225,.52);margin-bottom:1.25rem;position:relative;z-index:1;font-family:'Noto Sans Bengali',sans-serif}
+
+/* PROGRESS */
+.progress-wrap{
+  max-width:390px;
+  margin:0 auto 1.35rem;
+  padding:.75rem 1rem;
+  background:rgba(230,184,76,.07);
+  border:1px solid var(--goldBorder);
+  border-radius:14px;
+  position:relative;
+  z-index:1;
+}
+.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:rgba(250,224,140,.85);margin-bottom:.45rem;font-family:'Noto Sans Bengali',sans-serif}
+.progress-bar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#a8201a,#ea580c,#e6b84c);border-radius:99px;transition:width .45s ease}
+.reset-btn{background:none;border:none;color:rgba(250,224,140,.55);font-size:.66rem;cursor:pointer;text-decoration:underline;margin-left:8px;font-family:'Noto Sans Bengali',sans-serif}
+.reset-btn:hover{color:var(--gold2)}
+
+/* TABS */
+.tabs{
+  display:flex;
+  justify-content:center;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  scrollbar-width:none;
+  border-top:1px solid rgba(255,255,255,.06);
+  background:rgba(0,0,0,.38);
+  padding:0 .5rem;
+  position:relative;
+  z-index:1;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  padding:.8rem .95rem;
+  font-size:.77rem;
+  font-family:'Noto Sans Bengali',sans-serif;
+  background:none;
+  border:none;
+  border-bottom:2px solid transparent;
+  color:rgba(247,236,225,.52);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .2s;
+  font-weight:500;
+}
+.tab-btn.active{color:var(--gold2);border-bottom-color:var(--gold);font-weight:600;background:rgba(230,184,76,.05)}
+.tab-btn:hover:not(.active){color:rgba(247,236,225,.85)}
+
+/* CONTENT */
+.content{padding:1.6rem 1.2rem;max-width:860px;margin:0 auto}
+.section{display:none}.section.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:1rem;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.card-gold{background:var(--goldBg);border-color:var(--goldBorder);border-left:3px solid var(--gold)}
+.card-crimson{background:var(--crimsonBg);border-color:var(--crimsonBorder);border-left:3px solid var(--crimsonBright)}
+.card-emerald{background:var(--emeraldBg);border-color:rgba(16,185,129,.28);border-left:3px solid var(--emerald)}
+.card-title{font-size:.73rem;letter-spacing:.14em;color:var(--gold2);margin-bottom:.55rem;font-family:'Noto Sans Bengali',sans-serif;font-weight:600}
+.card p,.card-body{font-size:.89rem;line-height:1.95;color:var(--text)}
+
+/* MANTRA BOX */
+.mantra-box{
+  position:relative;
+  background:#090403;
+  border:1px dashed rgba(230,184,76,.38);
+  border-radius:11px;
+  padding:1rem 1.2rem;
+  margin:.65rem 0;
+}
+.mantra-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.45rem}
+.mantra-label{font-size:.66rem;letter-spacing:.15em;color:rgba(250,224,140,.65);font-family:'Noto Sans Bengali',sans-serif;font-weight:600}
+.copy-btn{
+  background:rgba(230,184,76,.1);
+  border:1px solid rgba(230,184,76,.28);
+  color:var(--gold2);
+  border-radius:6px;
+  padding:2px 8px;
+  font-size:.64rem;
+  cursor:pointer;
+  font-family:'Noto Sans Bengali',sans-serif;
+  transition:all .18s;
+}
+.copy-btn:hover{background:rgba(230,184,76,.22)}
+.mantra-text{font-size:.9rem;color:var(--mantra);line-height:2.1;white-space:pre-line}
+
+/* TIP */
+.tip{
+  background:rgba(230,184,76,.06);
+  border-left:2px solid rgba(230,184,76,.55);
+  padding:.65rem .95rem;
+  border-radius:0 9px 9px 0;
+  font-size:.8rem;
+  color:#e5d3bc;
+  line-height:1.85;
+  margin-top:.55rem;
+}
+
+/* STEP TIMELINE */
+.step-wrap{display:flex;gap:14px;margin-bottom:.7rem}
+.step-timeline{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.step-circle{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(230,184,76,.22);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;cursor:pointer;transition:all .22s;flex-shrink:0;
+}
+.step-circle.done{background:var(--crimson);border-color:var(--gold);color:#fff;box-shadow:0 0 14px rgba(168,32,26,.45)}
+.step-circle.open{background:rgba(230,184,76,.14);border-color:var(--gold2);color:var(--gold2)}
+.step-connector{width:1.5px;flex:1;min-height:14px;background:rgba(230,184,76,.12);margin:4px 0}
+.step-body{flex:1;padding-bottom:.35rem;min-width:0}
+.step-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:.45rem .65rem;border-radius:10px;transition:background .18s}
+.step-header:hover{background:rgba(230,184,76,.05)}
+.step-name{font-size:.9rem;font-weight:600;color:var(--text);line-height:1.45}
+.step-name.done{color:var(--text3);text-decoration:line-through;text-decoration-color:rgba(230,184,76,.35)}
+.step-badge{font-size:.64rem;padding:2px 9px;border-radius:999px;font-family:'Noto Sans Bengali',sans-serif;flex-shrink:0;margin-left:8px;font-weight:600}
+.step-detail{display:none;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-top:.35rem}
+.step-detail.open{display:block;animation:fadeIn .25s ease}
+.step-desc{font-size:.86rem;line-height:1.9;color:var(--text2);margin-bottom:.6rem}
+.done-btn{
+  margin-top:.75rem;padding:.46rem 1.05rem;
+  background:linear-gradient(135deg,#a8201a,#d93829);
+  color:#fff;border:none;border-radius:8px;
+  font-size:.76rem;font-family:'Noto Sans Bengali',sans-serif;
+  font-weight:600;cursor:pointer;transition:opacity .2s;
+}
+.done-btn:hover{opacity:.9}
+.done-btn.undone{background:rgba(255,255,255,.06);color:var(--text2);border:1px solid var(--border)}
+
+/* CHAPTER HEADER */
+.ch-header{
+  font-size:1.02rem;font-weight:700;color:var(--gold2);
+  padding:.55rem 0;margin:1.5rem 0 .85rem;
+  border-bottom:1px solid var(--goldBorder);
+  display:flex;align-items:center;gap:8px;
+}
+
+/* SUPPLIES */
+.supply-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:.5rem;margin:.7rem 0}
+.supply-chip{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  border-radius:9px;padding:.52rem .8rem;
+  display:flex;gap:8px;align-items:center;
+  font-size:.8rem;color:var(--text);
+}
+.supply-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+/* INFO GRID */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.7rem;margin-bottom:1.15rem}
+.info-card{background:var(--crimsonBg);border:1px solid var(--crimsonBorder);border-radius:12px;padding:.88rem 1rem;display:flex;gap:10px;align-items:flex-start}
+.info-icon{font-size:1.3rem;flex-shrink:0}
+.info-lbl{font-size:.69rem;color:rgba(250,224,140,.72);margin-bottom:2px;font-family:'Noto Sans Bengali',sans-serif}
+.info-val{font-size:.86rem;font-weight:600;color:var(--text)}
+
+/* TABLE */
+.abbr-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.5rem}
+.abbr-table td{padding:.42rem .6rem;border-bottom:1px solid rgba(230,184,76,.1);color:var(--text2)}
+.abbr-table td:first-child{color:var(--gold2);font-weight:600;width:28%}
+
+/* FAQ */
+.faq-item{background:var(--bg2);border:1px solid var(--border);border-radius:11px;margin-bottom:.6rem;overflow:hidden}
+.faq-q{padding:.9rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text)}
+.faq-q.active{color:var(--gold2)}
+.faq-a{display:none;padding:.75rem 1rem .92rem;font-size:.84rem;line-height:1.9;color:var(--text2);border-top:1px solid var(--border)}
+.faq-a.open{display:block}
+
+/* SEARCH */
+.search-wrap{position:relative;margin-bottom:1rem}
+.search-icon{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:rgba(247,236,225,.35);font-size:14px;pointer-events:none}
+.search-input{
+  width:100%;padding:.68rem 1rem .68rem 2.45rem;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);border-radius:10px;
+  color:var(--text);font-size:.85rem;font-family:'Noto Sans Bengali',sans-serif;outline:none;
+}
+.search-input::placeholder{color:rgba(247,236,225,.32)}
+.search-input:focus{border-color:rgba(230,184,76,.45)}
+
+/* DAY PILLS */
+.day-filter{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem}
+.day-btn{
+  padding:.35rem .85rem;border-radius:99px;font-size:.73rem;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  color:var(--text2);cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;transition:all .18s;
+}
+.day-btn.active{background:rgba(230,184,76,.16);border-color:var(--gold);color:var(--gold2);font-weight:600}
+
+.footer{text-align:center;padding:2rem 1rem 1rem;font-size:.72rem;color:rgba(230,184,76,.45);letter-spacing:.08em;font-family:'Noto Sans Bengali',sans-serif;border-top:1px solid var(--goldBorder);margin-top:2.2rem}
+
+@media(max-width:520px){
+  .hero-title{font-size:1.6rem}
+  .tabs{justify-content:flex-start}
+  .supply-grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
+  .info-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-lamp">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" stroke="#e6b84c" stroke-opacity="0.28" stroke-dasharray="3 4"/>
+      <path d="M32 7C32 7 41 18.2 41 27C41 32 37 36 32 36C27 36 23 32 23 27C23 18.2 32 7 32 7Z" fill="url(#f1)"/>
+      <path d="M32 16C32 16 37 22.5 37 27.5C37 30.2 34.8 32.4 32 32.4C29.2 32.4 27 30.2 27 27.5C27 22.5 32 16 32 16Z" fill="#FFF8DC"/>
+      <path d="M12 37H52C50.7 46 42.5 52 32 52C21.5 52 13.3 46 12 37Z" fill="url(#b1)"/>
+      <rect x="11" y="35.6" width="42" height="3.2" rx="1.6" fill="#fae08c"/>
+      <path d="M24 55.5H40" stroke="#fae08c" stroke-width="2.2" stroke-linecap="round"/>
+      <defs>
+        <linearGradient id="f1" x1="32" y1="7" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fef08a"/><stop offset="0.55" stop-color="#f59e0b"/><stop offset="1" stop-color="#b91c1c"/>
+        </linearGradient>
+        <linearGradient id="b1" x1="12" y1="37" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fcd34d"/><stop offset="0.55" stop-color="#d97706"/><stop offset="1" stop-color="#7c2d12"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="hero-tag">কালিকা-পুরাণীয় · সম্পূর্ণ শারদীয় দুর্গোৎসব</div>
+  <h1 class="hero-title">শ্রীশ্রীদুর্গাপূজাপদ্ধতি</h1>
+  <div class="hero-sub">ষষ্ঠীবোধন, সপ্তমী, মহাষ্টমী, সন্ধিপূজা, নবমী, দশমী, হোম, বলি ও পুষ্পাঞ্জলি সহ</div>
+  <div class="hero-author">শ্রীগণপতি বিদ্যারত্ন ও শ্রীআশুতোষ তর্কতীর্থ সম্পাদিত · বেলেঘাটা, কলিকাতা (বঙ্গাব্দ ১৩৩০ / ১৯২৩)</div>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>পূজার অগ্রগতি <button class="reset-btn" onclick="resetProgress()">রিসেট</button></span>
+      <span id="prog-label">0 / 24 ধাপ সম্পন্ন</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('intro',this)">ভূমিকা</button>
+    <button class="tab-btn" onclick="switchTab('supplies',this)">সামগ্রী</button>
+    <button class="tab-btn" onclick="switchTab('steps',this)">পূজাপদ্ধতি</button>
+    <button class="tab-btn" onclick="switchTab('nyasa',this)">ন্যাস ও ধ্যান</button>
+    <button class="tab-btn" onclick="switchTab('hom',this)">হোম ও বলি</button>
+    <button class="tab-btn" onclick="switchTab('stotra',this)">স্তোত্র ও পুষ্পাঞ্জলি</button>
+    <button class="tab-btn" onclick="switchTab('faq',this)">জিজ্ঞাসা</button>
+  </div>
+</div>
+
+<div class="content">
+<!-- ═══════════ INTRO ═══════════ -->
+<div id="tab-intro" class="section active">
+  <div class="card card-gold">
+    <div class="card-title">মহামহোপাধ্যায় শ্রীহরপ্রসাদ শাস্ত্রী-র ভূমিকা (পৃ. ৩)</div>
+    <div class="card-body">পণ্ডিতপ্রবর শ্রীআশুতোষ তর্কতীর্থ মহাশয়ের সহায়তায় বেলিয়াঘাটা নিবাসী সরকারবংশের সমুজ্জ্বলরত্ন শ্রীযুত বাবু গণপতি সরকার মহাশয় যে দুর্গোৎসবের পুস্তক প্রচার করিয়াছেন এখানি নিষ্ঠাবান্ হিন্দুর পক্ষে পরম উপযোগী হইয়াছে। এ পুস্তকখানি কালিকাপুরাণমতে পূজার বিধান। সম্পাদক মহাশয়েরা ঐ পুরাণের সঙ্গে বেশ করিয়া মিলাইয়া পুস্তকখানি সংকলন করিয়াছেন। বেদ, পুরাণ, তন্ত্রের মন্ত্রগুলি মূলের সহিত মিলাইয়া বিশেষরূপে শুদ্ধ করিয়া ছাপাইবার চেষ্টা করিয়াছেন এবং পণ্ডিত আশুতোষ নানা শাস্ত্র ও নানা পুস্তক হইতে সংগ্রহ করিয়া পূজার ক্রম (ভুঁড়ো) নির্ধারণ করিয়া দিয়াছেন।</div>
+  </div>
+
+  <div class="card card-crimson">
+    <div class="card-title">শ্রীগণপতি সরকার বিদ্যারত্ন-এর নিবেদন (১৫ই আশ্বিন ১৩৩০)</div>
+    <div class="card-body">কালিকাপুরাণের সহিত এই কালিকা-পুরাণীয় দুর্গোৎসব-পদ্ধতিখানির আমূল মিল আছে। কালিকাপুরাণে যে যোগপীঠে সমাসীনা দেবীর ধ্যান করিবার কথা আছে, ইহাতে তাহা দেওয়া হইয়াছে। বেদোক্ত ঘটস্থাপন মন্ত্র, অধিবাস মন্ত্র, প্রাণপ্রতিষ্ঠা মন্ত্রাদি শুদ্ধ করিয়া, প্রাচীন তালপত্রের পুঁথি ও নানা তন্ত্র, স্মৃতি, বেদ, পুরাণ অবলম্বনে এই পদ্ধতি সংকলিত।</div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card"><div class="info-icon">📜</div><div><div class="info-lbl">মূল শাস্ত্র</div><div class="info-val">কালিকা-পুরাণ মত (৫৯–৬১ অঃ)</div></div></div>
+    <div class="info-card"><div class="info-icon">🔱</div><div><div class="info-lbl">মূল মন্ত্র</div><div class="info-val">ওঁ দুর্গে দুর্গে রক্ষিণি স্বাহা</div></div></div>
+    <div class="info-card"><div class="info-icon">🕉️</div><div><div class="info-lbl">প্রকাশকাল</div><div class="info-val">বঙ্গাব্দ ১৩৩০ · শকাব্দ ১৮৪৫ · ১৯২৩ খ্রীঃ</div></div></div>
+    <div class="info-card"><div class="info-icon">📅</div><div><div class="info-lbl">সম্পূর্ণ ক্রম</div><div class="info-val">ষষ্ঠীবোধন থেকে বিজয়াদশমী বিসর্জন</div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">সূচীপত্র (গ্রন্থ-ক্রম অনুসারে)</div>
+    <table class="abbr-table">
+      <tr><td>ষষ্ঠী-বোধনম্</td><td>আচমন, স্বস্তিবাচন, সংকল্প, ঘটস্থাপন, ভূতশুদ্ধি, মাতৃকান্যাস, বোধন ও অধিবাস</td></tr>
+      <tr><td>মহাসপ্তমী পূজা</td><td>বিল্বশাখা আনয়ন, নবপত্রিকা স্নান ও প্রবেশ, মহাস্নান, প্রাণপ্রতিষ্ঠা, ষোড়শোপচার, পার্শ্বদেবতা</td></tr>
+      <tr><td>মহাষ্টমী পূজা</td><td>বিশেষ পূজা, অষ্টনায়িকা, চতুঃষষ্টি যোগিনী, অষ্টমাতৃকা, অস্ত্রপূজা, বটুক-ক্ষেত্রপাল-ভৈরব</td></tr>
+      <tr><td>সন্ধিপূজা</td><td>অষ্টমী-নবমী সন্ধিক্ষণ, চামুণ্ডা ধ্যান, ষোড়শোপচার, অষ্টযোগিনী ও ১০৮ দীপদান</td></tr>
+      <tr><td>মহানবমী পূজা</td><td>সূর্যার্ঘ্য, মহাস্নান, পূজা, কুমারীপূজা, হোম, চণ্ডীপাঠ ও দক্ষিণা</td></tr>
+      <tr><td>দশমী-কৃত্যম্</td><td>দর্পণ বিসর্জন, চণ্ডেশ্বরী পূজা, নির্মাল্যধারণ, অপরাজিতা ও শান্তিজল, অচ্ছিদ্রাবধারণ</td></tr>
+      <tr><td>স্তোত্র ও কবচ</td><td>মেনকাপ্রোক্ত দুর্গাস্তোত্রম্, কুঞ্জিকাতন্ত্রে দুর্গাকবচম্, পুষ্পাঞ্জলি মন্ত্রাঃ</td></tr>
+      <tr><td>হোম ও বলি</td><td>যজুর্বেদীয় হোমকারিকা ও হোমপদ্ধতি, নবগ্রহ হোম, বলিদান ও কুষ্মাণ্ডাদি বলিবিধি</td></tr>
+    </table>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-title">গ্রন্থ-সম্পাদনে অবলম্বনীয় শাস্ত্র-সংকেত (পৃ. ১৩৪)</div>
+    <table class="abbr-table">
+      <tr><td>অ / ঋ</td><td>অথর্ববেদ / ঋগ্বেদ (ঋ, খি — খিল অংশ)</td></tr>
+      <tr><td>বা / বা, কা</td><td>বাজসনেয়ী সংহিতা — মাধ্যন্দিনী / কাণ্বশাখা (শুক্লযজুর্বেদ)</td></tr>
+      <tr><td>সা / তৈ / মৈত্রা সং</td><td>সামবেদ / তৈত্তিরীয় সংহিতা / মৈত্রায়ণী সংহিতা</td></tr>
+      <tr><td>কা / মৎস্য পু</td><td>কালিকা পুরাণ / মৎস্য পুরাণ</td></tr>
+      <tr><td>তন্ত্র ও স্মৃতি</td><td>কুঞ্জিকা তন্ত্র, গৌতমীয় তন্ত্র, জ্ঞানার্ণব তন্ত্র, তন্ত্রসার, তিথিতত্ত্ব (রঘুনন্দন), মনু, কর্মোপদেশিনী, গুণবিষ্ণু, শব্দকল্পদ্রুম</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════ SUPPLIES ═══════════ -->
+<div id="tab-supplies" class="section">
+  <div class="card card-gold">
+    <div class="card-title">নবপত্রিকা (নয়টি পবিত্র বৃক্ষ — পৃ. ৩২)</div>
+    <div class="card-body" style="color:var(--mantra);margin-bottom:.6rem">"রম্ভা কচ্চী হরিদ্রা চ জয়ন্তী বিল্বদাড়িমৌ। অশোকো মানকশ্চৈব ধান্যঞ্চ নবপত্রিকাঃ।।"</div>
+    <div class="supply-grid">
+      <div class="supply-chip"><div class="supply-dot"></div>১. রম্ভা (কলা — ব্রহ্মাণী)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>২. কচ্চী (কচু — কালিকা)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>৩. হরিদ্রা (হলুদ — দুর্গা)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>৪. জয়ন্তী (কার্তিকী)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>৫. বিল্ব (বেল — শিবা)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>৬. দাড়িম (ডালিম — রক্তদন্তিকা)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>৭. অশোক (শোকরহিতা)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>৮. মানক (মানকচু — চামুণ্ডা)</div>
+      <div class="supply-chip"><div class="supply-dot"></div>৯. ধান্য (ধান — লক্ষ্মী)</div>
+    </div>
+  </div>
+
+  <div class="ch-header">🪔 অধিবাস দ্রব্যাদি (পৃ. ৩৩)</div>
+  <div class="supply-grid">
+    <div class="supply-chip"><div class="supply-dot"></div>মহী (মৃত্তিকা)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>গন্ধ (চন্দন)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>শিলা</div>
+    <div class="supply-chip"><div class="supply-dot"></div>ধান্য</div>
+    <div class="supply-chip"><div class="supply-dot"></div>দূর্বা ও পুষ্প</div>
+    <div class="supply-chip"><div class="supply-dot"></div>ফল ও দধি</div>
+    <div class="supply-chip"><div class="supply-dot"></div>ঘৃত ও স্বস্তিক</div>
+    <div class="supply-chip"><div class="supply-dot"></div>সিন্দুর ও শঙ্খ</div>
+    <div class="supply-chip"><div class="supply-dot"></div>কজ্জ্বল ও রোচনা</div>
+    <div class="supply-chip"><div class="supply-dot"></div>সিদ্ধার্থ (সরিষা)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>কাঞ্চন (সোনা)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>রৌপ্য ও তাম্র</div>
+    <div class="supply-chip"><div class="supply-dot"></div>দীপ ও চামর</div>
+    <div class="supply-chip"><div class="supply-dot"></div>দর্পণ (আয়না)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>তৈল ও হরিদ্রা</div>
+    <div class="supply-chip"><div class="supply-dot"></div>আলতা (অলক্তক)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>প্রশস্তিপাত্র</div>
+    <div class="supply-chip"><div class="supply-dot"></div>মঙ্গলসূত্র (শ্বেতসূত্র)</div>
+  </div>
+
+  <div class="ch-header">🏺 ঘটস্থাপন ও মহাস্নান সামগ্রী</div>
+  <div class="supply-grid">
+    <div class="supply-chip"><div class="supply-dot"></div>ঘট ও সশীষ ডাব</div>
+    <div class="supply-chip"><div class="supply-dot"></div>পঞ্চপল্লব (আম, অশ্বত্থ, বট, পাকুড়, যজ্ঞডুমুর)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>পঞ্চরত্ন ও সর্বৌষধি</div>
+    <div class="supply-chip"><div class="supply-dot"></div>পঞ্চগব্য (গোমূত্র, গোময়, দুগ্ধ, দধি, ঘৃত)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>পঞ্চামৃত (দুধ, দই, ঘি, মধু, চিনি)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>পঞ্চকষায় ও ইক্ষুরস</div>
+    <div class="supply-chip"><div class="supply-dot"></div>গঙ্গাজল ও সপ্ততীর্থের জল</div>
+    <div class="supply-chip"><div class="supply-dot"></div>অষ্টকলস ও ঘটচতুষ্টয়</div>
+    <div class="supply-chip"><div class="supply-dot"></div>সপ্তমৃত্তিকা (গজদন্ত, বরাহদন্ত ইত্যাদি)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>কোশাকুশী ও তাম্রপাত্র</div>
+    <div class="supply-chip"><div class="supply-dot"></div>মধুপর্ক (দধি-ঘৃত-মধু-চিনি-জল)</div>
+    <div class="supply-chip"><div class="supply-dot"></div>১০৮ পদ্ম ও ১০৮ প্রদীপ (সন্ধিপূজা)</div>
+  </div>
+
+  <div class="ch-header">🔥 হোম ও বলিদান উপকরণ</div>
+  <div class="supply-grid">
+    <div class="supply-chip"><div class="supply-dot" style="background:var(--crimsonBright)"></div>শুদ্ধ গাওয়া ঘৃত ও তিল</div>
+    <div class="supply-chip"><div class="supply-dot" style="background:var(--crimsonBright)"></div>সাজ্য বিল্বপত্র (১০৮ / ২৮)</div>
+    <div class="supply-chip"><div class="supply-dot" style="background:var(--crimsonBright)"></div>কুশ, পবিত্র ও সমিধ কাষ্ঠ</div>
+    <div class="supply-chip"><div class="supply-dot" style="background:var(--crimsonBright)"></div>স্রুক-স্রুব ও পূর্ণপাত্র</div>
+    <div class="supply-chip"><div class="supply-dot" style="background:var(--crimsonBright)"></div>কুষ্মাণ্ড (চালকুমড়া) / ইক্ষু</div>
+    <div class="supply-chip"><div class="supply-dot" style="background:var(--crimsonBright)"></div>খড়্গপূজার সিন্দুর ও পুষ্প</div>
+  </div>
+</div>
+
+<!-- ═══════════ STEPS ═══════════ -->
+<div id="tab-steps" class="section">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" id="step-search" placeholder="ধাপ বা মন্ত্র অনুসন্ধান করুন (যেমন: বোধন, নবপত্রিকা, সন্ধিপূজা, চক্ষু)..." oninput="buildSteps()">
+  </div>
+  <div class="day-filter">
+    <button class="day-btn active" onclick="filterDay('all', this)">সব দিন</button>
+    <button class="day-btn" onclick="filterDay('sasthi', this)">ষষ্ঠী ও বোধন</button>
+    <button class="day-btn" onclick="filterDay('saptami', this)">মহাসপ্তমী</button>
+    <button class="day-btn" onclick="filterDay('astami', this)">মহাষ্টমী</button>
+    <button class="day-btn" onclick="filterDay('sandhi', this)">সন্ধিপূজা</button>
+    <button class="day-btn" onclick="filterDay('navami', this)">মহানবমী</button>
+    <button class="day-btn" onclick="filterDay('dashami', this)">বিজয়াদশমী</button>
+  </div>
+  <div style="font-size:.82rem;color:var(--text2);margin-bottom:1rem;line-height:1.7">প্রতিটি ধাপে ক্লিক করে সম্পূর্ণ মন্ত্র ও বিধি দেখুন। সম্পন্ন হলে ✓ চিহ্নিত করুন — আপনার অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকবে।</div>
+  <div id="steps-container"></div>
+</div>
+<!-- ═══════════ NYASA & DHYANA ═══════════ -->
+<div id="tab-nyasa" class="section">
+  <div class="card card-gold">
+    <div class="card-title">ন্যাস ও ধ্যান পদ্ধতি (কালিকাপুরাণীয়)</div>
+    <div class="card-body">পূজারম্ভে ভূতশুদ্ধির পর মাতৃকান্যাস, অন্তর্মাতৃকা, বহির্মাতৃকা, পীঠন্যাস, দশাক্ষর জয়দুর্গা ঋষ্যাদিন্যাস ও করঙ্গন্যাস করিয়া যোগপীঠে সমাসীনা দেবীর ধ্যান করিতে হয়।</div>
+  </div>
+
+  <div class="ch-header">১. মাতৃকান্যাস — ঋষ্যাদি ও করঙ্গন্যাস (পৃ. ২২)</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">বিনিয়োগ ও মাতৃকা করন্যাস</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">শিরসি — ওঁ ব্রহ্মণে ঋষয়ে নমঃ।
+মুখে — ওঁ গায়ত্রীচ্ছন্দসে নমঃ।
+হৃদি — ওঁ মাতৃকা-সরস্বত্যৈ নমঃ।
+গুহ্যে — ওঁ হল্‌ভ্যো বীজেভ্যো নমঃ।
+পাদয়োঃ — ওঁ স্বরেভ্যঃ শক্তিভ্যো নমঃ।
+সর্বাঙ্গে — ওঁ অব্যক্তকীলায় নমঃ।
+
+অং কং খং গং ঘং ঙং আং অঙ্গুষ্ঠাভ্যাং নমঃ।
+ইং চং ছং জং ঝং ঞং ঈং তর্জনীভ্যাং স্বাহা।
+উং টং ঠং ডং ঢং ণং ঊং মধ্যমাভ্যাং বষট্।
+এং তং থং দং ধং নং ঐং অনামিকাভ্যাং হুং।
+ওং পং ফং বং ভং মং ঔং কনিষ্ঠাভ্যাং বৌষট্।
+অং যং রং লং বং শং ষং সং হং লং ক্ষং অঃ করতল-পৃষ্ঠাভ্যাং অস্ত্রায় ফট্।।</div>
+  </div>
+
+  <div class="ch-header">২. দশাক্ষর জয়দুর্গা ঋষ্যাদি ও করঙ্গন্যাস (পৃ. ২৫–২৬)</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">“ওঁ দুর্গে দুর্গে রক্ষিণি স্বাহা” — অঙ্গন্যাস</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">শিরসি — ওঁ নারদর্ষয়ে নমঃ। মুখে — ওঁ গায়ত্রীচ্ছন্দসে নমঃ।
+হৃদি — ওঁ জয়দুর্গায়ৈ নমঃ। গুহ্যে — প্রণবায় ওঁ বীজায় নমঃ।
+পাদয়োঃ — স্বাহা শক্তয়ে নমঃ। সর্বাঙ্গে — ওঁ অব্যক্তকীলকায় নমঃ।
+
+ওঁ দুর্গে হ্রাং হৃদয়ায় নমঃ।
+ওঁ দুর্গে হ্রীং শিরসে স্বাহা।
+ওঁ দুর্গায়ৈ হ্রূং শিখায়ৈ বষট্।
+ওঁ দুর্গে ভূতরক্ষিণি হ্রৈং কবচায় হুং।
+ওঁ দুর্গে দুর্গে রক্ষিণি হ্রৌং নেত্রত্রয়ায় বৌষট্।
+ওঁ দুর্গে দুর্গে রক্ষিণি হ্রঃ অস্ত্রায় ফট্।।</div>
+  </div>
+
+  <div class="ch-header">৩. শ্রীশ্রীদুর্গা দশভুজা ধ্যান (কালিকাপুরাণ ৫৯ অঃ — পৃ. ২৭–২৮)</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">মূল ধ্যান মন্ত্র</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">ওঁ জটাজুটসমাযুক্তামর্ধেন্দু-কৃতশেখরাম্।
+লোচনত্রয়সংযুক্তাং পূর্ণেন্দু-সদৃশাননাম্।।
+তপ্তকাঞ্চনবর্ণাভাং সুপ্রতিষ্ঠাং সুলোচনাম্।
+নবযৌবন-সম্পন্নাং সর্বাভরণ-ভূষিতাম্।।
+সুচারুদশনাং তীক্ষ্ণাং পীনোন্নত-পয়োধরাম্।
+ত্রিভঙ্গস্থান-সংস্থানাং মহিষাসুরমর্দিনীম্।।
+মৃণালয়তসংস্পর্শ-দশবাহু-সমন্বিতাম্।
+ত্রিশূলং দক্ষিণে দেয়ং খড়্গং চক্রং ক্রমাদধঃ।।
+তীক্ষ্ণবাণং তথা শক্তিং বাহুসঙ্ঘেষু সঙ্গতাম্।
+খেটকং পূর্ণচাপঞ্চ পাশঞ্চাঙ্কুশমূর্ধতঃ।।
+ঘণ্টাঞ্চ পরশুঞ্চাপি বামেহধঃ পরিয়োজয়েৎ।
+অধস্তান্মহিষং তদ্বদ্বিশিরস্কং প্রদর্শয়েৎ।।
+শিরশ্ছেদোদ্ভবং তদ্বদ্দানবং খড়্গপাণিনম্।
+হৃদি শূলেণ নির্ভিন্নং নির্যদন্ত্র-বিভূষিতম্।।
+সপাশবামহস্তেন ধৃতকেশঞ্চ দুর্গয়া।
+বমদ্রুধিরবক্ত্রঞ্চ দেব্যাঃ সিংহং প্রদর্শয়েৎ।।
+দেব্যাঃ দক্ষিণং পাদং সমং সিংহোপরিস্থিতম্।
+কিঞ্চিদূর্ধ্বং তথা বামমঙ্গুষ্ঠং মহিষোপরি।।
+উগ্রচণ্ডা প্রচণ্ডা চ চণ্ডোগ্রা চণ্ডনায়িকা।
+চণ্ডা চণ্ডবতী চৈব চামুণ্ডা চণ্ডিকা তথা।।
+আভিঃ শক্তিভিরষ্টাভিঃ সততং পরিবেষ্টিতাম্।
+চিন্তয়েৎ সততং দেবীং ধর্মকামার্থমোক্ষদাম্।।</div>
+  </div>
+
+  <div class="ch-header">৪. শ্রীচামুণ্ডা ধ্যান (সন্ধিপূজা — কা. ৬১ অঃ — পৃ. ১০৬)</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">সন্ধিপূজার চামুণ্ডা ধ্যান</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">নীলোৎপলদল-শ্যামা চতুর্বাহুসমন্বিতা।
+খট্বাঙ্গং চন্দ্রহাসঞ্চ বিভ্রতী দক্ষিণে করে।।
+বামে চর্ম চ পাশঞ্চ ঊর্ধ্বাধোভাগতঃ পুনঃ।
+দধতী মুণ্ডমালাঞ্চ ব্যাঘ্রচর্মধরা বরা।।
+কৃশাঙ্গী দীর্ঘদংষ্ট্রা চ অতিদীর্ঘাতিভীষণা।
+লোলজিহ্বা নিম্নরক্তনয়না নাদভৈরবা।।
+কবন্ধবাহনাসীনা বিস্তারশ্রবণাননা।।</div>
+  </div>
+
+  <div class="ch-header">৫. পার্শ্বদেবতা ধ্যান (পৃ. ৮৯–৯১)</div>
+  <div class="card">
+    <div class="card-title">শ্রীগণেশ ধ্যান</div>
+    <div class="mantra-text">খর্বং স্থূলতনুং গজেন্দ্রবদনং লম্বোদরং সুন্দরম্।
+প্রস্যন্দন্মদগন্ধলুব্ধমধুপব্যালোলগণ্ডস্থলম্।।
+দন্তাঘাতবিদারিতারিরুধিরৈঃ সিন্দূরশোভাকরম্।
+বন্দে শৈলসুতাসুতং গণপতিং সিদ্ধিপ্রদং কামদম্।।</div>
+  </div>
+  <div class="card">
+    <div class="card-title">শ্রীমহালক্ষ্মী ধ্যান</div>
+    <div class="mantra-text">আসীনা সরসীরুহে স্মিতমুখী হস্তাম্বুজৈর্বিভ্রতী।
+দানং পদ্মযুগাভয়ে চ বপুষা সৌদামিনীসন্নিভা।।
+মুক্তাদাম-বিরাজমানপৃথুনোত্তুঙ্গস্তনোদ্ভাসিনী।
+পায়ান্নঃ কমলা কটাক্ষবিভবৈরানন্দয়ন্তী হরিম্।।</div>
+  </div>
+  <div class="card">
+    <div class="card-title">শ্রীসরস্বতী ধ্যান</div>
+    <div class="mantra-text">তরুণশকলমিন্দোর্বিভ্রতী শুভ্রকান্তিঃ।
+কুচভরনমিতাঙ্গী সন্নিষণ্না সিতাব্জে।।
+নিজকরকমলোদ্যল্লেখিনী পুস্তকশ্রীঃ।
+সকলবিভবসিদ্ধৈ পাতু বাগ্দেবতা নঃ।।</div>
+  </div>
+  <div class="card">
+    <div class="card-title">শ্রীকার্তিকেয় ধ্যান</div>
+    <div class="mantra-text">কার্তিকেয়ং মহাভাগং ময়ূরবরবাহনম্।
+তপ্তকাঞ্চনবর্ণাভং শক্তিহস্তং বরপ্রদম্।।
+দ্বিভুজং শক্রহন্তারং নানালঙ্কারভূষিতম্।
+প্রসন্নবদনং দেবং কুমারং পুত্রদায়কম্।।</div>
+  </div>
+</div>
+
+<!-- ═══════════ HOMA & BALI ═══════════ -->
+<div id="tab-hom" class="section">
+  <div class="card card-gold">
+    <div class="card-title">যজুর্বেদীয় হোমপদ্ধতি (পৃ. ১১৭–১২৯)</div>
+    <div class="card-body">শারদীয় দুর্গাপূজায় সপ্তমী, অষ্টমী ও নবমীতে যথাশক্তি হোম করণীয়। এক অগ্নিতে তিন দিন হোম করিলে নবমী দিনে পূর্ণাহুতি, বসুধারা ও অগ্নিবিসর্জন করিতে হয়।</div>
+  </div>
+
+  <div class="ch-header">১. স্থণ্ডিল নির্মাণ ও অগ্নিপ্রণয়ন (বলদনামা অগ্নি)</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">অগ্নি স্থাপন ও ক্রব্যাদ অংশ ত্যাগ</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">“ওঁ ক্রব্যাদমগ্নিং প্রহিগোমি দূরং যমরাজ্যং গচ্ছতু রিপ্রবাহঃ।” — দক্ষিণে ত্যাগ।
+“ওঁ ইহেবায়মিতরো জাতবেদা দেবেভ্যো হব্যং বহতু প্রজানন্।” — অগ্নি স্থাপন।
+“অগ্নে! ত্বং বিশ্বরূপনামাসি।” / প্রধান হোমে — “অগ্নে! ত্বং বলদনামাসি।”</div>
+  </div>
+
+  <div class="ch-header">২. মহাব্যাহৃতি ও প্রধান বিল্বপত্রাহুতি</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">আহুতি মন্ত্র</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">ওঁ ভূঃ স্বাহা। ইদমগ্নয়ে।
+ওঁ ভুবঃ স্বাহা। ইদং বায়বে।
+ওঁ স্বঃ স্বাহা। ইদং সূর্যায়।
+
+প্রধান আহুতি (সাজ্য বিল্বপত্রে):
+“ওঁ দুর্গে দুর্গে রক্ষিণি স্বাহা। ইদং দুর্গায়ৈ।”</div>
+  </div>
+
+  <div class="ch-header">৩. নবগ্রহ হোম ও পূর্ণাহুতি (পৃ. ১২৬–১২৮)</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">নবগ্রহ ও পূর্ণাহুতি</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">ওঁ সূর্যায় স্বাহা · ওঁ সোমায় স্বাহা · ওঁ মঙ্গলায় স্বাহা · ওঁ বুধায় স্বাহা · ওঁ বৃহস্পতয়ে স্বাহা · ওঁ শুক্রায় স্বাহা · ওঁ শনৈশ্চরায় স্বাহা · ওঁ রাহবে স্বাহা · ওঁ কেতুভ্যঃ স্বাহা।
+
+পূর্ণাহুতি:
+“ওঁ মূর্ধানং দিবো অরতিং পৃথিব্যা বৈশ্বানরমৃত আজাতমগ্নিম্। কবিং সম্রাজমতিথিং জনানামাসন্না পাত্রং জনয়ন্ত দেবাঃ স্বাহা।”</div>
+  </div>
+
+  <div class="ch-header">৪. কুষ্মাণ্ডাদি (নিরামিষ) বলিবিধান ও খড়্গপূজা (পৃ. ১৩০–১৩২)</div>
+  <div class="card card-crimson">
+    <div class="card-body">পশুবলির বিকল্পে গৃহস্থ ও বৈষ্ণবমতে <strong>কুষ্মাণ্ড (চালকুমড়া)</strong>, ইক্ষুদণ্ড অথবা জম্ভীর (লেবু) বলি প্রশস্ত ও সর্বসম্মত।</div>
+    <div class="mantra-box" style="margin-top:.7rem">
+      <div class="mantra-head"><span class="mantra-label">কুষ্মাণ্ড বলি ও খড়্গ পূজা</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+      <div class="mantra-text">“এতে গন্ধপুষ্পে এতস্মৈ বং কুষ্মাণ্ডবলয়ে নমঃ। এতদধিপতয়ে শ্রীবিষ্ণবে নমঃ। এতৎ সম্প্রদানায়ৈ শ্রীভগবদ্দুর্গায়ৈ নমঃ।”
+খড়্গপূজা: “এতে গন্ধপুষ্পে ওঁ কালি কালি বজ্রেশ্বরি লৌহদণ্ডায় নমঃ।” (অগ্রে — ব্রহ্মবাগীশীভ্যাং নমঃ, মধ্যে — উমামহেশ্বরাভ্যাং নমঃ, মূলে — শিবশক্তিযুক্তায় খড়্গায় নমঃ)।</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ STOTRA & PUSHPANJALI ═══════════ -->
+<div id="tab-stotra" class="section">
+  <div class="ch-header">১. পুষ্পাঞ্জলি মন্ত্রাঃ (নিষ্কাম ও সকাম — পৃ. ১৩৩)</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">নিষ্কাম পক্ষে (৩ বার পুষ্পাঞ্জলি)</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">১. জয় দেবি জগন্মাতঃ জগদানন্দদায়িনি।
+জয় সর্বগতে দুর্গে তুভ্যং নিত্যং নমো নমঃ।।
+এষঃ পুষ্পাঞ্জলিঃ শ্রীভগবদ্দুর্গায়ৈ নমঃ।।
+
+২. জ্ঞানানন্দস্বরূপা ত্বং বিজ্ঞানানন্দদায়িনি।
+বিশ্বরূপে বিশ্বমাতঃ তুভ্যং নিত্যং নমো নমঃ।।
+এষঃ পুষ্পাঞ্জলিঃ শ্রীভগবদ্দুর্গায়ৈ নমঃ।।
+
+৩. জয় দেবি মহামায়ে শিবশক্তিস্বরূপিণি।
+অন্নরূপে চাম্নপূর্ণে বিশ্বেশ্বরি নমোহস্তু তে।।
+এষঃ পুষ্পাঞ্জলিঃ শ্রীভগবদ্দুর্গায়ৈ নমঃ।।</div>
+  </div>
+
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">সকাম পক্ষে (পৃ. ১৩৩)</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">১. চণ্ডিকে চণ্ডরূপাসি সুরতেজো মহাবলে।
+মেনানন্দকরে দেবি সর্বসিদ্ধিং প্রদেহি মে।।
+এষ পুষ্পাঞ্জলিঃ শ্রীভগবদ্দুর্গায়ৈ নমঃ।
+
+২. আয়ুর্দেহি যশো দেহি ভাগ্যং ভগবতি দেহি মে।
+পুত্রান্ দেহি ধনং দেহি সর্বান্ কামাংশ্চ দেহি মে।।
+এষ পুষ্পাঞ্জলিঃ শ্রীভগবদ্দুর্গায়ৈ নমঃ।
+
+৩. হর পাপং হর ক্লেশং হর শোকং হরাশুভম্।
+হর দুঃখং দারিদ্র্যং ক্ষোভঞ্চাপি হরপ্রিয়ে।।
+এষ পুষ্পাঞ্জলিঃ শ্রীভগবদ্দুর্গায়ৈ নমঃ।</div>
+  </div>
+
+  <div class="ch-header">২. মেনকাপ্রোক্ত শ্রীদুর্গাস্তোত্রম্ (কালিকাপুরাণ ৬১ অঃ — পৃ. ১১৫)</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">মেনকোবাচ — দুর্গাস্তোত্রম্</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">প্রেরয়ন্তীং জগদ্ধাম চণ্ডিকাং লোকধারিণীম্।
+প্রণমামি জগদ্ধাত্রীং সর্বকামার্থ-সাধিনীম্।।
+নিত্যানন্দাং জ্ঞানময়ীং যোগনিদ্রাং জগৎপ্রসূম্।
+প্রণমামি শিবাং শুদ্ধাং বিধি-শৌরি-শিবাত্মিকাম্।।
+মায়াময়ীং মহামায়াং ভক্তশোক-বিনাশিনীম্।
+কামস্য বনিতাং ভদ্রাং নমামি ত্বাং চিতিং শিবাম্।।
+সত্ত্বোদ্রেকাদ্যা ববিব্রহ নিত্যা নিত্যা চাপি প্রাণিনাং বুদ্ধিরূপা।
+সা ত্বং বন্ধচ্ছেদহেতুর্যতীনাং কস্তে গম্যো মাদৃশীভিঃ প্রভাবঃ।।
+ইতি শ্রীকালিকাপুরাণে মেনকাপ্রোক্তং শ্রীদুর্গাস্তোত্রং সমাপ্তম্।।</div>
+  </div>
+
+  <div class="ch-header">৩. শ্রীদুর্গাকবচম্ (কুঞ্জিকাতন্ত্র — পৃ. ১১৬–১১৭)</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">শিব উবাচ — দুর্গাকবচম্</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">উমা দেবী শিরঃ পাতু ললাটং শূলধারিণী।
+চক্ষুষী খেচরী পাতু কর্ণৌ চ দ্বারবাসিনী।।
+সুগন্ধা নাসিকাং পাতু বদনং সর্বসাধিনী।
+জিহ্বাঞ্চ চণ্ডিকা পাতু গ্রীবাং সৌভদ্রিকা তথা।।
+অশোকবাসিনী চেতো দ্বৌ বাহু বজ্রধারিণী।
+কণ্ঠং পাতু মহাবাণী জগন্মাতা স্তনদ্বয়ম্।।
+হৃদয়ং ললিতাদেবী উদরং সিংহবাহিনী।
+কটীং ভগবতী দেবী দ্বাবূরু বিন্ধ্যবাসিনী।।
+মহাবলা চ জঙ্ঘে চ পাদৌ ভূতলবাসিনী।
+এবং স্থিতাসি দেবি ত্বং ত্রৈলোক্য-রক্ষণাত্মিকে।
+রক্ষ মাং সর্বগাত্রেষু দুর্গে দেবি নমোহস্তু তে।।</div>
+  </div>
+
+  <div class="ch-header">৪. প্রণাম ও ক্ষমাপ্রার্থনা মন্ত্র (পৃ. ১১২)</div>
+  <div class="mantra-box">
+    <div class="mantra-head"><span class="mantra-label">প্রণাম ও অপরাধক্ষমা</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div>
+    <div class="mantra-text">সর্বমঙ্গলমঙ্গল্যে শিবে সর্বার্থসাধিকে।
+শরণ্যে ত্র্যম্বকে গৌরি নারায়ণি নমোহস্তু তে।।
+
+আবাহনং ন জানামি ন জানামি বিসর্জনম্।
+পূজাভাবং ন জানামি ত্বং গতিঃ পরমেশ্বরি।।
+বিধিহীনং ক্রিয়াহীনং ভক্তিহীনং যদর্চিতম্।
+পূর্ণং ভবতু তৎসর্বং ত্বৎ প্রসাদাৎ সুরেশ্বরি।।</div>
+  </div>
+</div>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<div id="tab-faq" class="section">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" id="faq-search" placeholder="প্রশ্ন অনুসন্ধান করুন..." oninput="filterFAQ(this.value)">
+  </div>
+  <div id="faq-list"></div>
+</div>
+<div class="footer">
+  কালিকা-পুরাণীয় দুর্গাপূজাপদ্ধতি · শ্রীগণপতি বিদ্যারত্ন ও শ্রীআশুতোষ তর্কতীর্থ (বঙ্গাব্দ ১৩৩০ / ১৯২৩) · পুরোহিত দর্পণ
+</div>
+</div>
+
+<script>
+const STORAGE_KEY = 'purohit_durga_paddhati_done_v1';
+
+const STEPS = [
+  {id:1,day:'sasthi',title:'আচমন ও বিষ্ণুস্মরণ',badge:'ষষ্ঠী',bc:'#e6b84c',icon:'💧',
+   desc:'সায়ংকালে বিল্বমূলে উত্তরাভিমুখে আসনে উপবিশ্য পবিত্রপাণি হইয়া গোকর্ণ-সম্মিত দক্ষিণহস্তে মাষমজ্জনোপযুক্ত জল লইয়া তিনবার আচমন ও অঙ্গস্পর্শ করিবেন।',
+   mantra:'“ওঁ বিষ্ণুঃ” (তিনবার পান)।\nহস্ত প্রক্ষালন ও অঙ্গস্পর্শ শেষে:\n“ওঁ তদ্বিষ্ণোঃ পরমং পদং সদা পশ্যন্তি সূরয়ঃ। দিবীব চক্ষুরাততম্।।”\n“ওঁ শঙ্খচক্রধরং বিষ্ণুং দ্বিভুজং পীতবাসসম্।\nপ্রারম্ভে কর্মণাং বিপ্রঃ পুণ্ডরীকং স্মরেদ্ধরিম্।।”',
+   tip:'গন্ধ, পুষ্প, ধূপ ও দীপ কুশজল দ্বারা “এতস্মৈ বং গন্ধায় নমঃ...” মন্ত্রে প্রোক্ষণ করিয়া গুরু, নবগ্রহ, দিকপাল ও দুর্গাকে অর্চনা করুন।'},
+  {id:2,day:'sasthi',title:'স্বস্তিবাচন, স্বস্তিসূক্ত ও সংকল্প',badge:'ষষ্ঠী',bc:'#e6b84c',icon:'📜',
+   desc:'তাম্রপাত্রে পুষ্পাক্ষত লইয়া পুণ্যাহ, স্বস্তি ও ঋদ্ধি বাচন এবং স্বস্তিসূক্ত পাঠপূর্বক কুশ-তিল-ফল-জলপূর্ণ তাম্রপাত্র লইয়া সংকল্প করিবেন।',
+   mantra:'“ওঁ কর্তব্যেহস্মিন্ বার্ষিক-শরৎকালীন-সপরিবার-দুর্গামহাপূজা-কর্মণি ওঁ পুণ্যাহং ভবন্তো ব্রুবন্তু।”\nস্বস্তিসূক্ত: “ওঁ স্বস্তি ন ইন্দ্রো বৃদ্ধশ্রবাঃ স্বস্তি নঃ পূষা বিশ্ববেদাঃ। স্বস্তি নস্তার্ক্ষ্যো অরিষ্টনেমিঃ স্বস্তি নো বৃহস্পতির্দধাতু।”\n\nসংকল্প:\n“ওঁ বিষ্ণুঃ ওঁ তৎসৎ অদ্য আশ্বিনে মাসি শুক্লপক্ষে ষষ্ঠ্যাং তিথৌ (অমুক) গোত্রঃ শ্রী(অমুক) দেবশর্মা শ্রীভগবদ্দুর্গাপ্রীতিকামঃ বিশ্ববৃক্ষাধিকরণক-শ্রীভগবদ্দুর্গাবোধন-কর্মাং করিষ্যে।”',
+   tip:'সংকল্প শেষে “ওঁ যজ্জাগ্রতো দূরমুদৈতি দৈবং...” (সংকল্পসূক্ত) পাঠ করিয়া পাত্রটি ঈশান কোণে ন্যুব্জ রাখিবেন।'},
+  {id:3,day:'sasthi',title:'ভূতাপসারণ ও মাষভক্তবলি',badge:'ষষ্ঠী',bc:'#d93829',icon:'✨',
+   desc:'পূজায় বিঘ্ননাশার্থে মাষকলাই-ভক্তবলি নিবেদন করিয়া শ্বেতসরিষা দশদিকে নিক্ষেপ করিবেন।',
+   mantra:'“এষঃ মাষভক্তবলিঃ ওঁ ভূতাদিভ্যো নমঃ।”\n“ওঁ ভূতাঃ প্রেতাঃ পিশাচাশ্চ যে বসন্ত্যত্র ভূতলে।\nতে গৃহ্ণন্তু ময়া দত্তো বলিরেষ প্রসাধিতঃ।।”\n\nশ্বেতসরিষা নিক্ষেপ:\n“ওঁ বেতালাশ্চ পিশাচাশ্চ রাক্ষসাশ্চ সরীসৃপাঃ।\nঅপসর্পন্তু তে সর্বে দুর্গাপূজাং করোম্যহম্।।”',
+   tip:'কালিকাপুরাণ (৫৭।৯৯) মতে এই মন্ত্রে দশদিকে শ্বেতসরিষা বিকিরণ করিয়া আসনস্থ হইবেন।'},
+  {id:4,day:'sasthi',title:'ঘটস্থাপন ও পঞ্চপল্লব শোধন',badge:'ষষ্ঠী',bc:'#ea580c',icon:'🏺',
+   desc:'বেদির উপর অষ্টদলপদ্ম অঙ্কন করিয়া ধান্যের উপর পঞ্চরত্ন, সর্বৌষধি, পঞ্চপল্লব, সশীষ নারিকেল ও সিন্দূরে দেবতামূর্তি লিখিত জলপূর্ণ ঘট স্থাপন করিবেন।',
+   mantra:'ভূমি স্পর্শ: “ওঁ ভূরসি ভূমিরস্যদিতিরসি বিশ্বধায়া বিশ্বস্য ভুবনস্য ধর্ত্রী।”\nধান্য: “ওঁ ধান্যমসি ধিনুহি দেবান্ প্রাণায় ত্বা।”\nঘট: “ওঁ আজিজ্ঞ কলসঃ মহ্যা ত্বা বিশন্ত্বিন্দবঃ।”\nজল: “ওঁ বরুণস্যোত্তম্ভনমসি।”\nস্থিরীকরণ: “ওঁ স্থিরো ভব বীড়ঙ্গ আশুর্ভব বাজ্যর্বন্।”',
+   tip:'অতঃপর “ওঁ সর্বতীর্থোদ্ভবং বারি সর্বদেবসমন্বিতম্। ইমং ঘটং সমারুহ্য তিষ্ঠ দেবগণৈঃ সহ।।” পাঠ করিবেন।'},
+  {id:5,day:'sasthi',title:'সামান্যার্ঘ্য ও আসনশুদ্ধি',badge:'ষষ্ঠী',bc:'#e6b84c',icon:'🌿',
+   desc:'বামদিকে ত্রিকোণ মণ্ডল আঁকিয়া তাম্রপাত্র স্থাপন, তীর্থাবাহন, ধেনুমুদ্রায় অমৃতীকরণ এবং মৎস্যমুদ্রায় আচ্ছাদন করিবেন।',
+   mantra:'তীর্থাবাহন:\n“ওঁ গঙ্গে চ যমুনে চৈব গোদাবরি সরস্বতি।\nনর্মদে সিন্ধু কাবেরি জলেহস্মিন্ সন্নিধিং কুরু।।”\n\nআসনশুদ্ধি:\n“ওঁ পৃথ্বি ত্বয়া ধৃতা লোকাঃ দেবি ত্বং বিষ্ণুনা ধৃতা।\nত্বঞ্চ ধারয় মাং নিত্যং পবিত্রাসনং কুরু।।”',
+   tip:'“অঃ ফট্” মন্ত্রে আসনে উপবিশ্য গুরু, গণেশ, ব্রহ্মা, অনন্ত, ক্ষেত্রপাল ও দুর্গাকে প্রণাম করুন।'},
+  {id:6,day:'sasthi',title:'ভূতশুদ্ধি, প্রাণায়াম ও জীবন্যাস',badge:'ষষ্ঠী',bc:'#c084fc',icon:'🧘',
+   desc:'“হংসঃ” মন্ত্রে জীবাত্মাকে পরমাত্মায় সংযোজ্য, বায়ুবীজ “যং”, বহ্নিবীজ “রং”, চন্দ্রবীজ “ঠং”, বরুণবীজ “বং” ও পৃথ্বীবীজ “লং” দ্বারা শুদ্ধ দেহ চিন্তা করিবেন।',
+   mantra:'“ওঁ সোহহম্।”\nস্বীয় জীবন্যাস:\n“ওঁ আং হ্রীং ক্রৌং যং রং লং বং শং ষং সং হৌং হং সঃ মম প্রাণা ইহ প্রাণাঃ... মম বাঙ্মনশ্চক্ষুঃ-শ্রোত্র-ঘ্রাণ-প্রাণাঃ ইহাগত্য সুখং চিরং তিষ্ঠন্তু স্বাহা।”',
+   tip:'প্রাণায়ামে বৃদ্ধা, অনামিকা ও কনিষ্ঠা অঙ্গুলি ব্যবহার করিবেন (তর্জনী-মধ্যমা বর্জিত — জ্ঞানার্ণবতন্ত্র)।'},
+  {id:7,day:'sasthi',title:'বিশেষার্ঘ্য, আধারশক্তি ও দেবীর বোধন',badge:'ষষ্ঠী',bc:'#d93829',icon:'🔱',
+   desc:'শঙ্খপাত্রে বিল্বপত্র, দূর্বা ও চন্দনপুষ্প দিয়া বিশেষার্ঘ্য স্থাপন, আধারশক্তি ও পীঠপূজার পর বিল্ববৃক্ষে দেবীর বোধন ও আমন্ত্রণ করিবেন।',
+   mantra:'বোধন মন্ত্র (কা. ৬০।২৬):\n“ওঁ রামস্যানুগ্রহার্থায় রাবণস্য বধায় চ।\nরাত্রাবেব মহাদেবী ব্রহ্মণা বোধিতা পুরা।।\nঅহমপ্যাশ্বিনে ষষ্ঠ্যাং সায়াহ্নে বোধয়াম্যতঃ।\nশক্রেণাপি চ সম্বোধ্য রাজ্যং প্রাপ্তুং সুরালয়ে।।”\n\nআমন্ত্রণ:\n“ওঁ মেরু-মন্দর-কৈলাস-হিমবচ্ছিখরে গিরৌ।\nজাতঃ শ্রীফলবৃক্ষ ত্বমম্বিকায়াঃ সদা প্রিয়ঃ।।”',
+   tip:'বোধন শেষে “ওঁ হ্রীং দুর্গে দুর্গে রক্ষিণি স্বাহা” মূলমন্ত্র যথাশক্তি জপ করিবেন।'},
+  {id:8,day:'sasthi',title:'অধিবাস (২২ দ্রব্য) ও নীরাজন',badge:'ষষ্ঠী',bc:'#e6b84c',icon:'🪔',
+   desc:'ভূমি, গন্ধ, শিলা, ধান্য, দূর্বা, পুষ্প, ফল, দধি, ঘৃত, স্বস্তিক, সিন্দুর, শঙ্খ, কজ্জ্বল, রোচনা, সিদ্ধার্থ, কাঞ্চন, রৌপ্য, তাম্র, দীপ, চামর, দর্পণ, অলক্তক ও মঙ্গলসূত্র দ্বারা অধিবাস ও আরতি।',
+   mantra:'প্রশস্তিপাত্র: “ওঁ প্রতিপদসি প্রতিপদে ত্বা অনুপদস্যানুপদে ত্বা...” (বা ১৫।৮–৯)\nমঙ্গলসূত্র: “ওঁ সূত্রামাণং পৃথিবীং দ্যামনেহসং... দেবীং নাবং স্বরিত্রামানগম...”\n\nআরত্রিক ক্রম: প্রথমং দীপমালয়া, দ্বিতীয়ং শঙ্খতোয়াভ্যাং, তৃতীয়ং পত্রপুষ্পকৈঃ, চতুর্থং ধৌতবাসসা, পঞ্চমং চামরব্যজনেন, ততঃ প্রণামঃ।',
+   tip:'পাদতলে ৪ বার, নাভিতে ২ বার, মুখে ১ বার ও সর্বাঙ্গে ৭ বার আরত্রিক করিবেন (পৃ. ৩৮)।'},
+  {id:9,day:'saptami',title:'মহাসপ্তমী — স্বস্তিবাচন, সংকল্প ও বিল্বশাখা আনয়ন',badge:'সপ্তমী',bc:'#ea580c',icon:'🌅',
+   desc:'প্রাতঃকালে বিল্বতরুমূলে স্বস্তিবাচন ও সপ্তমী-দশমী সংকল্প করিয়া বিল্ববৃক্ষ পূজা ও ফলযুগলশালিনী শাখা আনয়ন করিবেন।',
+   mantra:'বিল্বশাখা প্রার্থনা:\n“ওঁ বিল্ববৃক্ষ মহাভাগ! সদা ত্বং শঙ্করপ্রিয়ঃ।\nগৃহীত্বা তব শাখাঞ্চ দেবীপূজাং করোম্যহম্।।\nশাখাচ্ছেদোদ্ভবং দুঃখং ন চ কার্যং ত্বয়া প্রভো।।”\n\nছেদন মন্ত্র: “ওঁ ছিন্ধি ছিন্ধি ফট্ ফট্ হুং ফট্ স্বাহা।”',
+   tip:'শাখাটি নবপত্রিকার সহিত বাঁধিয়া স্নানের জন্য প্রস্তুত করিবেন।'},
+  {id:10,day:'saptami',title:'নবপত্রিকা স্নান (৯টি বৃক্ষের মন্ত্র)',badge:'সপ্তমী',bc:'#10b981',icon:'🌿',
+   desc:'নয়টি পবিত্র বৃক্ষের প্রত্যেকটির অধিষ্ঠাত্রী দেবতাকে উদ্দেশ্য করিয়া শঙ্খজলে স্নান করাইবেন।',
+   mantra:'কদলী: “ওঁ কদলীতরুসংস্থাসি বিষ্ণোর্বক্ষঃস্থলাশ্রয়ে। নমস্তে নবপত্নি ত্বং নমস্তে চণ্ডনায়িকে।।”\nকচু: “ওঁ কচ্চি ত্বং স্থাবরস্থাসি সদা সিদ্ধিপ্রদায়িনী।”\nহরিদ্রা: “ওঁ হরিদ্রে হররূপাসি শঙ্করস্য সদা প্রিয়ে।”\nজয়ন্তী: “ওঁ জয়ন্তি জয়রূপাসি জগতং জয়কারিণি।”\nধান্য: “ওঁ লক্ষ্মীস্ত্বং ধান্যরূপাসি প্রাণিনাং প্রাণদায়িনী।”',
+   tip:'অতঃপর দর্পণ-প্রতিবিম্বে মহামায়ার মহাস্নান করানো হয় (পৃ. ৪৬–৫৩)।'},
+  {id:11,day:'saptami',title:'মহাস্নান — পঞ্চগব্য, পঞ্চামৃত, ঘটচতুষ্টয় ও অষ্টকলস',badge:'সপ্তমী',bc:'#ea580c',icon:'💦',
+   desc:'নদীজল, শঙ্খজল, গঙ্গাজল, উষ্ণজল, গন্ধোদক, পঞ্চগব্য, পঞ্চামৃত, পঞ্চকষায়, ইক্ষুরস, সর্বৌষধি, সপ্তমৃত্তিকা, ঘটচতুষ্টয় ও অষ্টকলসে দেবীর মহাস্নান।',
+   mantra:'পঞ্চামৃত: “পয়ো দধি ঘৃতঞ্চৈব মধু চৈব সশর্করম্।”\nসহস্রধারা: “ওঁ সাগরাঃ সরিতঃ সর্বাঃ স্বর্গস্রোতা নদাস্তথা।\nসর্বৌষধীভিঃ পাপঘ্নাঃ সহস্রৈঃ স্নাপয়ন্তু তে।।”\nঅষ্টকলস (মালব রাগে ১ম): “ওঁ সুরাস্ত্বামভিষিঞ্চন্তু ব্রহ্মবিষ্ণুমহেশ্বরাঃ।”',
+   tip:'অষ্টকলসের সময় মালব, ললিত, বিভাষ, ভৈরবী, ক্রৌড়, বারাড়ী, বসন্ত ও ধানসী রাগে বাদ্যধ্বনি বিধান আছে।'},
+  {id:12,day:'saptami',title:'নবপত্রিকা প্রবেশ ও দ্বারপূজা',badge:'সপ্তমী',bc:'#ea580c',icon:'🚪',
+   desc:'ভূতাপসারণপূর্বক গীতবাদ্যসহ নবপত্রিকাকে দেবীর দক্ষিণপার্শ্বে স্থাপন এবং মণ্ডপের দ্বারদেবতাগণকে পূজা করিবেন।',
+   mantra:'নবপত্রিকা প্রবেশ: “ওঁ চণ্ডিকে চল চল চালয় চালয় পূজালয়ং প্রবিশ। গম্যতাং মদ্গৃহে দেবি অষ্টাভিঃ শক্তিভিঃ সহ।”\nস্থিরীকরণ: “ওঁ ঐং হ্রাং হ্রীং স্থাং স্থীং ত্বমম্বিকে স্থিরা ভব।”\n\nদ্বারপূজা: “এতে গন্ধপুষ্পে ওঁ বিঘ্নায় নমঃ / ওঁ মহালক্ষ্ম্যৈ নমঃ / ওঁ সরস্বত্যৈ নমঃ / ওঁ গঙ্গায়ৈ নমঃ / ওঁ যমুনায়ৈ নমঃ / ওঁ ক্ষেত্রপালেভ্যো নমঃ।”',
+   tip:'অতঃপর মণ্ডল আঁকিয়া ঘটস্থাপন, যোগপীঠ ও দুর্গাধ্যান সম্পন্ন করিবেন।'},
+  {id:13,day:'saptami',title:'প্রাণপ্রতিষ্ঠা ও চক্ষুরুন্মীলন',badge:'সপ্তমী',bc:'#d93829',icon:'👁️',
+   desc:'প্রতিমার কপোল স্পর্শ করিয়া লেলিহান মুদ্রায় প্রাণপ্রতিষ্ঠা এবং কুশমূলে ঘৃত-কজ্জ্বল লইয়া দেবতার তিন চক্ষু উন্মীলন করিবেন।',
+   mantra:'প্রাণপ্রতিষ্ঠা:\n“ওঁ আং হ্রীং ক্রৌং যং রং লং বং শং ষং সং হৌং হং সঃ অস্যাঃ শ্রীভগবদ্দুর্গায়াঃ প্রাণাঃ ইহ প্রাণাঃ... বাঙ্মনশ্চক্ষুঃ-শ্রোত্র-ঘ্রাণ-প্রাণাঃ ইহাগত্য সুখং চিরং তিষ্ঠন্তু স্বাহা।”\n“অস্যৈ প্রাণাঃ প্রতিষ্ঠন্তু অস্যৈ প্রাণাঃ ক্ষরন্তু চ।”\n\nদক্ষিণ চক্ষু: “ওঁ উদু ত্যং জাতবেদসং দেবং বহন্তি কেতবঃ।”\nবাম চক্ষু: “ওঁ চিত্রং দেবানামুদগাদনীকম্।”\nঊর্ধ্বনেত্র: দেবী গায়ত্রী (“ওঁ মহামায়ায়ৈ বিদ্মহে চণ্ডিকায়ৈ ধীমহি তন্নো গৌরী প্রচোদয়াৎ”)।',
+   tip:'মা দুর্গার পর সরস্বতী, লক্ষ্মী, নবপত্রিকা, গণেশ, কার্তিকেয়, ময়ূর, সিংহ, নাগপাশ, মহিষাসুর ও মূষিকের প্রাণপ্রতিষ্ঠা করুন।'},
+  {id:14,day:'saptami',title:'ষোড়শোপচার মূলপূজা',badge:'সপ্তমী',bc:'#e6b84c',icon:'🌺',
+   desc:'আসন, স্বাগত, পাদ্য, অর্ঘ্য, আচমনীয়, মধুপর্ক, পুনরচমনীয়, স্নানজল, বস্ত্র, আভরণ, গন্ধ, পুষ্প, ধূপ, দীপ, নৈবেদ্য ও বন্দনা — এই ১৬ উপচারে মূলপূজা।',
+   mantra:'আবাহন: “ওঁ ভূর্ভুবঃ স্বর্ভগবতি দুর্গে স্বকীয়গণসহিতে ইহাগচ্ছ ইহাগচ্ছ, ইহ তিষ্ঠ ইহ তিষ্ঠ, ইহ সন্নিধেহি, ইহ সন্নিরুধ্যস্ব, অত্রাধিষ্ঠানং কুরু।”\nআসন: “ওঁ আসনং গৃহ্ণ চার্বঙ্গি চণ্ডিকে সর্বমঙ্গলে।”\nঅর্ঘ্য: “ওঁ দূর্বাক্ষত-সমাযুক্তং বিল্বপত্রং তথাপরম্। শোভনং শঙ্খপাত্রস্থং গৃহাণার্ঘ্যং হরপ্রিয়ে।”\nপুষ্পাঞ্জলি: মূলমন্ত্রে (“ওঁ দুর্গে দুর্গে রক্ষিণি স্বাহা”) ৩ বার।',
+   tip:'“ভূমৌ দীপো ন দাতব্যঃ” — প্রদীপ কখনো সরাসরি খালি মাটিতে রাখিবেন না, পাত্র বা দীপবৃক্ষে স্থাপন করিবেন (পৃ. ৭৮)।'},
+  {id:15,day:'saptami',title:'আবরণ, অষ্টনায়িকা, নবপত্রিকা ও পার্শ্বদেবতা পূজা',badge:'সপ্তমী',bc:'#ea580c',icon:'👑',
+   desc:'মণ্ডলে উগ্রচণ্ডাদি অষ্টনায়িকা, জয়ন্ত্যাদি, নবপত্রিকা (৯ বৃক্ষ), অষ্টদিকপাল (ইন্দ্র…ঈশান), গণেশ, লক্ষ্মী, সরস্বতী, কার্তিকেয়, বাহন, অস্ত্র ও মহিষাসুরের পূজা।',
+   mantra:'অষ্টনায়িকা: “উগ্রচণ্ডা, প্রচণ্ডা, চণ্ডোগ্রা, চণ্ডনায়িকা, চণ্ডা, চণ্ডবতী, চামুণ্ডা, অতিচণ্ডিকা।”\nদিকপাল: ইন্দ্র, অগ্নি, যম, নৈর্ঋত, বরুণ, বায়ু, কুবের, ঈশান, অনন্ত ও ব্রহ্মা।\nঅস্ত্রপূজা: “ওঁ বজ্রায় নমঃ / ওঁ শক্তয়ে / ওঁ দণ্ডায় / ওঁ খড়্গায় / ওঁ পাশায় / ওঁ অঙ্কুশায় / ওঁ গদায়ৈ / ওঁ শূলায় / ওঁ পদ্মায় / ওঁ চক্রায় নমঃ।”',
+   tip:'পূজান্তে চণ্ডীপাঠ ও যথাশক্তি হোম করিবেন।'},
+  {id:16,day:'astami',title:'মহাষ্টমী — সূর্যার্ঘ্য ও বিশেষ পূজা',badge:'মহাষ্টমী',bc:'#d93829',icon:'🔥',
+   desc:'প্রাতে স্নানাদি সমাপন করিয়া সূর্যার্ঘ্য, স্বস্তিবাচন, মহাস্নান ও সপ্তমীক্রমে মূলপূজার পর অষ্টমীবিহিত বিশেষ পূজা করিবেন।',
+   mantra:'সূর্যার্ঘ্য: “ওঁ নমো বিবস্বতে ব্রহ্মন্ ভাস্বতে বিষ্ণুতেজসে। জগৎ সবিত্রে শুচয়ে সবিত্রে কর্মদায়িনে।।”\nঅষ্টমীতে উগ্রচণ্ডা…অতিচণ্ডিকাকে “ওঁ ঐং হ্রীং শ্রীং” বীজসহ পঞ্চোপচারে বিশেষ পূজা ও প্রণাম নিবেদন করিবেন।',
+   tip:'অষ্টমী ও নবমীতে পুনরায় আবাহন করিতে হয় না; পূর্বস্থাপিত প্রতিমায় পূজা চলে।'},
+  {id:17,day:'astami',title:'চতুঃষষ্টি যোগিনী, অষ্টমাতৃকা ও ভৈরব পূজা',badge:'মহাষ্টমী',bc:'#c084fc',icon:'🕉️',
+   desc:'মণ্ডলমধ্যে ব্রহ্মাণ্যাদি ৬৪ যোগিনী (কা. ৬৩।৩৫–৪২), কোটিযোগিনী, অষ্টমাতৃকা (ব্রহ্মাণী, মাহেশ্বরী, কৌমারী, বৈষ্ণবী, বারাহী, নারসিংহী, ইন্দ্রাণী, চামুণ্ডা), বটুকচতুষ্টয়, অষ্টক্ষেত্রপাল ও নবভৈরবের পূজা।',
+   mantra:'চতুঃষষ্টি যোগিনী যুগপৎ আবাহন:\n“ওঁ ব্রহ্মাণ্যাদ্যাঃ চতুঃষষ্টিযোগিন্যঃ ইহাগচ্ছত ইহাগচ্ছত... অত্রাধিষ্ঠানং কুরুত।”\n“এতানি গন্ধপুষ্পাণি ওঁ ঐং হ্রীং শ্রীং ব্রহ্মাণ্যাদিভ্যশ্চতুঃষষ্টিযোগিনীভ্যো নমঃ।”\n\nবটুকচতুষ্টয়: “হ্রীং শ্রীং সিদ্ধপুত্রবটুকায় / জ্ঞানপুত্রবটুকায় / সহজপুত্রবটুকায় / সময়পুত্রবটুকায় নমঃ।”',
+   tip:'অষ্টমী শেষে “ওঁ গুহ্যাতিগুহ্যগোপ্‌ত্রী ত্বং গৃহাণাস্মৎকৃতং জপম্” মন্ত্রে জপ সমর্পণ করিবেন।'},
+  {id:18,day:'sandhi',title:'সন্ধিপূজা — চামুণ্ডা ধ্যান ও ষোড়শোপচার',badge:'সন্ধিপূজা',bc:'#dc2626',icon:'⚡',
+   desc:'মহাষ্টমীর শেষ ২৪ মিনিট ও মহানবমীর প্রথম ২৪ মিনিট (মোট ৪৮ মিনিট) সন্ধিক্ষণে চামুণ্ডারূপিণী দেবীর বিশেষ পূজা।',
+   mantra:'“ওঁ বিষ্ণুঃ ওঁ তৎসৎ অদ্য আশ্বিনে মাসি শুক্লপক্ষে মহাষ্টমী-মহানবমী-সন্ধৌ... শ্রীচামুণ্ডাপ্রীতিকামঃ শ্রীচামুণ্ডাপূজাকর্মাং করিষ্যে।”\n\nবিশেষার্ঘ্য (বিলোম মাতৃকা ও মূলমন্ত্র “ক্রীং দুর্গে দুর্গে রক্ষিণি স্বাহা”) স্থাপনপূর্বক চামুণ্ডার ষোড়শোপচার পূজা ও অষ্টযোগিনী (ত্রিপুরা, ভীষণা, চণ্ডী, কর্ত্রী, হন্ত্রী, বিধায়িনী, করালা, শূলিনী) অর্চনা।',
+   tip:'নবমী দণ্ডে যথাবিধি কুষ্মাণ্ডাদি বলি ও ১০৮ পদ্ম অর্পণ প্রশস্ত।'},
+  {id:19,day:'sandhi',title:'সন্ধিপূজায় ১০৮ প্রদীপ দান',badge:'সন্ধিপূজা',bc:'#f59e0b',icon:'🪔',
+   desc:'সন্ধিপূজা শেষে আচারানুসারে ১০৮টি প্রদীপ প্রজ্বলন করিয়া চামুণ্ডারূপা দেবীকে উৎসর্গ করিবেন।',
+   mantra:'“এতস্যৈ বং দীপমালায়ৈ নমঃ। এতে গন্ধপুষ্পে এতদধিপতয়ে অগ্নয়ে নমঃ। এতৎ সম্প্রদানীয়ায়ৈ চামুণ্ডারূপায়ৈ শ্রীভগবদ্দুর্গায়ৈ নমঃ।”\n“...ইমাং দীপমালাং চামুণ্ডারূপায়ৈ শ্রীভগবদ্দুর্গায়ৈ তুভ্যমহং সম্প্রদদে।”',
+   tip:'প্রদীপদান শেষে সাষ্টাঙ্গ প্রণাম করিবেন।'},
+  {id:20,day:'navami',title:'মহানবমী পূজা, কুমারীপূজা ও হোম',badge:'মহানবমী',bc:'#ea580c',icon:'🌸',
+   desc:'নবমী প্রাতে সূর্যার্ঘ্য, মহাস্নান ও অষ্টমীবিধানে পূজা সম্পন্ন করিয়া কুমারীপূজা, চণ্ডীপাঠ সমাপন, যজুর্বেদীয় হোম ও পূর্ণাহুতি করিবেন।',
+   mantra:'হোম সমাপন:\n“ওঁ ভূঃ স্বাহা · ওঁ ভুবঃ স্বাহা · ওঁ স্বঃ স্বাহা।”\n“ওঁ দুর্গে দুর্গে রক্ষিণি স্বাহা।” (সাজ্য বিল্বপত্রে আহুতি)\nপূর্ণাহুতি: “ওঁ মূর্ধানং দিবো অরতিং পৃথিব্যা...”',
+   tip:'“আবাহন কোথাও করিতে হইবে না” (পৃ. ১১০)। চণ্ডীপাঠ ও হোম নবমী দিনেই সমাপ্ত করিতে হয়।'},
+  {id:21,day:'navami',title:'মহানবমী দক্ষিণা ও সমর্পণ',badge:'মহানবমী',bc:'#e6b84c',icon:'🙏',
+   desc:'পূজক ও তন্ত্রধারককে ব্রতিদক্ষিণা এবং দেবীর উদ্দেশে মূলদক্ষিণা উৎসর্গ করিবেন।',
+   mantra:'“ওঁ বিষ্ণুঃ ওঁ তৎসৎ অদ্য আশ্বিনে মাসি শুক্লপক্ষে মহানবম্যাং তিথৌ... শ্রীভগবদ্দুর্গাপ্রীতিকামনয়া কৃতৈতৎ শ্রীভগবদ্দুর্গামহাপূজাকর্মণঃ সাঙ্গতার্থং দক্ষিণামিদং কাঞ্চনং তন্মূল্যং বা শ্রীবিষ্ণুদৈবতং শ্রীভগবদ্দুর্গায়ৈ তুভ্যমহং সম্প্রদদে।”',
+   tip:'অতঃপর নীরাজন, স্তুতি ও ভক্তদের প্রসাদ বিতরণ করিবেন।'},
+  {id:22,day:'dashami',title:'বিজয়াদশমী — দশমীকৃত্য ও চণ্ডেশ্বরী পূজা',badge:'দশমী',bc:'#10b981',icon:'🌺',
+   desc:'দশমী প্রাতে নিত্যক্রিয়াস্তে আসনাদি উপচারে দেবীকে পূজা, দধিকর্মা নিবেদন, নীরাজন, স্তুতি ও ক্ষমাপ্রার্থনার পর ঈশানকোণে চণ্ডেশ্বরী পূজা করিবেন।',
+   mantra:'ক্ষমাপ্রার্থনা (পৃ. ১১২):\n“ওঁ যদ্দত্তং ভক্তিমাত্রেণ পত্রং পুষ্পং ফলং জলম্। আবেদিতঞ্চ নৈবেদ্যং তদ্গৃহাণানুকম্পয়া।।”\nচণ্ডেশ্বরী: ঘটে “ওঁ নির্মাল্যধারিণ্যৈ নমঃ” পূজা ও ঈশানকোণে চতুষ্কোণ মণ্ডলে “হ্রীং শ্রীং চণ্ডেশ্বর্যৈ নমঃ” সংহারমুদ্রায় নির্মাল্য ক্ষেপণ।',
+   tip:'অতঃপর “আং হ্রীং ফট্” মন্ত্রে মস্তকে নির্মাল্য ধারণ করিবেন।'},
+  {id:23,day:'dashami',title:'দর্পণ বিসর্জন ও অপরাজিতা বরণ',badge:'দশমী',bc:'#10b981',icon:'🪞',
+   desc:'আবাহিত সকল দেবতাকে দেবীর অঙ্গে বিলীন চিন্তা করিয়া বিসর্জন মন্ত্র পাঠ, ঘটচালনা ও জলে নিরঞ্জন করিবেন।',
+   mantra:'বিসর্জন (কা. ৫৭।১৭০):\n“ওঁ গচ্ছ গচ্ছ পরং স্থানং স্বস্থানং পরমেশ্বরি।\nযত্র ব্রহ্মাদয়ো দেবা ন বিদুঃ পরমং পদম্।।”\n“উত্তিষ্ঠ দেবি চামুণ্ডে শুভাং পূজাং প্রগৃহ্য চ।\nকুরুষ্ব মম কল্যাণমষ্টাভিঃ শক্তিভিঃ সহ।।”\n\nঘটবিসর্জন: “ওঁ উত্তিষ্ঠ ব্রহ্মণস্পতে দেবয়ন্তস্ত্বেমহে।”',
+   tip:'নিরঞ্জন: “ওঁ ব্রজ ত্বং স্রোতসি জলে তিষ্ঠ গেহে চ ভূতয়ে।”'},
+  {id:24,day:'dashami',title:'শান্তিজল, তিলক ও অচ্ছিদ্রাবধারণ',badge:'দশমী',bc:'#e6b84c',icon:'🕊️',
+   desc:'গৃহে ফিরিয়া মণ্ডলরজসা ললাটে তিলক ধারণ, সূর্যার্ঘ্য, শান্তিজল সিঞ্চন ও দশবার “ওঁ বিষ্ণুঃ” স্মরণপূর্বক অচ্ছিদ্রাবধারণ করিবেন।',
+   mantra:'“ওঁ যজ্ঞচ্ছিদ্রং তপশ্ছিদ্রং যচ্ছিদ্রং পূজনে মম। সর্বং তদচ্ছিদ্রমস্তু ভাস্করস্য প্রসাদতঃ।।”\nঅচ্ছিদ্রাবধারণ: “ওঁ কৃতৈতৎ সপরিবার-শ্রীভগবদ্দুর্গামহাপূজাকর্ম অচ্ছিদ্রমস্তু।”\n\nসমাপ্তি:\n“ওঁ প্রীয়তাং পুণ্ডরীকাক্ষঃ সর্বযজ্ঞেশ্বরো হরিঃ।\nতস্মিন্ তুষ্টে জগৎ তুষ্টং প্রীণিতে প্রীণিতং জগৎ।।\nকৃতৈতৎ কর্ম শ্রীকৃষ্ণার্পিতমস্তু।।”',
+   tip:'ইতি দশমীকৃত্যং সমাপ্তম্ — শুভ বিজয়া!'}
+];
+
+const FAQS = [
+  {q:'এই পূজাপদ্ধতিটি কোন পুরাণমতে সংকলিত?',a:'এটি মহামহোপাধ্যায় হরপ্রসাদ শাস্ত্রী-র ভূমিকা সম্বলিত ও শ্রীগণপতি বিদ্যারত্ন এবং শ্রীআশুতোষ তর্কতীর্থ সম্পাদিত (বঙ্গাব্দ ১৩৩০ / ১৯২৩) প্রামাণিক কালিকাপুরাণীয় দুর্গাপূজাপদ্ধতি।'},
+  {q:'নবপত্রিকার ৯টি বৃক্ষ ও তাদের অধিষ্ঠাত্রী দেবী কারা?',a:'(১) কলা — ব্রহ্মাণী, (২) কচু — কালিকা, (৩) হলুদ — দুর্গা, (৪) জয়ন্তী — কার্তিকী, (৫) বেল — শিবা, (৬) ডালিম — রক্তদন্তিকা, (৭) অশোক — শোকরহিতা, (৮) মানকচু — চামুণ্ডা, এবং (৯) ধান — লক্ষ্মী।'},
+  {q:'সন্ধিপূজার সময়কাল ও প্রধান বিধি কী?',a:'মহাষ্টমী তিথির শেষ ২৪ মিনিট ও মহানবমী তিথির প্রথম ২৪ মিনিট (মোট ৪৮ মিনিট) হলো সন্ধিক্ষণ। এই সময়ে চামুণ্ডারূপিণী দেবীর পূজা, ১০৮টি পদ্ম ও ১০৮টি প্রদীপ দান এবং যথাশক্তি বলিবিধি পালিত হয়।'},
+  {q:'পশুবলির বিকল্পে কী বলি দেওয়া যায়?',a:'পদ্ধতির পৃ. ১৩২ অনুযায়ী গৃহস্থ ও নিরামিষ পূজায় কুষ্মাণ্ড (চালকুমড়া), ইক্ষুদণ্ড (আখ) অথবা জম্ভীর (লেবু) বলি দেওয়া সম্পূর্ণ শাস্ত্রসম্মত ও প্রশস্ত।'},
+  {q:'সপ্তমী, অষ্টমী ও নবমীতে প্রতিমায় পুনরায় আবাহন করতে হয় কি?',a:'না। সপ্তমীতে একবার আবাহন ও প্রাণপ্রতিষ্ঠা হইয়া গেলে অষ্টমী ও নবমীতে পুনরায় আবাহন করিতে হয় না (পৃ. ১১০)।'},
+  {q:'আরত্রিক করার সঠিক নিয়ম কী?',a:'পাদতলে ৪ বার, নাভিদেশে ২ বার, মুখমণ্ডলে ১ বার এবং সর্বাঙ্গে ৭ বার। ক্রম: দীপমালা, শঙ্খতোয়, পত্রপুষ্প, ধৌতবস্ত্র ও চামরব্যজন (পৃ. ৩৮)।'},
+  {q:'কোনো পূজাদ্রব্যের অভাব হলে কী করণীয়?',a:'অভাবে কুশোদক বা গঙ্গাজল ও ভক্তিসহকারে মানসোপচারে বিকল্প অর্পণ শাস্ত্রসম্মত। মূলমন্ত্র “ওঁ দুর্গে দুর্গে রক্ষিণি স্বাহা” শুদ্ধভাবে পাঠ করা আবশ্যক।'}
+];
+
+let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+let openStep = 1;
+let openFaq = null;
+let activeDay = 'all';
+
+function saveProgress(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); } catch(e){}
+}
+
+function switchTab(id, btn){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function filterDay(day, btn){
+  activeDay = day;
+  document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildSteps();
+}
+
+function updateProgress(){
+  const pct = Math.round((completed.size / STEPS.length) * 100);
+  document.getElementById('pbar').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = completed.size + ' / ' + STEPS.length + ' ধাপ সম্পন্ন (' + pct + '%)';
+}
+
+function resetProgress(){
+  if(confirm('সব ধাপের অগ্রগতি রিসেট করতে চান?')){
+    completed.clear();
+    saveProgress();
+    buildSteps();
+    updateProgress();
+  }
+}
+
+function copyMantra(btn){
+  const text = btn.closest('.mantra-box').querySelector('.mantra-text').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const old = btn.textContent;
+    btn.textContent = '✓ কপি হয়েছে';
+    setTimeout(() => btn.textContent = old, 1600);
+  });
+}
+
+function buildSteps(){
+  const container = document.getElementById('steps-container');
+  const q = (document.getElementById('step-search')?.value || '').trim().toLowerCase();
+  container.innerHTML = '';
+
+  const filtered = STEPS.filter(s => {
+    const dayOk = activeDay === 'all' || s.day === activeDay;
+    const textOk = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || (s.mantra && s.mantra.toLowerCase().includes(q));
+    return dayOk && textOk;
+  });
+
+  if(!filtered.length){
+    container.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text3);font-size:.86rem">কোনো ধাপ পাওয়া যায়নি।</div>';
+    return;
+  }
+
+  filtered.forEach((s, idx) => {
+    const isDone = completed.has(s.id);
+    const isOpen = openStep === s.id;
+    const wrap = document.createElement('div');
+    wrap.className = 'step-wrap';
+    wrap.innerHTML = `
+      <div class="step-timeline">
+        <div class="step-circle ${isDone?'done':isOpen?'open':''}" onclick="toggleStep(${s.id})">${isDone?'✓':s.icon}</div>
+        ${idx < filtered.length-1 ? '<div class="step-connector"></div>' : ''}
+      </div>
+      <div class="step-body">
+        <div class="step-header" onclick="toggleStep(${s.id})">
+          <div class="step-name${isDone?' done':''}">${s.id}. ${s.title}</div>
+          <span class="step-badge" style="background:${s.bc}22;color:${s.bc};border:1px solid ${s.bc}44">${s.badge}</span>
+        </div>
+        <div class="step-detail${isOpen?' open':''}">
+          <div class="step-desc">${s.desc}</div>
+          ${s.mantra ? `<div class="mantra-box"><div class="mantra-head"><span class="mantra-label">মন্ত্র</span><button class="copy-btn" onclick="copyMantra(this)">কপি</button></div><div class="mantra-text">${s.mantra}</div></div>` : ''}
+          ${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ''}
+          <button class="done-btn${isDone?' undone':''}" onclick="toggleDone(event,${s.id})">${isDone?'✓ সম্পন্ন হয়েছে — পূর্বাবস্থায় ফেরান':'সম্পন্ন করুন ✓'}</button>
+        </div>
+      </div>`;
+    container.appendChild(wrap);
+  });
+}
+
+function toggleStep(id){ openStep = openStep === id ? null : id; buildSteps(); }
+function toggleDone(e, id){
+  e.stopPropagation();
+  if(completed.has(id)) completed.delete(id);
+  else { completed.add(id); openStep = id < STEPS.length ? id + 1 : null; }
+  saveProgress();
+  buildSteps();
+  updateProgress();
+}
+
+function buildFAQ(filter){
+  const list = document.getElementById('faq-list');
+  list.innerHTML = '';
+  const data = filter ? FAQS.filter(f => f.q.includes(filter) || f.a.includes(filter)) : FAQS;
+  if(!data.length){ list.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text3);font-size:.86rem">কোনো প্রশ্ন পাওয়া যায়নি।</div>'; return; }
+  data.forEach((f, i) => {
+    const div = document.createElement('div');
+    div.className = 'faq-item';
+    div.innerHTML = `<div class="faq-q${openFaq===i?' active':''}" onclick="toggleFaq(${i})">${f.q}<span>${openFaq===i?'▲':'▼'}</span></div>
+    <div class="faq-a${openFaq===i?' open':''}">${f.a}</div>`;
+    list.appendChild(div);
+  });
+}
+function toggleFaq(i){ openFaq = openFaq === i ? null : i; buildFAQ(document.getElementById('faq-search')?.value || ''); }
+function filterFAQ(v){ openFaq = null; buildFAQ(v); }
+
+buildSteps();
+buildFAQ('');
+updateProgress();
+</script>
+</body>
+</html>
